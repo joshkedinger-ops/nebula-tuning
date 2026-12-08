@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – Nebula Tuning</title>
+<meta name="description" content="What Nebula Tuning collects (almost nothing), what stays on your PC, and which services it talks to.">
+<link rel="canonical" href="https://nebula-tuning.netlify.app/privacy.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--bg:#07060d;--card:rgba(255,255,255,.045);--edge:rgba(255,255,255,.10);--ink:#f5f3ff;--sub:#b7b0cc;--dim:#8a83a3;--acc:#a78bfa;--brand:linear-gradient(90deg,#6d28d9,#db2777 50%,#22d3ee)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(1200px 500px at 20% -10%,rgba(109,40,217,.28),transparent 70%);color:var(--ink);font:16px/1.7 Inter,system-ui,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+header,main,footer{max-width:760px;margin:0 auto;padding-inline:20px}
+header{padding-block:28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a.home{color:var(--ink);text-decoration:none;font-weight:700;font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.01em}
+h1,h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(32px,6vw,46px);margin:24px 0 6px;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+h2{font-size:22px;margin:40px 0 8px}
+p,li{color:var(--sub)}
+strong{color:var(--ink)}
+ul{padding-left:22px}
+li{margin:6px 0}
+.date{color:var(--dim);font-size:14px;margin:0 0 24px}
+.sum{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:18px 22px}
+.sum p{margin:0;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--ink);font-weight:600}
+td{color:var(--sub)}
+footer{border-top:1px solid var(--edge);margin-top:56px;padding-block:24px;color:var(--dim);font-size:14px}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="./">Nebula Tuning</a>
+  <a href="./">Back to the home page</a>
+</header>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="date">Last updated: December 8, 2026 · Applies to the Nebula Tuning app (version 1.0 and later) and this website.</p>
+
+  <div class="sum"><p><strong>In short:</strong> Nebula Tuning has no accounts, no ads, no analytics and no telemetry. Everything it learns about your PC stays on your PC. It only goes online to check for updates, to ping Fortnite servers when you ask it to, and, if you buy Pro, to check your license key.</p></div>
+
+  <h2>What the app keeps on your PC</h2>
+  <p>To work and to let you undo every change, the app stores these files locally. None of them are uploaded anywhere.</p>
+  <ul>
+    <li><strong>Settings</strong> (theme, start-up options, your Pro key if you entered one): <code>%AppData%\NebulaTuning</code>.</li>
+    <li><strong>Backups and the change log</strong> (the original value of every setting it changed, so it can put it back), benchmark results and the list of apps you removed: <code>%ProgramData%\NebulaTuning</code>.</li>
+    <li><strong>Hardware details</strong> shown on the Dashboard (CPU, graphics card, RAM, drives, Windows version) are read live from Windows and are not saved or sent.</li>
+  </ul>
+  <p>Uninstalling Nebula Tuning offers to undo all of its changes. You can delete the folders above at any time.</p>
+
+  <h2>When the app connects to the internet</h2>
+  <table>
+    <tr><th>What</th><th>Where it goes</th><th>What is sent</th></tr>
+    <tr><td>Update check (can be turned off in Settings)</td><td>GitHub (github.com)</td><td>A normal download request for a small version file. Nothing about you or your PC.</td></tr>
+    <tr><td>Pro store info</td><td>GitHub Pages (github.io)</td><td>A normal download request for the price and store link.</td></tr>
+    <tr><td>Ping test on the Network page, when you run it</td><td>Epic Games' Fortnite servers</td><td>Standard network pings, like the <code>ping</code> command.</td></tr>
+    <tr><td>Pro license check, only if you enter a key you bought</td><td>Gumroad (api.gumroad.com)</td><td>Your license key and the product ID, to confirm the purchase is valid and count how many PCs use it (up to 5).</td></tr>
+  </table>
+  <p>Like any website, these services see your IP address when the app contacts them. Their own privacy policies apply to that: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://gumroad.com/privacy">Gumroad</a>, <a href="https://www.epicgames.com/site/en-US/privacypolicy">Epic Games</a>.</p>
+  <p>Free keys that start with <code>NEBULA-PRO-</code> are checked completely offline.</p>
+
+  <h2>What the app never does</h2>
+  <ul>
+    <li>No telemetry, crash reporting, analytics or advertising IDs.</li>
+    <li>It never reads or changes Fortnite's memory, game files or its anti-cheat.</li>
+    <li>It never reads your files, browser data, passwords or messages. The Cleaner only deletes temporary and cache files that it lists for you first.</li>
+    <li>It never sells or shares data, because it doesn't collect any.</li>
+  </ul>
+
+  <h2>Buying Nebula Pro</h2>
+  <p>Pro is sold through Gumroad. Gumroad handles the checkout and receives your email address and payment details. We never see your card details. Gumroad shares with the seller what any Gumroad seller receives for a sale, such as your email address and what you bought. That is used only to deliver your license key and to answer support requests, and is never sold. See <a href="https://gumroad.com/privacy">Gumroad's privacy policy</a>.</p>
+
+  <h2>This website</h2>
+  <ul>
+    <li>No cookies, no analytics and no tracking scripts.</li>
+    <li>The site is hosted on Netlify and GitHub Pages, which keep standard server logs (such as IP address and browser type) to run and protect their service.</li>
+    <li>Fonts load from Google Fonts, so Google receives your IP address when the page loads.</li>
+    <li>Downloads come from GitHub Releases.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Nebula Tuning doesn't knowingly collect personal information from anyone, including children under 13. Buying Pro requires being old enough to use Gumroad, or a parent's permission.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If what the app collects ever changes, this page will be updated before that version is released, and the date at the top will change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy or a Pro purchase: open an issue at <a href="https://github.com/joshkedinger-ops/nebula-tuning/issues">github.com/joshkedinger-ops/nebula-tuning/issues</a>, or reply to your Gumroad receipt email.</p>
+</main>
+<footer>
+  Nebula Tuning · <a href="./">Home</a> · Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.
+</footer>
+</body>
+</html>
