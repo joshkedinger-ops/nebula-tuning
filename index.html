@@ -45,7 +45,7 @@
       "image": "https://nebula-tuning.netlify.app/og-image.png",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
       "fileSize": "49MB",
       "downloadUrl": "https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -164,6 +164,27 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin-left:6px;border:1px solid}
 .tag.on{color:var(--ok);border-color:rgba(52,211,153,.45)}
 .tag.undo{color:var(--acc);border-color:rgba(167,139,250,.45)}
+/* trust + privacy */
+.trust{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.trust li{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--edge2);background:rgba(255,255,255,.04);border-radius:999px;padding:5px 13px 5px 10px;font-size:13.5px;color:var(--ink)}
+.trust li::before{content:"";width:12px;height:7px;border-left:2.2px solid var(--ok);border-bottom:2.2px solid var(--ok);transform:rotate(-45deg) translateY(-2px)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.pside{display:grid;gap:16px}
+.pcard{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:22px}
+.pcard h3{margin-bottom:12px}
+.pcard p{color:var(--sub);font-size:15px}
+.conn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--edge)}
+.conn b{font-weight:600}
+.conn span{color:var(--acc);font-size:13px;white-space:nowrap;align-self:center}
+.conn p{grid-column:1/-1;font-size:14px}
+.nope{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--sub);font-size:15px}
+.nope li{position:relative;padding-left:26px}
+.nope li::before,.nope li::after{content:"";position:absolute;left:3px;top:.68em;width:13px;height:2.2px;background:#f87171;border-radius:2px;transform:rotate(45deg)}
+.nope li::after{transform:rotate(-45deg)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:rgba(255,255,255,.07);border-radius:6px;padding:1px 6px}
+.hash{display:block;margin-top:12px;padding:10px 12px;word-break:break-all;color:var(--ink);line-height:1.5}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1040px){.links a.opt{display:none}}
 /* benchmark */
 .bgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
 .bcard{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:22px}
@@ -257,7 +278,7 @@ footer a{color:var(--sub)}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Nebula Tuning home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset=".5" stop-color="#db2777"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M16 4a12 12 0 1 1-11.3 8M16 9a7 7 0 1 1-6.6 4.7M16 14a2 2 0 1 1 0 4" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg><span>NEBULA<small>TUNING</small></span></a>
-    <div class="links"><a href="#why">Why Nebula</a><a href="#features">Features</a><a href="#safety">Safety</a><a href="#benchmark">Benchmark</a><a href="#pro">Pro</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a class="opt" href="#why">Why Nebula</a><a href="#features">Features</a><a href="#safety">Safety</a><a class="opt" href="#benchmark">Benchmark</a><a href="#pro">Pro</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
     <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download</a>
   </div>
 </nav>
@@ -268,16 +289,19 @@ footer a{color:var(--sub)}
   <div class="wrap">
     <div class="htop">
       <div>
-        <div class="eyebrow"><b>NEW</b>Version 1.0 · Nebula Pro, colour themes and tray mode <span class="live" aria-hidden="true"></span></div>
+        <div class="eyebrow"><b>NEW</b>Version 1.1 · Search every tweak, plus a privacy dashboard <span class="live" aria-hidden="true"></span></div>
         <h1>More frames in Fortnite. <span class="grad">Nothing you can't undo.</span></h1>
         <p class="lead">Nebula Tuning is a Windows optimizer built around one game. It applies only changes with a measurable effect, records every one of them, and puts your PC back exactly as it was with one click.</p>
+        <ul class="trust" aria-label="Promises">
+          <li>No telemetry</li><li>No account</li><li>Undo anything</li><li>Never touches the game</li>
+        </ul>
       </div>
       <div class="cta">
         <div class="row">
           <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Windows</a>
           <a class="btn ghost" href="#features">See what it does</a>
         </div>
-        <p class="meta">Version 1.0.0 · Windows 10 and 11, 64-bit · 49 MB installer · updates itself</p>
+        <p class="meta">Version 1.1.0 · Windows 10 and 11, 64-bit · 49 MB installer · updates itself</p>
         <p class="dlnote">Edge or Windows may warn about the download because the installer is new and not code-signed yet. It's safe: in Edge choose <b>⋯ &gt; Keep</b>, and if Windows says it protected your PC, choose <b>More info &gt; Run anyway</b>. <a href="#faq">More in the FAQ</a></p>
       </div>
     </div>
@@ -352,6 +376,41 @@ footer a{color:var(--sub)}
       <div id="log"></div>
       <p class="note" style="padding:0 20px 16px">Example entries. Each one stores the exact original value, so Revert All restores your settings, not guessed Windows defaults.</p>
     </div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 class="rv">Your data stays <span class="grad">on your PC</span></h2>
+      <p class="lead rv" style="--d:.1s">No account, no ads, no analytics, no telemetry. Nebula goes online for exactly four things, and the app shows the same list under Settings &gt; Your privacy.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard rv">
+        <h3>Every time Nebula goes online</h3>
+        <div class="conn"><b>Update check</b><span>GitHub</span><p>Asks for a small version file. Nothing about you or your PC is sent, and you can turn it off.</p></div>
+        <div class="conn"><b>Pro price and store link</b><span>GitHub Pages</span><p>Reads the current price, so it can change without a new version.</p></div>
+        <div class="conn"><b>Ping test</b><span>Fortnite servers</span><p>Only when you press Test on the Network page. Standard pings, like the ping command.</p></div>
+        <div class="conn"><b>Pro key check</b><span>Gumroad</span><p>Only if you enter a key you bought: the key and product ID, to confirm the purchase.</p></div>
+      </div>
+      <div class="pside">
+        <div class="pcard rv" style="--d:.1s">
+          <h3>Never collected</h3>
+          <ul class="nope">
+            <li>Usage statistics, crash reports or advertising IDs</li>
+            <li>Your hardware details (shown in the app, never sent)</li>
+            <li>Your files, browser data, passwords or messages</li>
+            <li>Your Epic account or anything inside the game</li>
+          </ul>
+        </div>
+        <div class="pcard rv" style="--d:.2s">
+          <h3>Check your download</h3>
+          <p>The installer's SHA-256 fingerprint for version 1.1.0. Compare it in PowerShell with <code>Get-FileHash .\NebulaTuning-Setup.exe</code>.</p>
+          <code class="hash" id="sha">c52b1fce825784d93c9029eaa241d5c720d7fca61f4b4b7b64c08b736464302c</code>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:28px"><a class="btn ghost" href="privacy.html">Read the full privacy policy</a></p>
   </div>
 </section>
 
@@ -448,7 +507,7 @@ footer a{color:var(--sub)}
 
 <footer>
   <div class="wrap">
-    <span>Nebula Tuning · Version 1.0.0</span>
+    <span>Nebula Tuning · Version 1.1.0</span>
     <span><a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">Release notes and downloads</a> · <a href="privacy.html">Privacy policy</a></span>
     <span>Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
   </div>
@@ -497,7 +556,7 @@ footer a{color:var(--sub)}
     [I.broom, 'Cleaner', 'Scan first, then clear temp files, update downloads, crash dumps, shader caches and Fortnite logs. Your files are never touched.'],
     [I.gauge, 'Benchmark', 'Average FPS, 1 % and 0.1 % lows, stutters and an FPS graph, saved and compared with your baseline.'],
     [I.undo, 'Backups', 'A full change log, one-tweak or all-at-once revert, and a Windows restore point created before the first change (you can turn that off).'],
-    [I.gear, 'Built to stay out of the way', 'Notices if Windows or another app changes a setting back, and updates itself after checking each download\'s SHA-256 hash.']
+    [I.gear, 'Built to stay out of the way', 'Find any tweak with Ctrl+F, get told if Windows changes a setting back, and update in one click after a SHA-256 check of the download.']
   ];
   const fixes = [
     [I.gauge, 'Low FPS', 'A full-speed power plan, Game Mode, GPU scheduling and a tuned Fortnite settings file: rendering mode, FPS cap and competitive visuals.'],
@@ -531,8 +590,8 @@ footer a{color:var(--sub)}
 
   const faqs = [
     ['Can this get my Fortnite account banned?', 'Nebula never touches the game, its memory or its anti-cheat. It changes Windows settings, your graphics driver\'s profile and Fortnite\'s own settings file, the same file the in-game menu writes. Frame counting uses Windows\' DirectX events, which is how overlay-free tools like PresentMon work.'],
+    ['Does Nebula collect my data?', 'No. There\'s no account, no analytics and no telemetry. Your settings, backups and change log stay on your PC. Nebula only goes online to check for updates, to fetch the Pro price, to ping Fortnite servers when you run the test, and to check a Pro key you bought. The <a href="privacy.html">privacy policy</a> lists exactly what is sent.'],
     ['How do I undo something?', 'Turn the tweak off on its card, use Revert on the Backups page, or choose Revert to Windows default in Quick Optimize. Nebula restores the exact original value it saved, and creates a Windows restore point before its first change. Uninstalling also offers to put everything back first.'],
-    ['Why does Windows show a SmartScreen warning?', 'The installer isn\'t code-signed yet, so Windows may say it doesn\'t recognize the app. Choose More info, then Run anyway. Only download it from the official releases page.'],
     ['Why do Edge and Windows warn about the download?', 'The installer isn\'t code-signed yet and is still new, so Edge may say it "isn\'t commonly downloaded" and Windows SmartScreen may say it doesn\'t recognize the app. Neither means a virus was found. In Edge, point at the download, choose ⋯ then Keep (and Keep anyway if asked). When you open it, choose More info, then Run anyway. Only download it from this site or the official GitHub releases page.'],
     ['Why does it ask for administrator rights?', 'Most useful settings (power plans, services, system-wide registry keys and the frame benchmark) are machine-wide and need it. Tweaks that only affect your user account work either way.'],
     ['Does it work on laptops?', 'Yes. Nebula recognizes laptops and suggests the Laptop profile, which leaves every power setting alone so your battery life doesn\'t change.'],
@@ -599,7 +658,8 @@ footer a{color:var(--sub)}
     note.textContent = 'Everything else in Nebula is free today. Pro checkout opens shortly.';
   })();
 
-  // "Ask any booster" comparison  const ok = '<span class="yes"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
+  // "Ask any booster" comparison
+  const ok = '<span class="yes"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
   const qs = [
     ['Can I undo every single change?', 'One tweak at a time, or everything at once.', 'Yes: the exact original value is saved first'],
     ['Does it tell me exactly what it changes?', 'Not "optimizes your registry".', 'Yes: every card has a Learn more with the real setting'],
@@ -607,6 +667,7 @@ footer a{color:var(--sub)}
     ['Can it prove the gain on my PC?', 'Not a screenshot from someone else\'s rig.', 'Yes: built-in benchmark, before vs after'],
     ['Does it skip placebo tweaks?', 'If it does nothing measurable, it shouldn\'t be there.', 'Yes: every tweak has a documented effect'],
     ['Does it leave my security alone?', 'Defender, firewall, Windows Update, CPU mitigations.', 'Yes: those are never touched'],
+    ['Does it keep your data on your PC?', 'No accounts, analytics, ads or telemetry.', 'Yes: nothing about you or your PC is uploaded'],
     ['Is the core app actually free?', 'No account, ads, trial or time limit on the 51 core tweaks.', 'Yes: free forever, Pro is optional extras']
   ];
   document.getElementById('cmp').innerHTML =
