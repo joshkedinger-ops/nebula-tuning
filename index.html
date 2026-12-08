@@ -142,7 +142,9 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .plan .ribbon{position:absolute;top:18px;right:18px;padding:3px 10px;border-radius:999px;background:var(--brand);font-size:11px;font-weight:800;letter-spacing:.08em}
 .plan .note{color:var(--sub);font-size:13px;margin:0}
 .plan .btn.off{pointer-events:none;opacity:.6}
-@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}}.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}}
+.dlnote{color:var(--sub);font-size:13.5px;max-width:46ch;border-left:2px solid var(--acc);padding-left:12px}
+.dlnote a{color:var(--acc)}.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .fc{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .fc svg{width:28px;height:28px}
 .fc p{color:var(--sub);font-size:15px}
@@ -276,6 +278,7 @@ footer a{color:var(--sub)}
           <a class="btn ghost" href="#features">See what it does</a>
         </div>
         <p class="meta">Version 1.0.0 · Windows 10 and 11, 64-bit · 49 MB installer · updates itself</p>
+        <p class="dlnote">Edge or Windows may warn about the download because the installer is new and not code-signed yet. It's safe: in Edge choose <b>⋯ &gt; Keep</b>, and if Windows says it protected your PC, choose <b>More info &gt; Run anyway</b>. <a href="#faq">More in the FAQ</a></p>
       </div>
     </div>
 
@@ -530,6 +533,7 @@ footer a{color:var(--sub)}
     ['Can this get my Fortnite account banned?', 'Nebula never touches the game, its memory or its anti-cheat. It changes Windows settings, your graphics driver\'s profile and Fortnite\'s own settings file, the same file the in-game menu writes. Frame counting uses Windows\' DirectX events, which is how overlay-free tools like PresentMon work.'],
     ['How do I undo something?', 'Turn the tweak off on its card, use Revert on the Backups page, or choose Revert to Windows default in Quick Optimize. Nebula restores the exact original value it saved, and creates a Windows restore point before its first change. Uninstalling also offers to put everything back first.'],
     ['Why does Windows show a SmartScreen warning?', 'The installer isn\'t code-signed yet, so Windows may say it doesn\'t recognize the app. Choose More info, then Run anyway. Only download it from the official releases page.'],
+    ['Why do Edge and Windows warn about the download?', 'The installer isn\'t code-signed yet and is still new, so Edge may say it "isn\'t commonly downloaded" and Windows SmartScreen may say it doesn\'t recognize the app. Neither means a virus was found. In Edge, point at the download, choose ⋯ then Keep (and Keep anyway if asked). When you open it, choose More info, then Run anyway. Only download it from this site or the official GitHub releases page.'],
     ['Why does it ask for administrator rights?', 'Most useful settings (power plans, services, system-wide registry keys and the frame benchmark) are machine-wide and need it. Tweaks that only affect your user account work either way.'],
     ['Does it work on laptops?', 'Yes. Nebula recognizes laptops and suggests the Laptop profile, which leaves every power setting alone so your battery life doesn\'t change.'],
     ['How much FPS will I gain?', 'It depends on your PC and how it was set up. A PC with Windows defaults and background apps gains the most; an already tuned one may gain little. That\'s why the benchmark is built in: measure before and after on your own machine.'],
