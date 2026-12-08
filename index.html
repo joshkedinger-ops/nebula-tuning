@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebula Tuning</title>
+<meta name="claude:search" content="Product website for Nebula Tuning, a Windows 10 and 11 optimizer for Fortnite that makes only real, reversible changes and measures FPS before and after. Visitors read about its features, safety rules and benchmark, then download the installer. Deep-space look with a purple, magenta and cyan nebula and a drawn mock-up of the app window. A software landing page.">
+<meta name="description" content="Nebula Tuning: a Windows optimizer for Fortnite. Real, reversible tweaks, a built-in FPS benchmark, and nothing that touches the game or its anti-cheat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident product launch page, calm and exact rather than gamer-loud
+   IDEA the app's own deep-space window: the site behaves like Nebula opened on a big screen
+   PICTURE a drawn mock-up of the app (sidebar, score ring, profile cards) floating in a nebula
+   COLOUR brand: space #07060d ground in both themes, purple #6d28d9 → magenta #db2777 → cyan #22d3ee, white ink
+   TYPE Space Grotesk (the app's heading face) + Inter (its text face)
+   LAYOUT laptop: title and download across the top, the app window full width beneath; phone: title, window, buttons */
+:root{color-scheme:dark;--bg:#07060d;--bg2:#0e0c18;--card:rgba(255,255,255,.045);--edge:rgba(255,255,255,.10);--edge2:rgba(255,255,255,.18);--ink:#f5f3ff;--sub:#b7b0cc;--dim:#8a83a3;--pur:#6d28d9;--mag:#db2777;--cy:#22d3ee;--acc:#a78bfa;--ok:#34d399;--brand:linear-gradient(90deg,#6d28d9,#db2777 50%,#22d3ee)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.lead{color:var(--sub);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn.pri{background:var(--brand);color:#fff;box-shadow:0 8px 30px rgba(219,39,119,.35)}
+.btn.pri:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(219,39,119,.5)}
+.btn.ghost{border:1px solid var(--edge2);background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(255,255,255,.09)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(7,6,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.18em;font-size:15px}
+.logo small{display:block;font-size:9px;letter-spacing:.42em;color:var(--sub);font-weight:500}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--sub);font-size:15px}
+.links a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+/* hero */
+.hero{position:relative;padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden}
+.sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sky svg{width:100%;height:100%}
+.hero .wrap{position:relative;z-index:1}
+.htop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(44px,6.6vw,84px)}
+.hero .lead{margin-top:18px}
+.cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cta .row{display:flex;gap:12px;flex-wrap:wrap}
+.meta{color:var(--dim);font-size:14px}
+/* app mock-up */
+.app{margin-top:clamp(36px,5vw,56px);border-radius:16px 16px 0 0;border:1px solid var(--edge2);border-bottom:0;background:rgba(10,8,20,.86);box-shadow:0 -10px 80px rgba(109,40,217,.35);display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden}
+.side{padding:20px 12px;border-right:1px solid var(--edge);background:rgba(10,8,20,.6)}
+.side .logo{padding:0 8px 18px}
+.nav-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--sub);font-size:13.5px;white-space:nowrap}
+.nav-i i{width:16px;height:16px;border-radius:4px;border:1.5px solid currentColor;opacity:.7;flex:none}
+.nav-i.on{background:rgba(255,255,255,.07);color:var(--ink);box-shadow:inset 3px 0 0 var(--mag)}
+.main{padding:24px clamp(16px,3vw,32px) 32px}
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.tile{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;flex:none}
+.ph b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:22px;display:block;line-height:1.1}
+.ph span{color:var(--sub);font-size:13px}
+.pill{margin-left:auto;border:1px solid var(--edge2);border-radius:999px;padding:3px 12px;font-size:12px;color:var(--sub);white-space:nowrap}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:16px}
+.mcard{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:18px}
+.score{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.score svg{width:132px;height:132px}
+.score p{color:var(--sub);font-size:13px}
+.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prof{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.prof .tile{width:36px;height:36px;border-radius:10px}
+.prof b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:16px}
+.prof p{color:var(--sub);font-size:12.5px;line-height:1.45}
+.prof em{font-style:normal;align-self:flex-start;margin-top:auto;font-size:12px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--brand)}
+.prof.rec{border-color:rgba(219,39,119,.55)}
+/* features */
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:40px}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fc{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.fc svg{width:28px;height:28px}
+.fc p{color:var(--sub);font-size:15px}
+.fc ul{margin:4px 0 0;padding-left:18px;color:var(--sub);font-size:14px}
+/* safety */
+.safe{background:linear-gradient(180deg,var(--bg),#0c0a17 30%,#0c0a17 70%,var(--bg))}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.never{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.never li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-size:16px}
+.never li svg{width:22px;height:22px;margin-top:2px}
+.log{background:var(--card);border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.log h3{padding:18px 20px;border-bottom:1px solid var(--edge)}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 20px;border-bottom:1px solid var(--edge);font-size:14px}
+.lr:last-child{border-bottom:0}
+.lr span{color:var(--dim);white-space:nowrap}
+.lr small{display:block;color:var(--sub);font-size:13px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin-left:6px;border:1px solid}
+.tag.on{color:var(--ok);border-color:rgba(52,211,153,.45)}
+.tag.undo{color:var(--acc);border-color:rgba(167,139,250,.45)}
+/* benchmark */
+.bgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.bcard{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:22px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.stats b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:clamp(30px,4vw,42px);display:block;line-height:1}
+.stats span{color:var(--sub);font-size:13px;display:block;margin-top:4px}
+.stats i{font-style:normal;color:var(--ok);font-size:13px}
+.fig{position:relative;height:220px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{paint-order:stroke;stroke:#110e1d;stroke-width:4px;font-family:Inter,system-ui,sans-serif}
+.note{color:var(--dim);font-size:13px;margin-top:10px}
+.bpoints{display:grid;gap:18px;margin-top:24px}
+.bpoints div{border-left:2px solid var(--mag);padding-left:14px}
+.bpoints p{color:var(--sub);font-size:15px;margin-top:4px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;position:relative}
+.step{position:relative;background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:22px 22px 24px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 5px rgba(219,39,119,.18);margin-bottom:16px}
+.step p{color:var(--sub);font-size:15px;margin-top:8px}
+/* faq */
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
+details{border-bottom:1px solid var(--edge);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--sub);margin-top:10px;max-width:66ch}
+/* closing */
+.end{position:relative;overflow:hidden;text-align:left}
+.endbox{border:1px solid var(--edge2);border-radius:24px;padding:clamp(28px,5vw,56px);background:radial-gradient(120% 140% at 100% 0%,rgba(219,39,119,.32),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(34,211,238,.22),transparent 55%),#0d0a1a;display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px;align-items:center}
+.endbox p{color:var(--sub);margin-top:12px}
+footer{border-top:1px solid var(--edge);padding:28px max(5vw,16px);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--sub)}
+@media(max-width:1000px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media(max-width:860px){.htop,.sec-h,.sgrid,.bgrid,.fgrid,.endbox{grid-template-columns:minmax(0,1fr)}.mgrid{grid-template-columns:minmax(0,1fr)}.score{flex-direction:row;justify-content:flex-start;text-align:left}.score svg{width:96px;height:96px}}
+@media(max-width:720px){.links{display:none}.profiles,.steps{grid-template-columns:minmax(0,1fr)}.prof:nth-child(n+2){display:none}}
+@media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}.stats b{font-size:28px}.ph .pill{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#ring{animation:none!important}}
+@keyframes fill{from{stroke-dashoffset:339}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nebula Tuning home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset=".5" stop-color="#db2777"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M16 4a12 12 0 1 1-11.3 8M16 9a7 7 0 1 1-6.6 4.7M16 14a2 2 0 1 1 0 4" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg><span>NEBULA<small>TUNING</small></span></a>
+    <div class="links"><a href="#features">Features</a><a href="#safety">Safety</a><a href="#benchmark">Benchmark</a><a href="#faq">FAQ</a></div>
+    <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900"></svg></div>
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <h1>More frames in Fortnite. Nothing you can't undo.</h1>
+        <p class="lead">Nebula Tuning is a Windows optimizer built around one game. It applies only changes with a measurable effect, records every one of them, and puts your PC back exactly as it was with one click.</p>
+      </div>
+      <div class="cta">
+        <div class="row">
+          <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Windows</a>
+          <a class="btn ghost" href="#features">See what it does</a>
+        </div>
+        <p class="meta">Version 0.8.1 · Windows 10 and 11, 64-bit · 49 MB installer · updates itself</p>
+      </div>
+    </div>
+
+    <div class="app" role="img" aria-label="The Nebula Tuning app on its Quick Optimize page, showing an optimization score and three one-click profiles">
+      <div class="side">
+        <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 1-11.3 8M16 9a7 7 0 1 1-6.6 4.7M16 14a2 2 0 1 1 0 4" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg><span>NEBULA<small>TUNING</small></span></div>
+        <div id="sidenav"></div>
+      </div>
+      <div class="main">
+        <div class="ph"><div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><b>Quick Optimize</b><span>One click, everything for your PC</span></div><div class="pill">Ready</div></div>
+        <div class="mgrid">
+          <div class="mcard score">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle id="ring" cx="60" cy="60" r="54" fill="none" stroke="url(#lg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="61" transform="rotate(-90 60 60)" style="animation:fill 1.6s cubic-bezier(.2,.8,.2,1)"/><text x="60" y="66" text-anchor="middle" fill="#f5f3ff" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-weight="700" font-size="30">82</text></svg>
+            <div><b style="font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-size:17px">Optimization score</b><p>Weighted by impact, counted only from tweaks your PC supports.</p></div>
+          </div>
+          <div class="profiles" id="profiles"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Every setting that matters for Fortnite, in one place</h2>
+      <p class="lead">47 tweaks across Windows, the GPU driver, input, network and the game's own settings file. Each card says what it changes, how much it helps and whether it needs a restart, and anything your PC doesn't support is hidden.</p>
+    </div>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="band safe" id="safety">
+  <div class="wrap sgrid">
+    <div>
+      <h2>Built so it can't get you banned or break Windows</h2>
+      <p class="lead" style="margin-top:16px">These rules are written into the app and checked by its tests, not left to good intentions.</p>
+      <ul class="never" id="never"></ul>
+    </div>
+    <div class="log" aria-label="Example of the change log">
+      <h3>Change log</h3>
+      <div id="log"></div>
+      <p class="note" style="padding:0 20px 16px">Example entries. Each one stores the exact original value, so Revert All restores your settings, not guessed Windows defaults.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="benchmark">
+  <div class="wrap bgrid">
+    <div class="bcard">
+      <div class="stats">
+        <div><b>247</b><span>Average FPS</span><i>+14.4% vs before</i></div>
+        <div><b>168</b><span>1 % low</span><i>+28.4% vs before</i></div>
+        <div><b>122</b><span>0.1 % low</span><i>+37.9% vs before</i></div>
+      </div>
+      <div class="fig"><svg id="chart" role="img" aria-label="FPS each second for a sample run after tuning, drawn above a dashed line for the run before"></svg></div>
+      <p class="note">Sample run for illustration; your numbers depend on your hardware.</p>
+    </div>
+    <div>
+      <h2>Measure the difference yourself</h2>
+      <p class="lead" style="margin-top:16px">The built-in benchmark records every frame Fortnite draws for 30, 60 or 120 seconds and compares each run with your baseline.</p>
+      <div class="bpoints">
+        <div><h3>The numbers that show smoothness</h3><p>Average FPS, plus 1 % and 0.1 % lows and a stutter count: the frames you actually feel.</p></div>
+        <div><h3>Honest about noise</h3><p>Runs vary by 3–5 % on their own, so smaller changes are shown as neutral instead of as a win.</p></div>
+        <div><h3>Read from Windows, not the game</h3><p>Frames come from Windows' own DirectX events, the same source PresentMon uses. Nothing is injected.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Three minutes from install to a tuned PC</h2>
+    <div class="steps">
+      <div class="step"><div class="dot"></div><h3>Install</h3><p>Run the installer. Nebula creates a restore point before its first change and checks what your hardware supports.</p></div>
+      <div class="step"><div class="dot"></div><h3>Pick a profile</h3><p>Competitive, Balanced, Streaming or Laptop. The confirmation lists every change before anything happens.</p></div>
+      <div class="step"><div class="dot"></div><h3>Benchmark and keep what helps</h3><p>Compare before and after. Turn off any single tweak, or revert everything, whenever you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap fgrid">
+    <h2>Questions</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap endbox">
+    <div>
+      <h2>Tune your PC tonight</h2>
+      <p>Free to download. Every change can be undone, from the app or from the Backups page.</p>
+    </div>
+    <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download Nebula Tuning</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Nebula Tuning · Version 0.8.1</span>
+    <span><a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">Release notes and downloads</a></span>
+    <span>Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = {
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    pad: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13.5h.01"/>',
+    win: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    gpu: '<rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="9" cy="11.5" r="3"/><path d="M15 9.5h4M15 13.5h4M5 17v2M10 17v2"/>',
+    mouse: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>',
+    net: '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/>',
+    power: '<path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0"/>',
+    apps: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>',
+    broom: '<path d="M14 4 9 13M6 14h7l2 7H4z M8 17l-1 4M11 17v4"/>',
+    gauge: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/>',
+    undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    x: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'
+  };
+
+  // App mock-up sidebar
+  const pages = ['Dashboard','Quick Optimize','Game Settings','System','GPU','Input','Network','Power & CPU','Services & Apps','Cleaner','Benchmark','Backups','Settings'];
+  document.getElementById('sidenav').innerHTML = pages.map(p => `<div class="nav-i${p === 'Quick Optimize' ? ' on' : ''}"><i></i>${p}</div>`).join('');
+
+  const profiles = [
+    ['Competitive','Max FPS: every recommended tweak, Performance or DX12 by GPU, FPS cap at your refresh rate.', true],
+    ['Balanced','Recommended tweaks, keeping your power plan, Windows visual effects and in-game visuals as they are.', false],
+    ['Streaming','OBS-friendly: like Balanced, but leaves Game Bar, background recording and GPU scheduling alone.', false]
+  ];
+  document.getElementById('profiles').innerHTML = profiles.map(([n, d, r]) =>
+    `<div class="prof${r ? ' rec' : ''}"><div class="tile">${icon(I.bolt).replace('url(#lg)', '#fff')}</div><b>${n}</b><p>${d}</p><em>${r ? 'Apply' : 'Review'}</em></div>`).join('');
+
+  const feats = [
+    [I.bolt, 'Quick Optimize', 'Four one-click profiles, plus Revert to put everything back. The confirmation lists each change first.'],
+    [I.pad, 'Game Settings', 'Edits Fortnite\'s settings file safely: FPS cap, rendering mode, windowed fullscreen, competitive visuals, 3D resolution, V-Sync. Blocked while the game runs.'],
+    [I.win, 'System', 'Game Mode, background recording and Game Bar, GPU scheduling, lighter visual effects, background apps, search indexing and more.'],
+    [I.gpu, 'GPU', 'NVIDIA profile settings for Fortnite only (power mode, V-Sync, texture filtering) and a driver-age check that links to the official download page.'],
+    [I.mouse, 'Input', 'Mouse acceleration off, 6/11 sensitivity, Sticky/Filter Keys shortcuts off, faster key repeat, and a polling-rate test for your mouse.'],
+    [I.net, 'Network', 'Ping to every Fortnite region with jitter and packet loss, DNS flush, Winsock and TCP/IP reset, and network throttling.'],
+    [I.power, 'Power & CPU', 'A Nebula power plan, full CPU speed, no USB or PCIe power saving. Settings your CPU locks are detected and skipped.'],
+    [I.apps, 'Services & Apps', 'Turn off startup apps the way Task Manager does, remove preinstalled apps you never use, see the heaviest apps live, and disable optional services.'],
+    [I.broom, 'Cleaner', 'Scan first, then clear temp files, update downloads, crash dumps, shader caches and Fortnite logs. Your files are never touched.'],
+    [I.gauge, 'Benchmark', 'Average FPS, 1 % and 0.1 % lows, stutters and an FPS graph, saved and compared with your baseline.'],
+    [I.undo, 'Backups', 'A full change log, one-tweak or all-at-once revert, and a Windows restore point created before the first change (you can turn that off).'],
+    [I.gear, 'Built to stay out of the way', 'Notices if Windows or another app changes a setting back, and updates itself after checking each download\'s SHA-256 hash.']
+  ];
+  document.getElementById('feat').innerHTML = feats.map(([i, t, d]) => `<div class="fc">${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const never = [
+    'Never reads or writes game memory, injects code, or touches Fortnite\'s executables or game files.',
+    'Never interacts with Easy Anti-Cheat or BattlEye, and never ends or opens the game\'s process.',
+    'The only game file it edits is your GameUserSettings.ini, after saving a copy of the original.',
+    'Never turns off Defender, the firewall, Windows Update or CPU security mitigations.',
+    'No placebo tweaks: if a setting has no measurable effect, it isn\'t in the app.',
+    'Risky tweaks are marked Advanced or Expert, explained, and never part of a one-click profile.'
+  ];
+  document.getElementById('never').innerHTML = never.map(t => `<li>${icon('<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/>')}<span>${t}</span></li>`).join('');
+
+  const log = [
+    ['Nebula power plan', 'Was: Balanced', 'on', '9:41 PM'],
+    ['FPS cap: 240', 'Was: Unlimited (GameUserSettings.ini)', 'on', '9:41 PM'],
+    ['Turn off background recording', 'Was: on', 'on', '9:41 PM'],
+    ['Mouse acceleration off', 'Restored the original value', 'undo', '9:58 PM'],
+    ['Restore point created', 'Before the first change of this session', 'on', '9:40 PM']
+  ];
+  document.getElementById('log').innerHTML = log.map(([n, s, k, t]) =>
+    `<div class="lr"><div>${n}<span class="tag ${k}">${k === 'on' ? 'Applied' : 'Reverted'}</span><small>${s}</small></div><span>${t}</span></div>`).join('');
+
+  const faqs = [
+    ['Can this get my Fortnite account banned?', 'Nebula never touches the game, its memory or its anti-cheat. It changes Windows settings, your graphics driver\'s profile and Fortnite\'s own settings file, the same file the in-game menu writes. Frame counting uses Windows\' DirectX events, which is how overlay-free tools like PresentMon work.'],
+    ['How do I undo something?', 'Turn the tweak off on its card, use Revert on the Backups page, or choose Revert to Windows default in Quick Optimize. Nebula restores the exact original value it saved, and creates a Windows restore point before its first change. Uninstalling also offers to put everything back first.'],
+    ['Why does Windows show a SmartScreen warning?', 'The installer isn\'t code-signed yet, so Windows may say it doesn\'t recognize the app. Choose More info, then Run anyway. Only download it from the official releases page.'],
+    ['Why does it ask for administrator rights?', 'Most useful settings (power plans, services, system-wide registry keys and the frame benchmark) are machine-wide and need it. Tweaks that only affect your user account work either way.'],
+    ['Does it work on laptops?', 'Yes. Nebula recognizes laptops and suggests the Laptop profile, which leaves every power setting alone so your battery life doesn\'t change.'],
+    ['How much FPS will I gain?', 'It depends on your PC and how it was set up. A PC with Windows defaults and background apps gains the most; an already tuned one may gain little. That\'s why the benchmark is built in: measure before and after on your own machine.'],
+    ['How does it update?', 'Nebula checks for a new version and offers it in the app. The download is verified against a SHA-256 hash before it installs.']
+  ];
+  document.getElementById('faqs').innerHTML = faqs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+  // Starfield and nebula clouds, seeded so it looks the same on every visit.
+  let s = 42;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let stars = '';
+  for (let i = 0; i < 170; i++) {
+    const r = rnd() < .9 ? .6 + rnd() * .9 : 1.6 + rnd();
+    stars += `<circle cx="${(rnd() * 1440).toFixed(1)}" cy="${(rnd() * 900).toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.25 + rnd() * .6).toFixed(2)}"/>`;
+  }
+  document.getElementById('sky').innerHTML =
+    `<defs><radialGradient id="c1"><stop offset="0" stop-color="#6d28d9" stop-opacity=".55"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></radialGradient>
+     <radialGradient id="c2"><stop offset="0" stop-color="#db2777" stop-opacity=".42"/><stop offset="1" stop-color="#db2777" stop-opacity="0"/></radialGradient>
+     <radialGradient id="c3"><stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+     <ellipse cx="1180" cy="170" rx="520" ry="300" fill="url(#c1)"/><ellipse cx="1300" cy="420" rx="380" ry="240" fill="url(#c2)"/>
+     <ellipse cx="180" cy="760" rx="520" ry="260" fill="url(#c3)"/><ellipse cx="520" cy="640" rx="420" ry="220" fill="url(#c1)" opacity=".6"/>${stars}`;
+
+  // Benchmark chart: sample FPS per second, after (solid) and before (dashed).
+  const after = [], before = [];
+  for (let i = 0; i < 60; i++) {
+    after.push(247 + 16 * Math.sin(i / 5.5) + (rnd() - .5) * 22);
+    before.push(216 + 14 * Math.sin(i / 6 + 1) + (rnd() - .5) * 20);
+  }
+  const svg = document.getElementById('chart');
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const L = 36, T = 8, B = 8, max = 300;
+    const x = i => L + (W - L - 4) * i / 59, y = v => T + (H - T - B) * (1 - v / max);
+    const path = a => a.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    let grid = '';
+    for (const v of [0, 100, 200, 300]) grid += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.08)" stroke-dasharray="2 4"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#8a83a3">${v}</text>`;
+    svg.innerHTML = `<defs><linearGradient id="fa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#db2777" stop-opacity=".35"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></linearGradient></defs>${grid}
+      <path d="${path(after)}L${x(59)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#fa)"/>
+      <path d="${path(before)}" fill="none" stroke="#b7b0cc" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="${path(after)}" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="${W - 6}" y="${y(before[59]) + 18}" text-anchor="end" font-size="12" fill="#b7b0cc">Before</text>
+      <text x="${W - 6}" y="${y(after[59]) - 10}" text-anchor="end" font-size="12" fill="#f5f3ff">After</text>`;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(svg);
+}
+</script>
+</body>
+</html>
