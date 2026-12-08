@@ -140,25 +140,74 @@ footer a{color:var(--sub)}
 @media(max-width:860px){.htop,.sec-h,.sgrid,.bgrid,.fgrid,.endbox{grid-template-columns:minmax(0,1fr)}.mgrid{grid-template-columns:minmax(0,1fr)}.score{flex-direction:row;justify-content:flex-start;text-align:left}.score svg{width:96px;height:96px}}
 @media(max-width:720px){.links{display:none}.profiles,.steps{grid-template-columns:minmax(0,1fr)}.prof:nth-child(n+2){display:none}}
 @media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}.stats b{font-size:28px}.ph .pill{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#ring{animation:none!important}}
+/* ---- motion layer ---- */
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sky svg{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.glow{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(124,58,237,.16),transparent);opacity:0;transition:opacity .6s;mix-blend-mode:screen}
+.grad{background:linear-gradient(90deg,#a78bfa,#f472b6,#22d3ee,#a78bfa);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge2);background:rgba(255,255,255,.04);border-radius:999px;padding:5px 14px 5px 8px;font-size:13px;color:var(--sub);margin-bottom:20px}
+.eyebrow b{background:var(--brand);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;letter-spacing:.04em}
+.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.tiltwrap{perspective:1600px}
+.app{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.btn.pri{position:relative;overflow:hidden}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* stats strip */
+.strip{padding-block:28px;border-block:1px solid var(--edge);background:rgba(255,255,255,.02)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-inline:max(5vw,16px);max-width:none}
+.strip div{text-align:center}
+.strip b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:clamp(30px,4vw,46px);display:block;line-height:1}
+.strip span{color:var(--sub);font-size:14px}
+/* compare */
+.cmp{border:1px solid var(--edge2);border-radius:20px;overflow:hidden;background:var(--card)}
+.crow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--edge)}
+.crow:last-child{border-bottom:0}
+.crow>*{padding:16px 20px}
+.crow.head{background:rgba(255,255,255,.03);font-weight:600;font-size:14px;color:var(--sub)}
+.crow.head .us{color:var(--ink)}
+.crow p{color:var(--sub);font-size:14px;margin-top:3px}
+.crow .us{background:linear-gradient(180deg,rgba(124,58,237,.14),rgba(219,39,119,.08));align-self:stretch;display:flex;align-items:center;gap:10px;font-size:14.5px}
+.yes{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.ask{color:var(--dim);font-size:14px}
+/* reveal + card spotlight */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.fc,.step,.prof,.bcard{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.fc::before,.step::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.18),transparent 60%)}
+.fc:hover,.step:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.45);box-shadow:0 18px 50px rgba(109,40,217,.25)}
+.fc:hover::before,.step:hover::before{opacity:1}
+.fc svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fc:hover svg{transform:scale(1.15) rotate(-6deg)}
+.chartline{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.drawn .chartline{transition:stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1);stroke-dashoffset:0}
+.drawn .chartarea{transition:opacity 1.4s .9s;opacity:1}
+.chartarea{opacity:0}
+@media(max-width:860px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.crow{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.crow .ask{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#ring{animation:none!important}.rv{opacity:1;transform:none;transition:none}.grad,.live,.btn.pri::after{animation:none}.app{transition:none}.chartline{stroke-dasharray:none}.chartarea{opacity:1}.glow,#fx{display:none}}
 @keyframes fill{from{stroke-dashoffset:339}}
 </style>
 </head>
 <body>
+<div class="glow" id="glow" aria-hidden="true"></div>
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Nebula Tuning home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset=".5" stop-color="#db2777"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M16 4a12 12 0 1 1-11.3 8M16 9a7 7 0 1 1-6.6 4.7M16 14a2 2 0 1 1 0 4" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg><span>NEBULA<small>TUNING</small></span></a>
-    <div class="links"><a href="#features">Features</a><a href="#safety">Safety</a><a href="#benchmark">Benchmark</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#why">Why Nebula</a><a href="#features">Features</a><a href="#safety">Safety</a><a href="#benchmark">Benchmark</a><a href="#faq">FAQ</a></div>
     <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download</a>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900"></svg></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="htop">
       <div>
-        <h1>More frames in Fortnite. Nothing you can't undo.</h1>
+        <div class="eyebrow"><b>NEW</b>Version 0.9.0 · 4 new tweaks and a livelier look <span class="live" aria-hidden="true"></span></div>
+        <h1>More frames in Fortnite. <span class="grad">Nothing you can't undo.</span></h1>
         <p class="lead">Nebula Tuning is a Windows optimizer built around one game. It applies only changes with a measurable effect, records every one of them, and puts your PC back exactly as it was with one click.</p>
       </div>
       <div class="cta">
@@ -170,7 +219,7 @@ footer a{color:var(--sub)}
       </div>
     </div>
 
-    <div class="app" role="img" aria-label="The Nebula Tuning app on its Quick Optimize page, showing an optimization score and three one-click profiles">
+    <div class="tiltwrap"><div class="app" id="app" role="img" aria-label="The Nebula Tuning app on its Quick Optimize page, showing an optimization score and three one-click profiles">
       <div class="side">
         <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 1-11.3 8M16 9a7 7 0 1 1-6.6 4.7M16 14a2 2 0 1 1 0 4" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg><span>NEBULA<small>TUNING</small></span></div>
         <div id="sidenav"></div>
@@ -185,9 +234,28 @@ footer a{color:var(--sub)}
           <div class="profiles" id="profiles"></div>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 </header>
+
+<section class="strip" aria-label="Nebula Tuning in numbers">
+  <div class="wrap">
+    <div class="rv"><b data-count="51">51</b><span>real tweaks, no placebo</span></div>
+    <div class="rv" style="--d:.1s"><b data-count="100" data-suffix="%">100%</b><span>of changes reversible</span></div>
+    <div class="rv" style="--d:.2s"><b data-count="0">0</b><span>contact with anti-cheat</span></div>
+    <div class="rv" style="--d:.3s"><b data-count="1">1</b><span>click to put it all back</span></div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 class="rv">Before you run any FPS booster, <span class="grad">ask it these questions</span></h2>
+      <p class="lead rv" style="--d:.1s">Lots of "boosters" flip hundreds of registry values nobody can explain, and some can't undo them. Nebula was built to answer yes to every one of these.</p>
+    </div>
+    <div class="cmp rv" id="cmp"></div>
+  </div>
+</section>
 
 <section class="band" id="features">
   <div class="wrap">
@@ -218,9 +286,9 @@ footer a{color:var(--sub)}
   <div class="wrap bgrid">
     <div class="bcard">
       <div class="stats">
-        <div><b>247</b><span>Average FPS</span><i>+14.4% vs before</i></div>
-        <div><b>168</b><span>1 % low</span><i>+28.4% vs before</i></div>
-        <div><b>122</b><span>0.1 % low</span><i>+37.9% vs before</i></div>
+        <div><b data-count="247">247</b><span>Average FPS</span><i>+14.4% vs before</i></div>
+        <div><b data-count="168">168</b><span>1 % low</span><i>+28.4% vs before</i></div>
+        <div><b data-count="122">122</b><span>0.1 % low</span><i>+37.9% vs before</i></div>
       </div>
       <div class="fig"><svg id="chart" role="img" aria-label="FPS each second for a sample run after tuning, drawn above a dashed line for the run before"></svg></div>
       <p class="note">Sample run for illustration; your numbers depend on your hardware.</p>
@@ -258,8 +326,8 @@ footer a{color:var(--sub)}
 <section class="band end">
   <div class="wrap endbox">
     <div>
-      <h2>Tune your PC tonight</h2>
-      <p>Free to download. Every change can be undone, from the app or from the Backups page.</p>
+      <h2>Tune your PC <span class="grad">tonight</span></h2>
+      <p>Free. No account, no ads, no upsell. Every change can be undone, from the app or from the Backups page.</p>
     </div>
     <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download Nebula Tuning</a>
   </div>
@@ -382,14 +450,144 @@ footer a{color:var(--sub)}
     let grid = '';
     for (const v of [0, 100, 200, 300]) grid += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.08)" stroke-dasharray="2 4"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#8a83a3">${v}</text>`;
     svg.innerHTML = `<defs><linearGradient id="fa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#db2777" stop-opacity=".35"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></linearGradient></defs>${grid}
-      <path d="${path(after)}L${x(59)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#fa)"/>
+      <path class="chartarea" d="${path(after)}L${x(59)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#fa)"/>
       <path d="${path(before)}" fill="none" stroke="#b7b0cc" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <path d="${path(after)}" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="chartline" id="afterline" d="${path(after)}" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linejoin="round"/>
       <text x="${W - 6}" y="${y(before[59]) + 18}" text-anchor="end" font-size="12" fill="#b7b0cc">Before</text>
       <text x="${W - 6}" y="${y(after[59]) - 10}" text-anchor="end" font-size="12" fill="#f5f3ff">After</text>`;
   };
-  const ro = new ResizeObserver(draw);
+  const ro = new ResizeObserver(() => {
+    draw();
+    const line = document.getElementById('afterline');
+    if (line) line.style.setProperty('--len', Math.ceil(line.getTotalLength()));
+  });
   ro.observe(svg);
+
+  // "Ask any booster" comparison
+  const ok = '<span class="yes"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
+  const qs = [
+    ['Can I undo every single change?', 'One tweak at a time, or everything at once.', 'Yes: the exact original value is saved first'],
+    ['Does it tell me exactly what it changes?', 'Not "optimizes your registry".', 'Yes: every card has a Learn more with the real setting'],
+    ['Does it stay away from the game and anti-cheat?', 'No memory, injection, or game-file hacks.', 'Yes: only Windows settings and your own settings file'],
+    ['Can it prove the gain on my PC?', 'Not a screenshot from someone else\'s rig.', 'Yes: built-in benchmark, before vs after'],
+    ['Does it skip placebo tweaks?', 'If it does nothing measurable, it shouldn\'t be there.', 'Yes: every tweak has a documented effect'],
+    ['Does it leave my security alone?', 'Defender, firewall, Windows Update, CPU mitigations.', 'Yes: those are never touched'],
+    ['Is it actually free?', 'No account, ads, trial or "Pro unlock".', 'Yes: free, and it updates itself']
+  ];
+  document.getElementById('cmp').innerHTML =
+    `<div class="crow head"><span>The question</span><span class="us">Nebula Tuning</span><span class="ask">Your current tool?</span></div>` +
+    qs.map(([q, d, a]) => `<div class="crow"><div><b>${q}</b><p>${d}</p></div><div class="us">${ok}<span>${a}</span></div><div class="ask">?</div></div>`).join('');
+
+  // ---- Motion -------------------------------------------------------------------------------------------------
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // Scroll reveal: section headings, cards and rows fade up, staggered.
+  document.querySelectorAll('.sec-h > *, .fc, .step, .never li, .lr, .bcard, .bpoints > div, .crow, details, .endbox, .fgrid > h2').forEach(el => {
+    if (el.classList.contains('rv')) return;
+    el.classList.add('rv');
+    const sibs = [...el.parentElement.children];
+    el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 8) * 0.06) + 's');
+  });
+
+  const countUp = el => {
+    const to = +el.dataset.count, suffix = el.dataset.suffix || '';
+    if (still || to === 0) { el.textContent = to + suffix; return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * e) + suffix;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      const el = en.target;
+      el.classList.add('in');
+      el.querySelectorAll?.('[data-count]').forEach(countUp);
+      if (el.dataset.count) countUp(el);
+      if (el.classList.contains('fig')) el.classList.add('drawn');
+      io.unobserve(el);
+    }
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv, .fig').forEach(el => io.observe(el));
+  document.querySelectorAll('.stats').forEach(el => io.observe(el));
+
+  // Card spotlight follows the pointer.
+  document.querySelectorAll('.fc, .step').forEach(card => card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  if (!still) {
+    // Soft glow under the cursor, nebula parallax and a gentle 3D tilt on the app window.
+    const glow = document.getElementById('glow'), skySvg = document.getElementById('sky'), app = document.getElementById('app');
+    let raf = 0, mx = innerWidth / 2, my = innerHeight / 2;
+    if (fine) addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        glow.style.opacity = 1;
+        glow.style.transform = `translate(${mx}px,${my}px)`;
+        const nx = mx / innerWidth - .5, ny = my / innerHeight - .5;
+        skySvg.style.transform = `translate(${-nx * 26}px,${-ny * 18}px) scale(1.04)`;
+        if (scrollY < innerHeight * 1.2) app.style.transform = `rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 7).toFixed(2)}deg)`;
+      });
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { glow.style.opacity = 0; app.style.transform = ''; });
+
+    // Canvas: twinkling stars and the occasional shooting star over the hero. Pauses when out of view.
+    const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, pts = [], meteors = [], visible = true, next = 0;
+    const resize = () => {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts = Array.from({ length: Math.round(W * H / 9000) }, () => ({
+        x: Math.random() * W, y: Math.random() * H, r: Math.random() < .88 ? .5 + Math.random() * .8 : 1.3 + Math.random(),
+        p: Math.random() * Math.PI * 2, s: .6 + Math.random() * 1.6, c: Math.random() < .2 ? '196,181,253' : Math.random() < .15 ? '165,243,252' : '255,255,255'
+      }));
+    };
+    new ResizeObserver(resize).observe(cv);
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) requestAnimationFrame(frame); }).observe(cv);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) requestAnimationFrame(frame); });
+    const frame = t => {
+      if (!visible || document.hidden) return;
+      ctx.clearRect(0, 0, W, H);
+      for (const s of pts) {
+        const a = .25 + .55 * (.5 + .5 * Math.sin(t / 1000 * s.s + s.p));
+        ctx.fillStyle = `rgba(${s.c},${a.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      }
+      if (t > next) {
+        next = t + 2200 + Math.random() * 4200;
+        const ang = (20 + Math.random() * 18) * Math.PI / 180;
+        meteors.push({ x: Math.random() * W * .8, y: Math.random() * H * .4, vx: Math.cos(ang), vy: Math.sin(ang), len: 120 + Math.random() * 140, life: 0, dur: 900 + Math.random() * 500, sp: .7 + Math.random() * .5, t0: t });
+      }
+      meteors = meteors.filter(m => {
+        const k = (t - m.t0) / m.dur;
+        if (k >= 1) return false;
+        const d = k * 520 * m.sp, hx = m.x + m.vx * d, hy = m.y + m.vy * d;
+        const a = k < .2 ? k / .2 : 1 - (k - .2) / .8;
+        const g = ctx.createLinearGradient(hx - m.vx * m.len, hy - m.vy * m.len, hx, hy);
+        g.addColorStop(0, 'rgba(255,255,255,0)');
+        g.addColorStop(1, `rgba(255,255,255,${(a * .9).toFixed(3)})`);
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(hx - m.vx * m.len, hy - m.vy * m.len); ctx.lineTo(hx, hy); ctx.stroke();
+        ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(hx, hy, 1.6, 0, 6.283); ctx.fill();
+        return true;
+      });
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
 }
 </script>
 </body>
