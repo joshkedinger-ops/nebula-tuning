@@ -45,7 +45,7 @@
       "image": "https://nebula-tuning.netlify.app/og-image.png",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "1.3.0",
+      "softwareVersion": "1.3.1",
       "fileSize": "49MB",
       "downloadUrl": "https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -271,6 +271,63 @@ footer a{color:var(--sub)}
 @media(max-width:860px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.crow{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.crow .ask{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#ring{animation:none!important}.rv{opacity:1;transform:none;transition:none}.grad,.live,.btn.pri::after{animation:none}.app{transition:none}.chartline{stroke-dasharray:none}.chartarea{opacity:1}.glow,#fx{display:none}}
 @keyframes fill{from{stroke-dashoffset:339}}
+
+/* ===== 1.3 redesign: centered hero around the real app ===== */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.htop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:26px}
+.htop>div:first-child{display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,104px);max-width:13ch;letter-spacing:-.035em;line-height:.98}
+.hero .lead{margin-inline:auto;font-size:clamp(17px,1.5vw,19px)}
+.trust{justify-content:center}
+.cta{align-items:center}
+.cta .row{justify-content:center}
+.btn.big{min-height:56px;padding:0 30px;font-size:17px}
+.dlnote{border:1px solid var(--edge);border-left:1px solid var(--edge);background:rgba(255,255,255,.03);border-radius:14px;padding:10px 16px;max-width:64ch;text-align:left}
+.stage{position:relative;margin-top:clamp(40px,6vw,72px)}
+.halo{position:absolute;left:8%;right:8%;top:-6%;bottom:20%;border-radius:50%;background:conic-gradient(from 200deg,#6d28d9,#db2777,#22d3ee,#6d28d9);filter:blur(90px);opacity:.42;animation:spin 18s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shot{position:relative;border-radius:18px 18px 0 0;padding:1px 1px 0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(167,139,250,.25) 30%,rgba(255,255,255,.04) 80%);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.shot img{display:block;width:100%;height:auto;border-radius:17px 17px 0 0;-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+.float{position:absolute;margin:0;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14);animation:bob 7s ease-in-out infinite}
+.float img{display:block;width:100%;height:auto;border-radius:16px}
+.fping{width:min(40%,420px);left:-3%;bottom:16%}
+.fchip{right:-2%;top:14%;display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(16,12,30,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);animation-delay:-3s}
+.fchip b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:40px;line-height:1;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fchip span{font-size:13px;color:var(--sub);line-height:1.35;text-align:left}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:860px){.fping{display:none}.fchip{display:none}}
+/* tour */
+.tour{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.ttabs{display:grid;gap:10px}
+.ttab{all:unset;cursor:pointer;display:block;padding:16px 18px;border-radius:16px;border:1px solid var(--edge);background:var(--card);transition:background .3s,border-color .3s,transform .3s}
+.ttab b{display:block;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:18px}
+.ttab span{display:block;color:var(--sub);font-size:14px;margin-top:4px}
+.ttab:hover{transform:translateX(4px);border-color:var(--edge2)}
+.ttab[aria-selected=true]{border:1px solid transparent;background:linear-gradient(#141024,#141024) padding-box,var(--brand) border-box;box-shadow:0 14px 40px rgba(219,39,119,.18)}
+.ttab:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.tview{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--edge2);background:#0b0916;box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 80px rgba(109,40,217,.18);aspect-ratio:16/10}
+.tpane{position:absolute;inset:0;opacity:0;transform:scale(1.02);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.tpane.on{opacity:1;transform:none}
+.tpane img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr)}.ttabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ttab span{display:none}}
+/* tweak marquee */
+.mq{padding-block:8px 56px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mqrow{overflow:hidden;padding-block:6px}
+.mqtrack{display:flex;gap:10px;width:max-content;animation:mq 70s linear infinite}
+.mqrow.rev .mqtrack{animation-direction:reverse;animation-duration:80s}
+.mq:hover .mqtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.chip{white-space:nowrap;padding:9px 16px;border-radius:999px;border:1px solid var(--edge2);background:rgba(255,255,255,.035);font-size:14.5px;color:var(--ink)}
+.chip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brand);margin-right:9px;vertical-align:1px}
+.chip.pro{border-color:rgba(219,39,119,.5);background:rgba(219,39,119,.08)}
+.chip.pro::after{content:"PRO";margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:1px 7px;border-radius:999px;background:var(--brand)}
+/* richer cards */
+.fc svg{width:48px;height:48px;padding:11px;border-radius:14px;background:linear-gradient(135deg,rgba(109,40,217,.28),rgba(219,39,119,.16));border:1px solid rgba(167,139,250,.3)}
+.fc,.step,.pcard,.bcard,.log,.cmp,.plan:not(.pro){background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.fixes .fc{padding:26px}
+.fixes .fc h3{font-size:21px}
+h2{letter-spacing:-.03em}
+@media(prefers-reduced-motion:reduce){.halo,.float,.mqtrack{animation:none}.tpane{transition:none}}
 </style>
 </head>
 <body>
@@ -289,7 +346,7 @@ footer a{color:var(--sub)}
   <div class="wrap">
     <div class="htop">
       <div>
-        <div class="eyebrow"><b>NEW</b>Version 1.3 · New network adapter tweaks <span class="live" aria-hidden="true"></span></div>
+        <div class="eyebrow"><b>NEW</b>Version 1.3 · New look and network adapter tweaks <span class="live" aria-hidden="true"></span></div>
         <h1>More frames in Fortnite. <span class="grad">Nothing you can't undo.</span></h1>
         <p class="lead">Nebula Tuning is a Windows optimizer built around one game. It applies only changes with a measurable effect, records every one of them, and puts your PC back exactly as it was with one click.</p>
         <ul class="trust" aria-label="Promises">
@@ -298,30 +355,22 @@ footer a{color:var(--sub)}
       </div>
       <div class="cta">
         <div class="row">
-          <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Windows</a>
-          <a class="btn ghost" href="#features">See what it does</a>
+          <a class="btn pri big" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Windows</a>
+          <a class="btn ghost big" href="#tour">See the app</a>
         </div>
-        <p class="meta">Version 1.3.0 · Windows 10 and 11, 64-bit · 50 MB installer · updates itself</p>
+        <p class="meta">Version 1.3.1 · Windows 10 and 11, 64-bit · 50 MB installer · updates itself</p>
         <p class="dlnote">Edge or Windows may warn about the download because the installer is new and not code-signed yet. It's safe: in Edge choose <b>⋯ &gt; Keep</b>, and if Windows says it protected your PC, choose <b>More info &gt; Run anyway</b>. <a href="#faq">More in the FAQ</a></p>
       </div>
     </div>
 
-    <div class="tiltwrap"><div class="app" id="app" role="img" aria-label="The Nebula Tuning app on its Quick Optimize page, showing an optimization score and three one-click profiles">
-      <div class="side">
-        <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 1-11.3 8M16 9a7 7 0 1 1-6.6 4.7M16 14a2 2 0 1 1 0 4" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg><span>NEBULA<small>TUNING</small></span></div>
-        <div id="sidenav"></div>
-      </div>
-      <div class="main">
-        <div class="ph"><div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><b>Quick Optimize</b><span>One click, everything for your PC</span></div><div class="pill">Ready</div></div>
-        <div class="mgrid">
-          <div class="mcard score">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle id="ring" cx="60" cy="60" r="54" fill="none" stroke="url(#lg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="61" transform="rotate(-90 60 60)" style="animation:fill 1.6s cubic-bezier(.2,.8,.2,1)"/><text x="60" y="66" text-anchor="middle" fill="#f5f3ff" font-family="Space Grotesk, Inter, system-ui, sans-serif" font-weight="700" font-size="30">82</text></svg>
-            <div><b style="font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-size:17px">Optimization score</b><p>Weighted by impact, counted only from tweaks your PC supports.</p></div>
-          </div>
-          <div class="profiles" id="profiles"></div>
-        </div>
-      </div>
-    </div></div>
+    <div class="stage">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="tiltwrap"><div class="shot" id="app">
+        <img src="shots/dashboard.jpg" width="1600" height="1000" alt="The real Nebula Tuning app on its Dashboard: your hardware, an Optimization Score of 88, live CPU, GPU and memory graphs, and recommendations" fetchpriority="high">
+      </div></div>
+      <figure class="float fping" aria-hidden="true"><img src="shots/float-ping.jpg" width="640" height="160" alt=""></figure>
+      <div class="float fchip" aria-hidden="true"><b>53</b><span>real tweaks<br>all reversible</span></div>
+    </div>
   </div>
 </header>
 
@@ -332,6 +381,32 @@ footer a{color:var(--sub)}
     <div class="rv" style="--d:.2s"><b data-count="0">0</b><span>contact with anti-cheat</span></div>
     <div class="rv" style="--d:.3s"><b data-count="1">1</b><span>click to put it all back</span></div>
   </div>
+</section>
+
+<section class="band" id="tour">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 class="rv">See the app, <span class="grad">not a mock-up</span></h2>
+      <p class="lead rv" style="--d:.1s">These are real screenshots of Nebula Tuning 1.3 on a gaming PC: a Ryzen 5 7600 with an RTX 4060 and a 360 Hz monitor.</p>
+    </div>
+    <div class="tour rv">
+      <div class="ttabs" role="tablist" aria-label="App pages">
+        <button class="ttab" role="tab" aria-selected="true" aria-controls="tp1" id="tt1"><b>Quick Optimize</b><span>One-click profiles that show how much is already on</span></button>
+        <button class="ttab" role="tab" aria-selected="false" aria-controls="tp2" id="tt2" tabindex="-1"><b>Ping Lab</b><span>Ping, jitter, packet loss and a plain-words diagnosis</span></button>
+        <button class="ttab" role="tab" aria-selected="false" aria-controls="tp3" id="tt3" tabindex="-1"><b>Dashboard</b><span>Your hardware, a live score and what to fix first</span></button>
+      </div>
+      <div class="tview">
+        <div class="tpane on" id="tp1" role="tabpanel" aria-labelledby="tt1"><img src="shots/quick.jpg" width="1600" height="800" loading="lazy" alt="Quick Optimize page: Competitive, Balanced, Streaming and Laptop profiles with progress bars, and Revert to my originals"></div>
+        <div class="tpane" id="tp2" role="tabpanel" aria-labelledby="tt2"><img src="shots/pinglab.jpg" width="1600" height="910" loading="lazy" alt="Ping Lab result: score 96, Tournament ready, 27 ms ping, 1.2 ms jitter, no packet loss, and a diagnosis saying no problems were found"></div>
+        <div class="tpane" id="tp3" role="tabpanel" aria-labelledby="tt3"><img src="shots/dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard page: hardware list, Optimization Score 88, live CPU, GPU and memory graphs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mq" aria-label="Some of the tweaks in Nebula Tuning">
+  <div class="mqrow"><div class="mqtrack" id="mq1"></div></div>
+  <div class="mqrow rev"><div class="mqtrack" id="mq2"></div></div>
 </section>
 
 <section class="band" id="why">
@@ -405,8 +480,8 @@ footer a{color:var(--sub)}
         </div>
         <div class="pcard rv" style="--d:.2s">
           <h3>Check your download</h3>
-          <p>The installer's SHA-256 fingerprint for version 1.3.0. Compare it in PowerShell with <code>Get-FileHash .\NebulaTuning-Setup.exe</code>.</p>
-          <code class="hash" id="sha">977a1a326cd9b515c012594e63a9223a8327a9a0f6b03bc5d13a36cbe4775296</code>
+          <p>The installer's SHA-256 fingerprint for version 1.3.1. Compare it in PowerShell with <code>Get-FileHash .\NebulaTuning-Setup.exe</code>.</p>
+          <code class="hash" id="sha">92de825218e3e6e1874f73be64164b8c26264509f5bfab88fe71e9efca991295</code>
         </div>
       </div>
     </div>
@@ -511,7 +586,7 @@ footer a{color:var(--sub)}
 
 <footer>
   <div class="wrap">
-    <span>Nebula Tuning · Version 1.3.0</span>
+    <span>Nebula Tuning · Version 1.3.1</span>
     <span><a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">Release notes and downloads</a> · <a href="privacy.html">Privacy policy</a></span>
     <span>Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
   </div>
@@ -536,17 +611,34 @@ footer a{color:var(--sub)}
     x: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'
   };
 
-  // App mock-up sidebar
-  const pages = ['Dashboard','Quick Optimize','Game Settings','System','GPU','Input','Network','Power & CPU','Services & Apps','Cleaner','Benchmark','Backups','Settings'];
-  document.getElementById('sidenav').innerHTML = pages.map(p => `<div class="nav-i${p === 'Quick Optimize' ? ' on' : ''}"><i></i>${p}</div>`).join('');
+  // Every tweak in the app, scrolling past in two rows (names exactly as the app shows them).
+  const tweakNames = ['Game Mode','Turn off background recording','Turn off the Game Bar overlay','Optimizations for windowed games','Hardware-accelerated GPU scheduling','Lighter visual effects','Turn off transparency effects','Faster desktop start-up','Stop background apps','No tips and suggestions','Variable refresh rate for windowed games','Turn off Widgets','Stop Edge running in the background','Turn off multiplane overlay (MPO)','Turn off search indexing','Turn off SysMain (Superfetch)','Nebula power plan','Full CPU speed, always','No USB selective suspend','No PCIe link power saving','Frame rate cap','Rendering mode','Exclusive fullscreen','Competitive visuals','3D resolution','V-Sync off','Show FPS counter','Prefer maximum performance','Driver V-Sync off','Texture filtering: high performance','Low Latency Mode','No Sticky Keys pop-ups','Mouse acceleration off','Windows pointer speed 6/11','Fastest key repeat','Network adapter power saving off','Wi-Fi roaming: lowest','Telemetry service off','Xbox Live services off'];
+  const proNames = ['Fortnite on high CPU priority','Run Fortnite on your fastest GPU','Prioritize Fortnite\'s network traffic','Global timer resolution','Turn off core parking','Foreground priority boost'];
+  const half = Math.ceil(tweakNames.length / 2);
+  const chips = (list, pro) => list.map(n => `<span class="chip${pro ? ' pro' : ''}">${n}</span>`).join('');
+  const rowA = chips(tweakNames.slice(0, half)) + chips(proNames.slice(0, 3), true);
+  const rowB = chips(tweakNames.slice(half)) + chips(proNames.slice(3), true);
+  document.getElementById('mq1').innerHTML = rowA + rowA;
+  document.getElementById('mq2').innerHTML = rowB + rowB;
 
-  const profiles = [
-    ['Competitive','Max FPS: every recommended tweak, Performance or DX12 by GPU, FPS cap at your refresh rate.', true],
-    ['Balanced','Recommended tweaks, keeping your power plan, Windows visual effects and in-game visuals as they are.', false],
-    ['Streaming','OBS-friendly: like Balanced, but leaves Game Bar, background recording and GPU scheduling alone.', false]
-  ];
-  document.getElementById('profiles').innerHTML = profiles.map(([n, d, r]) =>
-    `<div class="prof${r ? ' rec' : ''}"><div class="tile">${icon(I.bolt).replace('url(#lg)', '#fff')}</div><b>${n}</b><p>${d}</p><em>${r ? 'Apply' : 'Review'}</em></div>`).join('');
+  // App tour: real screenshots, one tab per page.
+  const tabs = [...document.querySelectorAll('.ttab')], panes = [...document.querySelectorAll('.tpane')];
+  let tourTimer = 0, tourIdx = 0;
+  const showTab = i => {
+    tourIdx = i;
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    panes.forEach((p, k) => p.classList.toggle('on', k === i));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { clearInterval(tourTimer); showTab(i); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      clearInterval(tourTimer); const n = (i + d + tabs.length) % tabs.length; showTab(n); tabs[n].focus();
+    });
+  });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    tourTimer = setInterval(() => showTab((tourIdx + 1) % tabs.length), 6500);
 
   const feats = [
     [I.bolt, 'Quick Optimize', 'Four one-click profiles, plus Revert to put everything back. The confirmation lists each change first.'],
