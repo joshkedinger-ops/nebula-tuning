@@ -38,7 +38,7 @@
       "screenshot": "https://nebula-tuning.netlify.app/shots/home.jpg",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "2.2.0",
+      "softwareVersion": "2.3.0",
       "fileSize": "50MB",
       "downloadUrl": "https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -286,7 +286,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
         <a class="btn lg dl spin" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download for Windows</a>
         <a class="link" href="#app">See the app</a>
       </div>
-      <p class="fine">Free, no account. Version <span data-fact="version">2.2.0</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p>
+      <p class="fine">Free, no account. Version <span data-fact="version">2.3.0</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p>
     </div>
     <div class="rwrap">
       <aside class="paper" id="receipt" aria-label="Example of Nebula's change log. The buttons undo and redo each example line.">
@@ -522,10 +522,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
       </ol>
     </div>
     <div class="ticket rv">
-      <h3>Fingerprint of version <span data-fact="version">2.2.0</span></h3>
+      <h3>Fingerprint of version <span data-fact="version">2.3.0</span></h3>
       <p>Paste this into PowerShell in your Downloads folder and compare:</p>
       <p style="margin-top:8px"><kbd>Get-FileHash .\NebulaTuning-Setup.exe</kbd></p>
-      <code id="sha" data-fact="sha">ec58c88685b4c8c694022cf4c91a04bc5e07614f82ce85c8070b9f6efe21013f</code>
+      <code id="sha" data-fact="sha">151d3dcd676cd217d397b86922defbc3222952a0b21404685b017aec992a2942</code>
       <p>Only download Nebula from this site or from <a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">our GitHub page</a>.</p>
       <button type="button" id="copysha">Copy fingerprint</button>
     </div>
@@ -569,6 +569,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
     <details><summary>How do I undo something?</summary><p>Turn the tweak off, or open Backups. "Revert to my originals" undoes everything at once and puts back the exact values from before. The uninstaller offers the same. Those values are kept twice, so a damaged file doesn't cost you the way back.</p></details>
     <details><summary>Why does it ask for administrator rights?</summary><p>Power plans, services and settings for the whole PC need them, and so does counting frames.</p></details>
     <details><summary>Does it work on laptops?</summary><p>Yes. It recognizes a laptop and suggests a profile that leaves every power setting alone, so your battery lasts as long as before.</p></details>
+    <details><summary>Should I close other apps before I play?</summary><p>Only the ones that take something. Nebula shows what every open app uses right now, and it also says when nothing is worth closing. If you pick an app, Nebula closes it when Fortnite starts and opens it again after the game.</p></details>
     <details><summary>Does Nebula slow down my PC?</summary><p>The app measures itself too. On our test PC, version 2.0 uses less than half a percent of one processor core while it waits in the notification area. Version 1.4 had a bug that used far more, so please update.</p></details>
     <details><summary>Is it made by Epic Games?</summary><p>No. Nebula Tuning isn't affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</p></details>
     </div>
