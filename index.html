@@ -38,7 +38,7 @@
       "screenshot": "https://nebula-tuning.netlify.app/shots/home.jpg",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "2.0.0",
+      "softwareVersion": "2.1.0",
       "fileSize": "50MB",
       "downloadUrl": "https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -106,7 +106,10 @@ h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8b5cf6 
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.014);transition:opacity .45s,transform .7s var(--ease)}
 .screen img.on{opacity:1;transform:none}
 .cap{color:var(--dim);font-size:14.5px;margin-top:18px}
-@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr);gap:20px}.shotcol{order:-1}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.tabs button{padding:12px 4px;border-left:0;border-top:2px solid var(--line);text-align:center}.tabs button b{font-size:16px}.tabs button span{display:none}.screen{border-radius:10px}}
+.say{display:none;min-height:4.6em;font-size:16.5px;line-height:1.5;color:var(--sub)}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr);gap:20px}.shotcol{order:-1}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.tabs button{padding:12px 4px;border-left:0;border-top:2px solid var(--line);text-align:center}.tabs button b{font-size:16px}.tabs button span{display:none}.screen{border-radius:10px}.say{display:block}}
+/* On a phone a whole desktop window would be unreadable, so the pictures show the part that matters (--x: where it is). */
+@media(max-width:600px){.screen{aspect-ratio:1/1}.screen img{object-position:var(--x,42%) 0}}
 
 /* the ones that went */
 .gone{border-block:1px solid var(--line);background:linear-gradient(180deg,rgba(219,39,119,.075),transparent 70%)}
@@ -250,7 +253,7 @@ details[open]::details-content{block-size:auto}
         <a class="btn lg dl spin" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download for Windows</a>
         <a class="link" href="#app">See the app</a>
       </div>
-      <p class="fine">Free, no account. Version <span data-fact="version">2.0.0</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p>
+      <p class="fine">Free, no account. Version <span data-fact="version">2.1.0</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p>
     </div>
     <div class="rwrap">
       <aside class="paper" id="receipt" aria-label="Example of Nebula's change log. The buttons undo and redo each example line.">
@@ -276,21 +279,22 @@ details[open]::details-content{block-size:auto}
       <div class="tabs" role="tablist" aria-label="Pages of the app" aria-orientation="vertical" id="tabs">
         <button role="tab" id="t0" aria-controls="screen" aria-selected="true"><b>Home</b><span><i>A score for how well your PC is set up, live graphs, and what to do next.</i></span></button>
         <button role="tab" id="t1" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Tweaks</b><span><i>One switch each, with how it works and where the claim comes from.</i></span></button>
-        <button role="tab" id="t2" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Profiles</b><span><i>Competitive, Balanced, Streaming or Laptop. You see the full list before anything changes.</i></span></button>
-        <button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Real games</b><span><i>Play as usual. When you close Fortnite, you see the FPS of the whole game and where it struggled.</i></span></button>
+        <button role="tab" id="t2" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Profiles</b><span><i>Competitive, Balanced, Streaming or Laptop. You see every change first, and a short code takes your setup to a friend.</i></span></button>
+        <button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Real games</b><span><i>Play as usual. Nebula measures whole games and compares them before and after a tweak. If it was just luck, it says so.</i></span></button>
         <button role="tab" id="t4" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Ping Lab</b><span><i>Finds where your lag starts and which Fortnite server is closest to you.</i></span></button>
         <button role="tab" id="t5" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Mouse Lab</b><span><i>Draw a few circles and see how often your mouse really reports, up to 8000 times a second.</i></span></button>
       </div>
+      <p class="say" id="say">A score for how well your PC is set up, live graphs, and what to do next.</p>
       <div class="shotcol">
         <div class="screen" id="screen" role="tabpanel" aria-labelledby="t0">
-          <img class="on" src="shots/home.jpg" srcset="shots/home-s.jpg 900w, shots/home.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" alt="Nebula's home page: a score of 91 inside a turning nebula, live graphs for processor, graphics card, memory and network, and one suggested tweak">
-          <img src="shots/tweaks.jpg" srcset="shots/tweaks-s.jpg 900w, shots/tweaks.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="The System page: a list of Windows tweaks with switches, and a panel that explains Full monitor refresh rate and links to nvidia.com">
-          <img src="shots/profiles.jpg" srcset="shots/profiles-s.jpg 900w, shots/profiles.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="The Profiles page: Competitive with 13 of 14 changes on, then Balanced, Streaming and Laptop, and Revert to my originals">
-          <img src="shots/games.jpg" srcset="shots/games-s.jpg 900w, shots/games.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="Measure my real games: 223 FPS on average over 43 minutes, a graph of the whole game, and its roughest moment in minute 27">
-          <img src="shots/pinglab.jpg" srcset="shots/pinglab-s.jpg 900w, shots/pinglab.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="A Ping Lab result: Virginia is the fastest server at 22 ms, Ohio is 13 ms slower, and which setting to choose in Fortnite">
-          <img src="shots/mouselab.jpg" srcset="shots/mouselab-s.jpg 900w, shots/mouselab.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="Mouse Lab: the path of the mouse as a glowing trail, 1000 Hz, and every report on a scale from 125 to 8000 Hz">
+          <img class="on" src="shots/home.jpg" srcset="shots/home-s.jpg 900w, shots/home.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:74%" width="1600" height="1000" alt="Nebula's home page: a score of 91 inside a turning nebula, live graphs for processor, graphics card, memory and network, and one suggested tweak">
+          <img src="shots/tweaks.jpg" srcset="shots/tweaks-s.jpg 900w, shots/tweaks.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:40%" width="1600" height="1000" loading="lazy" alt="The System page: a list of Windows tweaks with switches, and a panel that explains Full monitor refresh rate and links to nvidia.com">
+          <img src="shots/profiles.jpg" srcset="shots/profiles-s.jpg 900w, shots/profiles.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:40%" width="1600" height="1000" loading="lazy" alt="The Profiles page: Competitive with 13 of 14 changes on, then Balanced, Streaming and Laptop, and Revert to my originals">
+          <img src="shots/games.jpg" srcset="shots/games-s.jpg 900w, shots/games.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:48%" width="1600" height="1000" loading="lazy" alt="Measure my real games: a graph of a 43-minute game, its roughest moment in minute 27, and below it the question Did it help, with every game before and after a change as a bar">
+          <img src="shots/pinglab.jpg" srcset="shots/pinglab-s.jpg 900w, shots/pinglab.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:40%" width="1600" height="1000" loading="lazy" alt="A Ping Lab result: Virginia is the fastest server at 22 ms, Ohio is 13 ms slower, and which setting to choose in Fortnite">
+          <img src="shots/mouselab.jpg" srcset="shots/mouselab-s.jpg 900w, shots/mouselab.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:43%" width="1600" height="1000" loading="lazy" alt="Mouse Lab: the path of the mouse as a glowing trail, 1000 Hz, and every report on a scale from 125 to 8000 Hz">
         </div>
-        <p class="cap">Real pictures of version 2.0. The PC and the numbers on it are examples.</p>
+        <p class="cap">Real pictures of version 2. The PC and the numbers on it are examples.</p>
       </div>
     </div>
   </div>
@@ -462,10 +466,10 @@ details[open]::details-content{block-size:auto}
       </ol>
     </div>
     <div class="ticket rv">
-      <h3>Fingerprint of version <span data-fact="version">2.0.0</span></h3>
+      <h3>Fingerprint of version <span data-fact="version">2.1.0</span></h3>
       <p>Paste this into PowerShell in your Downloads folder and compare:</p>
       <p style="margin-top:8px"><kbd>Get-FileHash .\NebulaTuning-Setup.exe</kbd></p>
-      <code id="sha" data-fact="sha">ed3bf43be32bddf4b6336b138af102f4befb7d6f6dd1ee7595d1d0a2ba1e0a0c</code>
+      <code id="sha" data-fact="sha">9764c130c9c0e16418c8a1bffdb50c925fbdd4ed647aeb611604ed4de7c7ea02</code>
       <p>Only download Nebula from this site or from <a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">our GitHub page</a>.</p>
       <button type="button" id="copysha">Copy fingerprint</button>
     </div>
@@ -505,7 +509,7 @@ details[open]::details-content{block-size:auto}
     <h2 class="rv">Questions</h2>
     <div class="rv">
     <details open><summary>Can this get my Fortnite account banned?</summary><p>Nebula doesn't touch the game, its memory or its anti-cheat. It changes Windows settings, your graphics driver's profile for Fortnite, and the settings file that the game's own menu writes. Epic hasn't published a list of approved optimizers, so nobody can show you an official yes. <a href="guides/is-an-fps-booster-safe.html">What to check in any booster</a></p></details>
-    <details><summary>How much FPS will I gain?</summary><p>That depends on what is wrong with your setup today. A 240 Hz monitor left at 60 Hz is a huge difference. A PC that is already set up well may gain nothing. Measure before and after with the built-in benchmark.</p></details>
+    <details><summary>How much FPS will I gain?</summary><p>That depends on what is wrong with your setup today. A 240 Hz monitor left at 60 Hz is a huge difference. A PC that is already set up well may gain nothing. Measure before and after with the built-in benchmark, or let Nebula compare your real games.</p></details>
     <details><summary>How do I undo something?</summary><p>Turn the tweak off, or open Backups. "Revert to my originals" undoes everything at once and puts back the exact values from before. The uninstaller offers the same.</p></details>
     <details><summary>Why does it ask for administrator rights?</summary><p>Power plans, services and settings for the whole PC need them, and so does counting frames.</p></details>
     <details><summary>Does it work on laptops?</summary><p>Yes. It recognizes a laptop and suggests a profile that leaves every power setting alone, so your battery lasts as long as before.</p></details>
@@ -618,7 +622,7 @@ lines.forEach(li => li.querySelector('button').setAttribute('aria-describedby', 
 const tabs = [...$('tabs').children], shots = [...$('screen').children];
 const show = (i, focus) => {
   tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
-  shots.forEach((s, k) => s.classList.toggle('on', k === i)); $('screen').setAttribute('aria-labelledby', 't' + i);
+  shots.forEach((s, k) => s.classList.toggle('on', k === i)); $('say').textContent = tabs[i].querySelector('i').textContent; $('screen').setAttribute('aria-labelledby', 't' + i);
   if (focus) tabs[i].focus();
 };
 tabs.forEach((t, i) => {

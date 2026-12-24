@@ -64,7 +64,10 @@ nav.top .wrap{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);height:
 nav.top a.nl{color:var(--sub);text-decoration:none;font-size:15.5px;padding:11px 0;transition:color .2s}
 nav.top a.nl:hover{color:var(--ink)}
 nav.top .btn{min-height:44px;padding:0 20px;font-size:15px;border-radius:12px}
+nav.top a.nl,nav.top .btn{white-space:nowrap}
 @media(max-width:900px){nav.top a.nl:not(.keep){display:none}nav.top .wrap{height:64px}}
+@media(max-width:400px){nav.top .wrap{gap:12px}nav.top a.nl{font-size:14.5px}nav.top .btn{padding:0 14px}}
+@media(max-width:345px){nav.top a.nl.keep{display:none}}
 @media(max-width:380px){.logo small{display:none}}
 
 footer{border-top:1px solid var(--line);padding-block:44px 60px;color:var(--dim);font-size:14.5px}
