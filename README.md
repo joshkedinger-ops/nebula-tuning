@@ -19,6 +19,7 @@
 - **Setup codes.** Send your setup to a friend or a new PC as a short text. Only safe tweaks travel, and nothing changes without a yes.
 - **Ping Lab.** Tests your router, the way to the server and all 16 Fortnite server cities.
 - **Mouse Lab.** Shows how often your mouse really reports its position, up to 8000 Hz.
+- **Your own nebula.** Your PC paints the background. Roll until you like one, or type a friend's number to get theirs.
 - **Ten popular tweaks we removed**, because they can't help Fortnite.
   [The list, with sources](https://joshkedinger-ops.github.io/nebula-tuning/guides/fortnite-tweaks-that-do-nothing.html).
 
