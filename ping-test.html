@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortnite Ping Test: Find Your Fastest Server City</title>
+<meta name="description" content="Free online ping test for Fortnite's server cities: Virginia, Ohio, Oregon, London, Frankfurt, Paris, Tokyo and more. Nothing to install, works on phones too.">
+<link rel="canonical" href="https://nebula-tuning.netlify.app/ping-test.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nebula Tuning">
+<meta property="og:title" content="Which Fortnite server city is closest to you?">
+<meta property="og:description" content="Test 13 cities from your browser and see which one to pick in Fortnite.">
+<meta property="og:url" content="https://nebula-tuning.netlify.app/ping-test.html">
+<meta property="og:image" content="https://nebula-tuning.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fortnite Ping Test","url":"https://nebula-tuning.netlify.app/ping-test.html","description":"Measures from the browser how long it takes to reach the data center regions of 13 Fortnite server cities.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nebula Tuning","item":"https://nebula-tuning.netlify.app/"},{"@type":"ListItem","position":2,"name":"Fortnite ping test","item":"https://nebula-tuning.netlify.app/ping-test.html"}]}]}</script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/space-700.woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+.test{padding-top:72px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(20px,4vw,72px);align-items:center;min-height:min(calc(100svh - 72px),820px);padding-block:36px 30px}
+h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
+.tgrid .lead{margin:22px 0 32px}
+#say{margin-top:20px;color:var(--sub);font-size:15.5px;min-height:3.3em;max-width:46ch}
+
+/* you in the middle, every city at a distance that matches its ping */
+.sky{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:center;isolation:isolate}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;translate:-50% -50%;border:1px dashed rgba(196,181,253,.2)}
+.ring span{position:absolute;translate:-50% -50%;font-size:12.5px;line-height:18px;color:var(--dim);background:rgba(12,9,22,.8);border-radius:9px;padding:0 8px;white-space:nowrap}
+.ring span{transition:opacity .5s}.done .ring span{opacity:0}
+.sweep{position:absolute;inset:2%;border-radius:50%;background:conic-gradient(from 0deg,transparent 74%,rgba(34,211,238,.24));opacity:0;transition:opacity .5s;z-index:-1}
+.going .sweep{opacity:1;animation:turn 2.6s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.me{position:absolute;left:50%;top:50%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--disp);background:radial-gradient(circle,#fff,#e9d5ff 28%,#a855f7 60%,rgba(124,58,237,.2) 100%);color:#1c1430;box-shadow:0 0 60px 12px rgba(168,85,247,.45)}
+.city{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;width:0;color:var(--sub);font-size:13.5px;line-height:1.25;white-space:nowrap;transition:transform 1.3s var(--ease),opacity .5s}
+.city i{width:10px;height:10px;border-radius:50%;background:var(--dim);margin:-5px 0 6px;flex:none;transition:background .4s,box-shadow .4s}
+.city b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.city.up{flex-direction:column-reverse;translate:0 -100%}.city.up i{margin:6px 0 -5px}
+.city.idle{opacity:.55}
+.city.ok i{background:var(--lav);box-shadow:0 0 16px 3px rgba(183,157,255,.5)}
+.city.best{color:var(--ink);z-index:2}
+.city.best i{background:var(--cy);box-shadow:0 0 0 6px rgba(34,211,238,.2),0 0 30px 8px rgba(34,211,238,.65)}
+.city.best b{color:var(--cy);font-size:16px}
+.city.none i{background:none;box-shadow:inset 0 0 0 1.5px var(--dim)}
+
+/* the result, printed */
+.result{padding-block:30px 90px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(34px,6vw,100px);align-items:start}
+.result h2{margin-bottom:20px}
+.steps{counter-reset:s;margin:28px 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;padding:15px 0;border-top:1px solid var(--line);color:var(--sub)}
+.steps li::before{content:counter(s);font:700 27px/1.05 var(--disp);color:var(--lav)}
+.steps b{color:var(--ink);font-weight:600}
+.slip{background:var(--paper);color:var(--pen);font:14.5px/1.4 var(--mono);padding:26px 24px 22px;border-radius:4px;transform:rotate(1.2deg);box-shadow:0 36px 80px -20px rgba(0,0,0,.8)}
+.slip h3{font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:13px;border-bottom:1.5px dashed #a99cc9}
+.slip h3 span{font:400 13px/1 var(--mono);color:var(--pen2);letter-spacing:0}
+.slip li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px dashed #cbc0e3}
+.slip li small{font-size:13px;color:var(--pen2);margin-left:7px}
+.slip li b{font-variant-numeric:tabular-nums}
+.slip li.w{color:var(--pink-ink);font-weight:700}
+.slip li.w small{font-weight:400}
+.slip button{font:700 14px/1 var(--mono);color:var(--paper);background:var(--pen);border:0;border-radius:8px;min-height:44px;padding:0 20px;margin-top:18px;cursor:pointer}
+@media(max-width:940px){.tgrid{grid-template-columns:minmax(0,1fr);min-height:0;gap:26px}.rgrid{grid-template-columns:minmax(0,1fr)}.slip{max-width:460px}}
+@media(max-width:480px){.city{font-size:12.5px}.me{width:58px;height:58px;font-size:15px}.tgrid .btn{width:100%}#say{min-height:0}}
+</style>
+<script>{let m;try{m=localStorage.getItem('motion')}catch{}document.documentElement.classList.add('js',(m?m==='on':!matchMedia('(prefers-reduced-motion: reduce)').matches)?'lively':'calm')}</script>
+</head>
+<body>
+<nav class="top solid" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nebula Tuning, home page"><img src="logo.png" width="40" height="40" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a class="nl" href="index.html#app">The app</a><a class="nl" href="index.html#tweaks">Tweaks</a><a class="nl keep" href="index.html#guides">Guides</a>
+    <a class="btn" href="index.html">Get Nebula</a>
+  </div>
+</nav>
+<main class="test">
+<div class="wrap tgrid">
+  <div>
+    <h1>Fortnite ping test</h1>
+    <p class="lead">"NA East" is two cities, and Europe is three. See which one is closest to you, then ask for it in Fortnite. Nothing to install. On console? Use your phone on the same Wi-Fi.</p>
+    <button type="button" class="btn lg" id="go">Start the test</button>
+    <p id="say" role="status">Close downloads and streams first. When you press Start, your browser contacts Amazon data centers in 13 cities.</p>
+  </div>
+  <div class="sky" id="sky">
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="me" aria-hidden="true">You</div>
+  </div>
+</div>
+
+<section class="result" id="result" hidden aria-labelledby="rh">
+  <div class="wrap rgrid">
+    <div>
+      <h2 id="rh" tabindex="-1"></h2>
+      <p class="lead" id="why"></p>
+      <ol class="steps" id="steps"></ol>
+      <p class="lead" id="mid" hidden>Live in the middle of the US? Texas and Iowa may be even closer, but a browser can't test them. <a href="guides/fortnite-lag-test.html">Here's how to do it from Windows.</a></p>
+    </div>
+    <div class="slip">
+      <h3>Your ping <span id="when"></span></h3>
+      <ol id="list"></ol>
+      <button type="button" id="copy">Copy my result</button>
+    </div>
+  </div>
+</section>
+
+<article class="wrap prose" style="max-width:812px">
+<h2>How this test works</h2>
+<p>Epic runs most of its Fortnite servers in Amazon's data centers. We compared the addresses of Epic's own test servers with Amazon's public list: 13 of the 16 locations are in an Amazon region that a browser can reach. This page sends a few tiny requests to each of them and times the answers.</p>
+<p>A browser can't send a real ping, so the numbers are usually <b>a few milliseconds higher</b> than what Fortnite shows. That's the same for every city, so the order is right, and the order is what you need. The three locations it can't test are Texas, Iowa and Bahrain.</p>
+<h2>What is a good ping for Fortnite?</h2>
+<p>Lower is better, and there's no magic limit. What matters more is that it stays the same and that no packets get lost. If your closest city is far away, that's distance, and no app or tweak can shorten it. If the closest city is near but the number is high, look at your Wi-Fi and router first.</p>
+<h2>Choose the city in Fortnite</h2>
+<ol>
+<li>Open <b>Settings</b>, <b>Game</b>, <b>Language and Region</b>.</li>
+<li>Set <b>Matchmaking Region</b> to your region instead of Auto.</li>
+<li>Set <b>Subregion Preference</b> to your city. Fortnite tries it first, but doesn't promise it.</li>
+</ol>
+<h2>Want the real thing?</h2>
+<p>This page can't see lost packets, your router or the way to the server. <a href="guides/fortnite-lag-test.html">Our guide shows how to test all 16 locations from Windows</a>, and Ping Lab in Nebula does it for you.</p>
+<div class="ask"><p>Nebula Tuning is a free Fortnite optimizer for Windows. It explains every tweak and can undo every one.</p><a class="btn" href="index.html">See Nebula Tuning</a></div>
+<h2>Privacy</h2>
+<p>Nothing starts until you press the button. Then Amazon's servers see your IP address, like any website you open. We don't receive or store your result.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://ip-ranges.amazonaws.com/ip-ranges.json" rel="noopener">Amazon: public list of its address ranges</a>, compared with Epic's test servers on December 24, 2026</li>
+<li><a href="https://allthings.how/how-to-change-your-subregion-in-fortnite-and-force-a-server-location/" rel="noopener">All Things How: how to change your subregion in Fortnite</a></li>
+</ul>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nebula Tuning, home page"><img src="logo.png" width="34" height="34" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a href="privacy.html">Privacy</a>
+    <span>Not affiliated with Epic Games or Amazon. Fortnite is a trademark of Epic Games, Inc.</span>
+  </div>
+</footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+// In the order they lie around the globe, so that neighbours in the picture are neighbours on the map.
+const cities = [
+  ['Oregon', 'NA West', 'us-west-2'], ['Northern California', 'NA West', 'us-west-1'], ['Mexico', 'NA Central', 'mx-central-1'], ['Ohio', 'NA East', 'us-east-2'], ['Virginia', 'NA East', 'us-east-1'],
+  ['São Paulo', 'Brazil', 'sa-east-1'], ['London', 'Europe', 'eu-west-2', 'United Kingdom'], ['Paris', 'Europe', 'eu-west-3', 'France'], ['Frankfurt', 'Europe', 'eu-central-1', 'Germany'],
+  ['Israel', 'Middle East', 'il-central-1'], ['Mumbai', 'Middle East', 'ap-south-1'], ['Tokyo', 'Asia', 'ap-northeast-1'], ['Sydney', 'Oceania', 'ap-southeast-2'],
+].map(([name, region, aws, menu]) => ({ name, region, aws, menu: menu || name, ms: null }));
+const sky = $('sky'), rings = [25, 100, 250], far = 260;
+// Square root, so that the difference between 20 and 40 ms is easy to see and 250 ms still fits.
+const radius = ms => .13 + .315 * Math.sqrt(Math.min(ms, far) / far);
+const gap = Math.PI * .72; // the free line between the first and the last city
+rings.forEach(ms => sky.insertAdjacentHTML('beforeend', `<div class="ring" aria-hidden="true" style="width:${radius(ms) * 200}%;height:${radius(ms) * 200}%"><span style="left:${50 + 50 * Math.cos(gap)}%;top:${50 + 50 * Math.sin(gap)}%">${ms} ms</span></div>`));
+cities.forEach((c, i) => {
+  c.angle = (i + .5) / cities.length * Math.PI * 2 + gap;
+  c.el = document.createElement('div'); c.el.className = 'city idle' + (Math.sin(c.angle) < -.1 ? ' up' : '');
+  c.el.innerHTML = `<i></i><span>${c.name}</span><b></b>`; sky.append(c.el);
+});
+const place = () => cities.forEach(c => { const r = radius(c.ms ?? far) * sky.clientWidth; c.el.style.transform = `translate(${(Math.cos(c.angle) * r).toFixed(1)}px,${(Math.sin(c.angle) * r).toFixed(1)}px)`; });
+new ResizeObserver(place).observe(sky); place();
+
+// Two public services in the same region. They can be reached over different routes, so the last round asks both and keeps the shorter one.
+const once = async (c, i, service = "dynamodb") => {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 4000), t = performance.now();
+  try { await fetch(`https://${service}.${c.aws}.amazonaws.com/ping?x=${i}-${Date.now()}`, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: stop.signal }); return performance.now() - t; }
+  finally { clearTimeout(timer); }
+};
+async function measure(c, times, service) {
+  const before = service ? c.ms : null;
+  try {
+    await once(c, 0, service); // opens the connection; everything after it is one trip there and back
+    const all = [];
+    for (let i = 1; i <= times; i++) {
+      all.push(await once(c, i, service));
+      const quick = [...all].sort((a, b) => a - b).slice(0, 3); // the three quickest: the others waited in this device
+      c.ms = Math.min(before ?? Infinity, quick.reduce((a, b) => a + b) / quick.length);
+      c.el.classList.remove('idle'); c.el.classList.add('ok'); c.el.lastChild.textContent = Math.round(c.ms) + ' ms'; place();
+    }
+  } catch { if (c.ms === null) { c.el.classList.remove('idle'); c.el.classList.add('none'); c.el.lastChild.textContent = 'no answer'; } }
+}
+let sorted = [];
+$('go').addEventListener('click', async () => {
+  const go = $('go'); if (go.disabled) return;
+  go.disabled = true; go.textContent = 'Testing…'; $('result').hidden = true; sky.classList.add('going'); $('say').textContent = 'Asking 13 cities. This takes a few seconds.';
+  cities.forEach(c => { c.ms = null; c.el.classList.remove('ok', 'best', 'none'); c.el.classList.add('idle'); c.el.lastChild.textContent = ''; }); place();
+  const queue = [...cities]; // three at a time: more would make them wait for each other and spoil the numbers
+  await Promise.all([1, 2, 3].map(async () => { while (queue.length) await measure(queue.shift(), 5); }));
+  // Cities tested side by side slow each other down a little. The closest ones decide the answer, so they get a turn alone.
+  $('say').textContent = 'Measuring the closest ones again, one at a time.';
+  for (const c of cities.filter(c => c.ms !== null).sort((a, b) => a.ms - b.ms).slice(0, 4)) { await measure(c, 7); await measure(c, 7, "sts"); }
+  sky.classList.remove('going'); sky.classList.add('done'); go.disabled = false; go.textContent = 'Test again';
+  sorted = cities.filter(c => c.ms !== null).sort((a, b) => a.ms - b.ms);
+  if (!sorted.length) { $('say').textContent = 'No city answered. An ad blocker, a VPN or a strict network may be stopping the test. Try another browser or your phone.'; return; }
+  const best = sorted[0], other = sorted.find(c => c !== best && c.region === best.region), diff = other ? other.ms - best.ms : 0, tie = other && diff < 4;
+  best.el.classList.add('best');
+  $('say').textContent = tie ? `${best.name} and ${other.name} are about equally fast for you.` : `${best.name} is the closest: about ${Math.round(best.ms)} ms.`;
+  $('rh').textContent = tie ? `${best.name} or ${other.name}` : `Pick ${best.name}`;
+  $('why').textContent = tie ? 'The difference is too small to feel, so let Fortnite decide.' : other ? `It answers about ${Math.round(diff)} ms faster than ${other.name}, the next city in ${best.region}.` : `It's the closest of the 13 cities for you.`;
+  const pick = !tie && other && best.name !== 'Israel';
+  $('steps').innerHTML = `<li><span>In Fortnite, open <b>Settings</b>, <b>Game</b>, <b>Language and Region</b>.</span></li><li><span>Set Matchmaking Region to <b>${best.region}</b>.</span></li><li><span>${pick ? `Set Subregion Preference to <b>${best.menu}</b>. Fortnite tries it first, but doesn't promise it.` : 'Leave Subregion Preference on <b>Auto</b>.'}</span></li>`;
+  $('mid').hidden = !best.region.startsWith('NA');
+  $('list').innerHTML = sorted.map((c, i) => `<li${i ? '' : ' class="w"'}><span>${c.name}<small>${c.region}</small></span><b>${Math.round(c.ms)} ms</b></li>`).join('');
+  $('when').textContent = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  $('result').hidden = false; $('rh').focus({ preventScroll: true });
+  if (innerWidth < 940) $('result').scrollIntoView({ behavior: document.documentElement.classList.contains('calm') ? 'auto' : 'smooth' });
+});
+$('copy').addEventListener('click', async e => {
+  const b = e.currentTarget, text = `My ping to Fortnite's server cities: ${sorted.slice(0, 4).map(c => `${c.name} ${Math.round(c.ms)} ms`).join(', ')}. Test yours: https://nebula-tuning.netlify.app/ping-test.html`;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = "Couldn't copy"; }
+  setTimeout(() => { b.textContent = 'Copy my result'; }, 1800);
+});
+}
+</script>
+</body>
+</html>

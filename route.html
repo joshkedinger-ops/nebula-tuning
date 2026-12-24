@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebula Route setup – Nebula Tuning</title>
+<meta name="description" content="Set up your own free WireGuard relay for Fortnite's Virginia servers (NA East) and send game traffic through it with Nebula Route.">
+<link rel="canonical" href="https://nebula-tuning.netlify.app/route.html">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="top solid" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nebula Tuning, home page"><img src="logo.png" width="40" height="40" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a class="nl" href="index.html#app">The app</a><a class="nl" href="index.html#tweaks">Tweaks</a><a class="nl keep" href="ping-test.html">Ping test</a><a class="nl" href="index.html#guides">Guides</a>
+    <a class="btn" href="index.html">Get Nebula</a>
+  </div>
+</nav>
+<main class="art">
+<article class="wrap"><header>
+<h1>Nebula Route setup</h1>
+<p class="meta">Your own free relay for Fortnite's Virginia servers, in about 15 minutes.</p>
+</header>
+<div class="prose">
+<div class="short"><p>Nebula Route sends your traffic to Fortnite's Virginia servers through a small server you own nearby, instead of your internet provider's usual path. Everything else stays on your normal connection, including matches in Ohio, the other NA East city. <a href="ping-test.html">Test first which of the two is closer to you.</a> The server runs on Oracle Cloud's <strong>Always Free</strong> tier.</p></div>
+
+<h2>1. Create an Oracle Cloud account</h2>
+<ol>
+<li>Go to <a href="https://signup.cloud.oracle.com">signup.cloud.oracle.com</a>. An adult has to sign up, because Oracle verifies ID with a card. Always Free resources aren't charged.</li>
+<li>For <strong>Home Region</strong>, pick <strong>US East (Ashburn)</strong>. This can't be changed later.</li>
+</ol>
+
+<h2>2. Create the server</h2>
+<ol>
+<li>In the Oracle console open <strong>Compute → Instances → Create instance</strong>. Name it <code>nebula-relay</code>.</li>
+<li><strong>Image:</strong> Canonical Ubuntu 24.04.</li>
+<li><strong>Shape:</strong> Ampere <strong>VM.Standard.A1.Flex</strong> (1 OCPU, 6 GB). If Ashburn is out of capacity, use AMD <strong>VM.Standard.E2.1.Micro</strong>. Both are Always Free.</li>
+<li><strong>Networking:</strong> keep the defaults and make sure <em>Assign a public IPv4 address</em> is on.</li>
+<li><strong>SSH keys:</strong> choose <em>Generate a key pair for me</em> and download the private key.</li>
+<li>Click <strong>Create</strong> and wait for <em>Running</em>. Note the <strong>Public IP address</strong>.</li>
+</ol>
+
+<h2>3. Open the relay port</h2>
+<ol>
+<li>On the instance page open the <strong>Subnet</strong>, then its <strong>Default Security List</strong>.</li>
+<li><strong>Add Ingress Rules</strong>: Source CIDR <code>0.0.0.0/0</code>, IP Protocol <strong>UDP</strong>, Destination Port <code>51820</code>. Save.</li>
+</ol>
+
+<h2>4. Install the relay</h2>
+<p>Connect to the server (Oracle's <strong>Cloud Shell</strong>, the <code>&gt;_</code> button at the top, or any SSH app) as <code>ubuntu@&lt;public IP&gt;</code>, then paste:</p>
+<pre>curl -fsSLO https://nebula-tuning.netlify.app/relay/setup.sh
+curl -fsSL https://nebula-tuning.netlify.app/relay/nebula-relay.sh -o nebula-relay
+sudo bash setup.sh</pre>
+<p>It installs WireGuard, opens UDP 51820 in the server's own firewall, and starts the relay.</p>
+
+<h2>5. Connect your PC</h2>
+<ol>
+<li>In Nebula open <strong>Ping Lab → Nebula Route</strong> and click <strong>Copy PC key</strong>.</li>
+<li>On the server run <code>sudo nebula-relay add &lt;paste the key&gt;</code>.</li>
+<li>Copy the code it prints (it starts with <code>NR1-</code>), paste it into Nebula and click <strong>Save</strong>.</li>
+<li>Click <strong>Turn on</strong>. Nebula shows your ping direct and through the relay. Keep it on only if it's faster.</li>
+</ol>
+<p class="short">Turn it on <strong>before</strong> you join a match. Switching paths during a match disconnects you. Closing Nebula turns it off.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>Only traffic to Amazon's data centers in Virginia, where these Fortnite servers run, goes through the relay.</li>
+<li>Nebula uses WireGuard's official signed Windows driver. It never touches the game or anti-cheat.</li>
+<li>If the relay stops answering, Nebula switches back to your normal connection by itself.</li>
+<li>A match uses about 50–100 MB per hour. The free tier includes 10 TB a month.</li>
+<li>Friends: run <code>sudo nebula-relay add</code> with their PC key. Remove with <code>sudo nebula-relay remove &lt;key&gt;</code>.</li>
+<li>Whether it helps depends on your provider's route: on a good route it saves nothing, on a bad one it can. Nebula shows your ping both ways, so you can see which one you have.</li>
+</ul>
+</div>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nebula Tuning, home page"><img src="logo.png" width="34" height="34" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a href="privacy.html">Privacy</a>
+    <span>Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
+  </div>
+</footer>
+</body>
+</html>

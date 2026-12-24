@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortnite Stutters at High FPS? Check Your 1% Lows</title>
+<meta name="description" content="Why Fortnite can stutter at 200 FPS, what 1% lows and 0.1% lows mean, how to measure them for free, and how to find the cause step by step.">
+<link rel="canonical" href="https://nebula-tuning.netlify.app/guides/fortnite-1-percent-lows-stutter.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nebula Tuning">
+<meta property="og:title" content="Fortnite Stutters at High FPS? Check Your 1% Lows">
+<meta property="og:description" content="Why Fortnite can stutter at 200 FPS, what 1% lows and 0.1% lows mean, how to measure them for free, and how to find the cause step by step.">
+<meta property="og:url" content="https://nebula-tuning.netlify.app/guides/fortnite-1-percent-lows-stutter.html">
+<meta property="og:image" content="https://nebula-tuning.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"High FPS, but Fortnite stutters","description":"Why Fortnite can stutter at 200 FPS, what 1% lows and 0.1% lows mean, how to measure them for free, and how to find the cause step by step.","mainEntityOfPage":"https://nebula-tuning.netlify.app/guides/fortnite-1-percent-lows-stutter.html","image":"https://nebula-tuning.netlify.app/og-image.png","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Nebula Tuning","url":"https://nebula-tuning.netlify.app/"},"publisher":{"@type":"Organization","name":"Nebula Tuning","url":"https://nebula-tuning.netlify.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nebula Tuning","item":"https://nebula-tuning.netlify.app/"},{"@type":"ListItem","position":2,"name":"High FPS, but Fortnite stutters","item":"https://nebula-tuning.netlify.app/guides/fortnite-1-percent-lows-stutter.html"}]}]}</script>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/space-700.woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="top solid" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Nebula Tuning, home page"><img src="../logo.png" width="40" height="40" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a class="nl" href="../index.html#app">The app</a><a class="nl" href="../index.html#tweaks">Tweaks</a><a class="nl keep" href="../ping-test.html">Ping test</a><a class="nl" href="../index.html#guides">Guides</a>
+    <a class="btn" href="../index.html">Get Nebula</a>
+  </div>
+</nav>
+<main class="art">
+<article class="wrap">
+<header>
+<p class="crumb"><a href="../index.html#guides">All guides</a></p>
+<h1>High FPS, but Fortnite stutters</h1>
+<p class="meta">By the makers of Nebula Tuning. Written and checked on <time datetime="2026-12-24">December 24, 2026</time>.</p>
+</header>
+<div class="prose">
+<div class="short"><p>Your FPS counter shows an average, and an average hides single slow frames. The 1% low shows them. If it's far below your average, something keeps interrupting the game, and that's what you need to find.</p></div>
+
+<h2>What 1% lows mean</h2>
+<p>At 200 FPS, a new picture appears every 5 milliseconds. Now one picture takes 25. You lose sight of the enemy for a moment, but over a whole second the counter only drops from 200 to 196.</p>
+<ul>
+<li><b>Average FPS</b> is all frames divided by the time.</li>
+<li><b>1% low</b> takes the slowest one percent of all frames and shows their speed as FPS. These are the hitches you feel.</li>
+<li><b>0.1% low</b> is the same for the slowest one in a thousand: the really bad moments. It needs a longer recording to mean something.</li>
+</ul>
+<p>There's no official limit for "good". Compare your own runs. A 1% low at half of the average or less is a sign worth following.</p>
+
+<h2>How to measure it</h2>
+<p>The counter in Fortnite doesn't show lows. These free tools do, and they read the frame times from Windows without touching the game:</p>
+<ul>
+<li><a href="https://github.com/GameTechDev/PresentMon">PresentMon</a>, from Intel's GameTechDev team</li>
+<li><a href="https://www.capframex.com/">CapFrameX</a>, with charts</li>
+<li><a href="../index.html#benchmark">Nebula Tuning</a>, our app, with a comparison of before and after</li>
+</ul>
+<h3>So that the result means something</h3>
+<ol>
+<li>Use the same replay or the same Creative map, never a normal match. No two matches are alike.</li>
+<li>Record at least 60 seconds, two times. The difference between these two equal runs is your noise.</li>
+<li>Change <b>one</b> thing.</li>
+<li>Record twice again. Only a difference that is bigger than the noise counts.</li>
+</ol>
+
+<h2>Find the cause, most likely first</h2>
+<h3>Something runs next to the game</h3>
+<p>Open the Task Manager while you play and sort by processor, then by graphics card. Browsers with videos, launchers, recording and RGB programs are typical. Close one, and measure again.</p>
+<h3>The memory is full</h3>
+<p>Look at Memory in the Task Manager. If it's above about 90%, Windows moves data to the drive in the middle of the match. Close programs first; more memory is the lasting answer.</p>
+<h3>The game is still preparing</h3>
+<p>After a Fortnite update, a new graphics driver or a new rendering mode, the game has to prepare its shaders again. The first matches can stutter, and then it gets better by itself.</p>
+<h3>The PC gets too hot</h3>
+<p>If it runs well for ten minutes and then gets worse, check the temperatures. Processors and graphics cards slow down to protect themselves. Dust is a common reason.</p>
+<h3>The settings ask for too much</h3>
+<p>If the graphics card sits at 100% and the lows are bad, lower effects, shadows and textures. <a href="best-fortnite-settings-fps-input-delay.html">Which settings to change first</a></p>
+
+<h2>Or is it your connection?</h2>
+<p>Lag feels similar, but looks different. When your FPS stutter, the whole picture stops. When your connection stutters, the picture stays smooth, but players jump and your builds appear late. In that case <a href="fortnite-lag-test.html">test your connection</a>; no FPS setting will help.</p>
+<div class="ask"><p>Nebula records every frame, works out the lows and stutters, and compares runs before and after a change.</p><a class="btn" href="../index.html">See Nebula Tuning</a></div>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/GameTechDev/PresentMon" rel="noopener">PresentMon: how frame times are read from Windows</a></li>
+<li>The numbers in the example: 199 frames of 5 ms and one of 25 ms take 1.02 seconds, which is 196 FPS</li>
+</ul>
+</div>
+</article>
+<div class="wrap next">
+<h2>More guides</h2>
+<ul>
+<li><a href="fortnite-lag-test.html">Where does your Fortnite lag come from?</a></li>
+<li><a href="fortnite-tweaks-that-do-nothing.html">Fortnite tweaks that do nothing</a></li>
+<li><a href="best-fortnite-settings-fps-input-delay.html">Best Fortnite settings for FPS and input delay</a></li>
+<li><a href="is-an-fps-booster-safe.html">Is an FPS booster safe for Fortnite?</a></li>
+</ul>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Nebula Tuning, home page"><img src="../logo.png" width="34" height="34" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a href="../privacy.html">Privacy</a>
+    <span>Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
+  </div>
+</footer>
+</body>
+</html>

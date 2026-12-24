@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nebula Tuning – Free Fortnite FPS Booster for Windows 10 &amp; 11</title>
-<meta name="description" content="Get more FPS and smoother 1% lows in Fortnite. Free Windows optimizer with 44 real, reversible tweaks, a built-in benchmark and zero anti-cheat contact.">
+<title>Nebula Tuning: Free Fortnite FPS Optimizer for Windows</title>
+<meta name="description" content="Free Fortnite optimizer for Windows 10 and 11. 44 reversible tweaks, each with its reason, a built-in FPS benchmark and a lag test for every server city. Never touches the game.">
 <link rel="canonical" href="https://nebula-tuning.netlify.app/">
 <meta name="google-site-verification" content="AEo9H1xjboMN9_R3_k0vq8IrvO7iJY0fyDCtAcuJdj0">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,17 +16,14 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nebula Tuning">
-<meta property="og:title" content="Nebula Tuning – More FPS in Fortnite. Nothing you can't undo.">
-<meta property="og:description" content="Free Windows optimizer for Fortnite: 44 real, reversible tweaks, a built-in FPS benchmark, and nothing that touches the game or its anti-cheat.">
+<meta property="og:title" content="Tune your PC for Fortnite. Keep the receipts.">
+<meta property="og:description" content="A free Windows optimizer that tells you why, writes down what was there before, and puts it back exactly when you ask.">
 <meta property="og:url" content="https://nebula-tuning.netlify.app/">
 <meta property="og:image" content="https://nebula-tuning.netlify.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nebula Tuning: More FPS in Fortnite. Nothing you can't undo.">
+<meta property="og:image:alt" content="Nebula Tuning: Tune your PC for Fortnite. Keep the receipts.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nebula Tuning – More FPS in Fortnite. Nothing you can't undo.">
-<meta name="twitter:description" content="Free Windows optimizer: 44 real, reversible tweaks, a built-in FPS benchmark, zero anti-cheat contact.">
-<meta name="twitter:image" content="https://nebula-tuning.netlify.app/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,12 +32,13 @@
     {
       "@type": "SoftwareApplication",
       "name": "Nebula Tuning",
-      "description": "A free Windows 10 and 11 optimizer for Fortnite. It applies only real, reversible tweaks, measures FPS before and after with a built-in benchmark, and never touches the game or its anti-cheat.",
+      "description": "A free Windows 10 and 11 optimizer for Fortnite. It explains and records every setting it changes, restores the exact original on request, measures FPS with a built-in benchmark, and never touches the game or its anti-cheat.",
       "url": "https://nebula-tuning.netlify.app/",
       "image": "https://nebula-tuning.netlify.app/og-image.png",
+      "screenshot": "https://nebula-tuning.netlify.app/shots/home.jpg",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "1.4.0",
+      "softwareVersion": "2.0.0",
       "fileSize": "50MB",
       "downloadUrl": "https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -48,900 +46,632 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="shots/dashboard.jpg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/space-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-400.woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <style>
-/* NEBULA TUNING — same brand system as the desktop app.
-   Ground #07060d · purple #6d28d9 → magenta #db2777 → cyan #22d3ee · Space Grotesk display, Inter text, mono labels. */
-:root{color-scheme:dark;
-  --bg:#07060d;--card:rgba(255,255,255,.028);--card2:rgba(255,255,255,.05);
-  --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.12);--line3:rgba(255,255,255,.2);
-  --ink:#f5f3ff;--sub:#aca6c2;--dim:#77708f;
-  --pur:#6d28d9;--mag:#db2777;--cy:#22d3ee;--lav:#a78bfa;--ok:#34d399;
-  --brand:linear-gradient(100deg,#7c3aed,#db2777 52%,#22d3ee);
-  --ease:cubic-bezier(.16,1,.3,1);
-  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
-  --disp:"Space Grotesk",Inter,system-ui,sans-serif;
-  --pad:max(4.5vw,20px);--r:18px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.04;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-::selection{background:rgba(219,39,119,.45)}
-a{color:inherit}
-img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance;font-weight:600}
-h2{font-size:clamp(34px,4.4vw,58px);letter-spacing:-.035em;line-height:1.03}
-h3{font-size:18px;letter-spacing:-.01em;line-height:1.3}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
-.sec{padding-block:clamp(60px,7vw,104px);position:relative;isolation:isolate}
-.sec::before{content:"";position:absolute;inset:-30% 0;z-index:-1;pointer-events:none;background:radial-gradient(min(620px,60vw) 420px at var(--gx,50%) var(--gy,50%),rgba(var(--gc,109,40,217),.12),transparent 100%)}
-.kicker{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lav);display:inline-flex;align-items:center;gap:10px;margin-bottom:20px}
-.kicker::before{content:"";width:22px;height:1px;background:var(--brand)}
-.lead{color:var(--sub);font-size:clamp(16.5px,1.3vw,18.5px);max-width:54ch;line-height:1.65}
-.g{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;margin-bottom:clamp(36px,4.5vw,56px)}
-.head.c{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
-.head.c .lead{margin-inline:auto}
-@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr);gap:16px}}
+section{padding-block:clamp(76px,9.5vw,150px);position:relative}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
 
-/* surfaces: one card style everywhere, with a pointer-following light */
-.card{position:relative;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
-.spot::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.11),transparent 60%)}
-.spot:hover::after{opacity:1}
-.spot{transition:box-shadow .35s,transform .45s var(--ease)}
-.spot:hover{box-shadow:inset 0 0 0 1px var(--line3),inset 0 1px 0 rgba(255,255,255,.07)}
+/* first screen: the promise, and the receipt that proves it */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-items:center;padding-block:112px 72px;overflow:hidden;isolation:isolate}
+#core{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,404px);gap:clamp(36px,6vw,104px);align-items:center}
+h1{font-size:clamp(45px,6.5vw,92px);letter-spacing:-.045em;line-height:.95}
+h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8b5cf6 4%,#e0358a 34%,#22d3ee 66%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+.hero .lead{margin:24px 0 34px;color:#cfc8e2}
+.get{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.fine{color:var(--sub);font-size:15px;margin-top:22px;line-height:1.75}
+.paper{--z:11px;background:var(--paper);color:var(--pen);font:14.5px/1.4 var(--mono);padding:26px 24px 30px;position:relative;transform:rotate(1.6deg);filter:drop-shadow(0 34px 60px rgba(0,0,0,.6));
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/calc(2*var(--z)) 51% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/calc(2*var(--z)) 51% repeat-x}
+.js .rwrap{animation:print 1.5s .25s cubic-bezier(.3,.7,.2,1) both}
+@keyframes print{from{clip-path:inset(0 -200px 100%);transform:translateY(-34px)}to{clip-path:inset(-200px -200px -240px);transform:none}}
+.phead{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0 14px;border-bottom:1.5px dashed #a99cc9}
+.phead b{font:700 19px/1 var(--disp);letter-spacing:-.01em}
+.phead span,.paper small{color:var(--pen2);font-size:13px}
+.paper li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 0;border-bottom:1px dashed #cbc0e3}
+.paper li b{font-weight:700;display:block}
+.was{color:var(--pen2);position:relative}
+.now{font-weight:700;color:var(--pink-ink)}
+.paper li.back .now{color:var(--pen2);font-weight:400;text-decoration:line-through}
+.paper li.back .was{color:var(--pen);font-weight:700}
+.paper button{font:700 13px/1 var(--mono);color:var(--pen);background:none;border:1.5px solid var(--pen);border-radius:7px;min-height:38px;min-width:74px;cursor:pointer;transition:background .2s,color .2s}
+.paper button:hover,.paper li.back button{background:var(--pen);color:var(--paper)}
+.paper :focus-visible{outline-color:var(--mag)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:14px 0 6px}
+.sum b{font-size:15.5px}
+.sum .big{font:700 19px/1.2 var(--disp)}
+#motion{position:absolute;right:max(5vw,20px);bottom:20px;min-height:44px;display:inline-flex;align-items:center;gap:9px;background:none;border:0;color:var(--sub);font:400 14.5px/1 Inter,sans-serif;cursor:pointer;padding:0 4px}
+#motion:hover{color:var(--ink)}
+#motion i{width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%,0 0)}
+#motion[aria-pressed=false] i{clip-path:polygon(0 0,100% 50%,0 100%)}
+.fine a,.off a,.ticket p a{padding-block:12px}
+@media(max-width:960px){.hero{min-height:0;padding-block:104px 56px}.hgrid{grid-template-columns:minmax(0,1fr);gap:52px}.rwrap{max-width:430px;width:100%;justify-self:center}}
+@media(max-width:480px){.paper{padding-inline:18px;transform:rotate(.8deg)}.get .btn{width:100%}}
 
-/* buttons */
-.btn{--h:50px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--h);padding:0 24px;border-radius:12px;font:600 15.5px/1 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;border:0;transition:transform .35s var(--ease),box-shadow .3s,background .3s}
-.btn svg{flex:none}
-.btn.pri{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 52%),var(--brand);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px -8px rgba(219,39,119,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
-.btn.pri::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s var(--ease)}
-.btn.pri:hover::before{transform:translateX(120%)}
-.btn.pri:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 44px -10px rgba(219,39,119,.75),0 0 0 1px rgba(255,255,255,.14)}
-.btn:active{scale:.97}
-.btn.ghost{color:var(--ink);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);backdrop-filter:blur(8px)}
-.btn.ghost:hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line3)}
-.btn.lg{--h:56px;padding:0 28px;font-size:16px;border-radius:14px}
-.btn.off{pointer-events:none;opacity:.55}
-:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
-
-/* nav */
-nav{position:fixed;inset:12px 0 auto;z-index:50;pointer-events:none}
-nav .bar{pointer-events:auto;max-width:1240px;margin:0 auto;width:calc(100% - 2*var(--pad));display:flex;align-items:center;gap:24px;height:58px;padding:0 10px 0 18px;border-radius:16px;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
-nav.solid .bar{background:rgba(12,10,22,.66);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 0 0 1px var(--line2),0 20px 40px -20px rgba(0,0,0,.8)}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 15px/1 var(--disp);letter-spacing:.2em}
-.logo small{display:block;margin-top:4px;font-size:8.5px;letter-spacing:.5em;color:var(--sub);font-weight:500}
-.links{display:flex;gap:4px;margin-left:auto}
-.links a{text-decoration:none;color:var(--sub);font-size:14.5px;padding:8px 12px;border-radius:9px;transition:color .2s,background .2s}
-.links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
-.links a.cur{color:var(--ink)}
-nav .btn{--h:40px;padding:0 18px;font-size:14px;border-radius:10px}
-#prog{position:absolute;left:18px;right:18px;bottom:0;height:1px;transform-origin:0 50%;transform:scaleX(0);background:var(--brand);opacity:0;transition:opacity .4s}
-nav.solid #prog{opacity:.9}
-@media(max-width:940px){.links{display:none}nav .btn{margin-left:auto}}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 72px;overflow:hidden;isolation:isolate}
-#core{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(transparent,var(--bg));z-index:-1;pointer-events:none}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%}
-.htext{display:grid;gap:26px;justify-items:start}
-.tag{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);font-size:13.5px;color:var(--sub);text-decoration:none;backdrop-filter:blur(8px);transition:box-shadow .3s,color .3s}
-.tag b{white-space:nowrap;font:700 11px/1 var(--mono);letter-spacing:.08em;color:#fff;padding:5px 9px;border-radius:999px;background:var(--brand)}
-.tag:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line3)}
-.tag svg{transition:transform .3s var(--ease)}.tag:hover svg{transform:translateX(3px)}
-.hero h1{font-size:clamp(46px,6.2vw,96px);line-height:.95;letter-spacing:-.05em;font-weight:700}
-.hero h1 span{display:block;padding-bottom:.08em;margin-bottom:-.08em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.fine{font:12.5px/1.6 var(--mono);color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 16px}
-.fine a{color:var(--sub)}
-.fine i{font-style:normal;color:var(--ok)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.pills span{display:inline-flex;align-items:baseline;gap:7px;padding:8px 13px;border-radius:10px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;color:var(--sub)}
-.pills b{font:600 15px/1 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums}
-.hshot{position:relative;width:128%;perspective:1800px}
-.hshot .win{position:relative;border-radius:16px;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.06) 35%,rgba(255,255,255,.02));box-shadow:0 50px 120px -30px rgba(0,0,0,.9),0 0 140px -30px rgba(219,39,119,.45);transform:rotateY(calc(-14deg + var(--ry,0deg))) rotateX(calc(5deg + var(--rx,0deg))) rotate(1deg);transform-origin:0 50%;transition:transform .9s var(--ease);will-change:transform}
-.hshot .win img{border-radius:15px;width:100%;height:auto}
-.hshot .win::after{content:"";position:absolute;inset:1px;border-radius:15px;background:linear-gradient(115deg,rgba(255,255,255,.08),transparent 30%);pointer-events:none}
-.float{position:absolute;left:-5%;bottom:-8%;width:34%;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line3),0 30px 60px -15px rgba(0,0,0,.85);animation:bob 7s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-10px)}}
-@media(max-width:980px){.hgrid{grid-template-columns:minmax(0,1fr)}.hshot{width:100%;margin-top:12px}.hshot .win{transform:none}.float{left:3%;bottom:-10%;width:40%}}
-
-/* app preview */
-.stage{position:relative;padding-top:26px}
-.stage .seg{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3}
-.frame{position:relative;border-radius:22px;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 40%,rgba(255,255,255,.02));box-shadow:0 60px 140px -30px rgba(0,0,0,.85),0 0 160px -40px rgba(109,40,217,.55);transform-origin:50% 0;will-change:transform}
-.screen{position:relative;border-radius:21px;overflow:hidden;background:#0b0916;transition:height .7s var(--ease)}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:scale(1.02);transition:opacity .6s var(--ease),transform 1s var(--ease)}
+/* the app */
+.tour{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:clamp(38px,5vw,66px)}
+.tabs{display:grid;gap:2px;position:relative}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:17px 0 17px 22px;border-left:2px solid var(--line);color:var(--sub);transition:color .25s,border-color .25s}
+.tabs button b{display:block;font:500 21px/1.25 var(--disp);letter-spacing:-.015em}
+.tabs button span{display:grid;grid-template-rows:0fr;font-size:15.5px;line-height:1.5;transition:grid-template-rows .45s var(--ease),margin .45s var(--ease)}
+.tabs button i{font-style:normal;overflow:hidden}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--pink)}
+.tabs button[aria-selected=true] span{grid-template-rows:1fr;margin-top:7px;color:var(--sub)}
+.tabs button:focus-visible{outline:2px solid var(--cy);outline-offset:-2px;border-radius:6px}
+.screen{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line2),0 50px 120px -40px rgba(124,58,237,.6),0 30px 70px rgba(0,0,0,.55);background:var(--raise)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.014);transition:opacity .45s,transform .7s var(--ease)}
 .screen img.on{opacity:1;transform:none}
-.pins{position:absolute;inset:0;pointer-events:none}
-.pin{position:absolute;left:var(--x);top:var(--y);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .6s var(--ease)}
-.pins.on .pin{opacity:1;transform:none;transition-delay:calc(.35s + var(--i)*.12s)}
-.pin i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(219,39,119,.35),0 0 20px #db2777}
-.pin i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(255,255,255,.6);animation:ping 2.4s var(--ease) infinite}
-@keyframes ping{to{transform:scale(2.6);opacity:0}}
-.pin span{position:absolute;top:-15px;white-space:nowrap;padding:6px 11px;border-radius:9px;font:600 12.5px/1.4 Inter,sans-serif;color:#fff;background:rgba(12,10,22,.82);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line3),0 10px 30px rgba(0,0,0,.5)}
-.pin.r span{left:16px}.pin.l span{right:16px}
-@media(max-width:760px){.pins{display:none}}
-.seg div{display:inline-flex;gap:3px;padding:4px;border-radius:14px;background:rgba(16,13,28,.85);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line2),0 14px 30px -10px rgba(0,0,0,.8);position:relative}
-.seg button{all:unset;cursor:pointer;position:relative;z-index:1;padding:10px 18px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--sub);transition:color .25s;white-space:nowrap}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-selected=true]{color:#fff}
-.seg .thumb{position:absolute;z-index:0;top:4px;bottom:4px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.05);transition:left .5s var(--ease),width .5s var(--ease)}
-.cap{text-align:center;color:var(--sub);margin-top:22px;min-height:1.6em;font-size:15.5px;transition:opacity .3s}
-@media(max-width:560px){.seg button{padding:9px 12px;font-size:13.5px}}
+.cap{color:var(--dim);font-size:14.5px;margin-top:18px}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr);gap:20px}.shotcol{order:-1}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.tabs button{padding:12px 4px;border-left:0;border-top:2px solid var(--line);text-align:center}.tabs button b{font-size:16px}.tabs button span{display:none}.screen{border-radius:10px}}
 
-/* benchmark */
-.bench{padding:clamp(20px,2.6vw,32px)}
-.btop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-.stats{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
-.stats b{display:block;font:600 clamp(36px,4.6vw,60px)/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.stats span{display:block;margin-top:8px;font:11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.stats em{display:inline-block;margin-top:8px;font:600 12px/1 var(--mono);font-style:normal;color:var(--ok);padding:5px 8px;border-radius:7px;background:rgba(52,211,153,.1)}
-.stats em:empty{display:none}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--sub);margin-bottom:8px}
-.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
-.plot{position:relative;height:clamp(220px,26vw,330px);touch-action:pan-y}
-.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tip{position:absolute;top:6px;pointer-events:none;padding:9px 12px;border-radius:10px;background:rgba(12,10,22,.92);box-shadow:inset 0 0 0 1px var(--line2),0 10px 30px rgba(0,0,0,.5);font:12.5px/1.5 var(--mono);white-space:nowrap;opacity:0;transition:opacity .15s;transform:translateX(-50%)}
-.tip b{color:var(--ink);font-weight:600}
-.note{color:var(--dim);font-size:12.5px;margin-top:14px}
-.defs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
-.def{padding:18px}
-.def b{display:block;font:600 12px/1.4 var(--mono);color:var(--lav);letter-spacing:.08em;margin-bottom:8px}
-.def p{color:var(--sub);font-size:14px;line-height:1.55}
-@media(max-width:1060px){.defs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.defs{grid-template-columns:repeat(2,minmax(0,1fr))}.def:last-child{grid-column:1/-1}.def{padding:15px}.btop{flex-direction:column;align-items:flex-start}}
+/* the ones that went */
+.gone{border-block:1px solid var(--line);background:linear-gradient(180deg,rgba(219,39,119,.075),transparent 70%)}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42ch);gap:24px 60px;align-items:end;margin-bottom:clamp(30px,4vw,54px)}
+.gone details{border-top:1px solid var(--line)}
+.gone details:last-of-type{border-bottom:1px solid var(--line)}
+.gone summary{display:flex;align-items:center;gap:18px;padding:13px 0;font:500 clamp(21px,2.75vw,36px)/1.18 var(--disp);letter-spacing:-.025em;color:var(--dim);transition:color .25s}
+.gone summary span{background:linear-gradient(var(--mag),var(--mag)) 0 56%/100% 2px no-repeat;transition:background-size .5s var(--ease)}
+.gone summary:hover,.gone details[open] summary{color:var(--ink)}
+.gone details[open] summary span{background-size:0 2px}
+.gone summary::after,.faq summary::after{content:"";width:13px;height:13px;margin-left:auto;flex:none;background:linear-gradient(currentColor,currentColor) 50%/13px 1.6px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.6px 13px no-repeat;transition:transform .35s var(--ease)}
+.gone details[open] summary::after,.faq details[open] summary::after{transform:rotate(45deg)}
+.gone details p{max-width:66ch;color:var(--sub);padding-bottom:24px}
+details::details-content{block-size:0;overflow:clip;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
+details[open]::details-content{block-size:auto}
+@media(max-width:860px){.ghead{grid-template-columns:minmax(0,1fr)}}
 
-/* tweak explorer */
-.ctabs{display:flex;justify-content:center;margin-bottom:26px}
-.ctabs>div{max-width:100%;overflow-x:auto;scrollbar-width:none}
-.ctabs>div::-webkit-scrollbar{display:none}
-.ctabs button span{font:11px var(--mono);color:var(--dim);margin-left:6px}
-.ctabs button[aria-selected=true] span{color:var(--lav)}
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-height:300px}
-.tw{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;animation:tin .6s var(--ease) both;animation-delay:calc(var(--i)*40ms)}
-.tw .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.tw h3{font-size:16.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tw p{color:var(--sub);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.pro{font:700 10px/1 var(--mono);letter-spacing:.08em;padding:4px 7px;border-radius:6px;background:var(--brand);color:#fff}
-.imp{flex:none;display:flex;align-items:center;gap:7px;font:11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
-.imp i{display:inline-flex;gap:3px;align-items:flex-end;height:12px}
-.imp i s{width:4px;border-radius:1px;background:rgba(255,255,255,.14)}
-.imp i s:nth-child(1){height:5px}.imp i s:nth-child(2){height:8px}.imp i s:nth-child(3){height:12px}
-.imp i s.on{background:linear-gradient(#f0abfc,#a78bfa)}
-@keyframes tin{from{opacity:0;transform:translateY(12px) scale(.98)}}
-@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.tgrid{grid-template-columns:minmax(0,1fr)}.ctabs{justify-content:flex-start}}
+/* the ones that stayed */
+.kept{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:clamp(30px,6vw,96px);align-items:start}
+.kept>div:first-child{position:sticky;top:112px}
+.kept .lead{margin:22px 0 20px}
+.cat{border-top:1px solid var(--line)}
+.cat:last-child{border-bottom:1px solid var(--line)}
+.cat>summary{display:flex;align-items:baseline;gap:14px;padding:19px 0;font:500 24px/1.2 var(--disp);letter-spacing:-.02em}
+.cat>summary i{font:400 15px/1 Inter,sans-serif;letter-spacing:0;color:var(--dim);margin-left:auto}
+.cat>summary:hover{color:var(--lav)}
+.cat ul{padding-bottom:26px}
+.cat li{padding:15px 0 15px 20px;border-left:2px solid var(--line);margin-left:2px}
+.cat li.High{border-color:var(--cy)}.cat li.Medium{border-color:var(--lav)}
+.cat li b{font-weight:600}
+.cat li em{font-style:normal;font-size:14px;color:var(--dim);margin-left:10px;white-space:nowrap}
+.cat li.High em{color:var(--cy)}.cat li.Medium em{color:var(--lav)}
+.cat li p{color:var(--sub);font-size:15.5px;line-height:1.55;margin-top:3px;max-width:66ch}
+@media(max-width:900px){.kept{grid-template-columns:minmax(0,1fr)}.kept>div:first-child{position:static}}
 
-/* safety */
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rule{padding:24px}
-.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(145deg,rgba(124,58,237,.3),rgba(219,39,119,.18));box-shadow:inset 0 0 0 1px rgba(167,139,250,.3),inset 0 1px 0 rgba(255,255,255,.15)}
-.ico svg{width:20px;height:20px;fill:none;stroke:#e9d5ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.rule h3{margin-bottom:6px}
-.rule p{color:var(--sub);font-size:14.5px}
-@media(max-width:980px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}}
-.term{margin-top:12px;font:13.5px/1.6 var(--mono)}
-.term .tb{display:flex;align-items:center;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line);color:var(--dim);font-size:12px}
-.term .tb i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}
-.term .tb span{margin-left:8px}
-.term .tb em{margin-left:auto;font-style:normal;font-family:Inter,sans-serif;font-size:12px}
-.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;padding:14px 18px 16px}
-.ln{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .6s var(--ease)}
-.in .ln{opacity:1;transform:none}
-.ln time{color:var(--dim)}
-.ln .a{color:var(--ok)}.ln .u{color:var(--lav)}
-.ln small{display:block;color:var(--dim);font-size:12px}
-@media(max-width:900px){.lines{grid-template-columns:minmax(0,1fr)}}
+/* same average, different game */
+.runs{margin-top:clamp(34px,4.5vw,58px);position:relative}
+.run{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:clamp(18px,3vw,48px);align-items:center;border-top:1px solid var(--line);padding-block:20px}
+.run svg{display:block;width:100%;height:clamp(108px,13vw,168px);overflow:visible}
+.run dl{margin:0}
+.run dt{color:var(--sub);font-size:14.5px}
+.run dd{margin:0 0 10px;font:700 34px/1.1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.run dd:last-child{margin:0}
+.run.good dd.lo{color:var(--cy)}.run.bad dd.lo{color:var(--pink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(30px,6vw,96px);margin-top:36px;color:var(--sub)}
+@media(max-width:700px){.run{grid-template-columns:minmax(0,1fr);gap:6px}.run dl{display:grid;grid-template-columns:auto auto 1fr;grid-auto-flow:column;grid-template-rows:auto auto;gap:0 30px}.run dd{font-size:28px;margin:0}.two{grid-template-columns:minmax(0,1fr)}}
 
-/* ping lab */
-.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
-.labshot{position:relative}
-.labshot .shot{border-radius:18px;overflow:hidden;aspect-ratio:1336/760;position:relative;box-shadow:inset 0 0 0 1px var(--line2),0 40px 100px -30px rgba(0,0,0,.8),0 0 120px -40px rgba(34,211,238,.35)}
-.labshot .shot img{position:absolute;width:119.8%;height:auto;max-width:none;left:-19.76%;top:-16.6%}
+/* the way to the server */
+.lab{background:radial-gradient(48% 60% at 84% 44%,rgba(34,211,238,.1),transparent)}
+.way{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);margin:clamp(40px,5vw,72px) 0 46px}
+.way li{position:relative;padding-top:40px;padding-right:26px}
+.way li::before{content:"";position:absolute;top:3px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--lav)}
+.way li::after{content:"";position:absolute;top:11px;left:26px;right:8px;height:2px;background:linear-gradient(90deg,var(--lav),var(--lav)) 0/7px 2px no-repeat,repeating-linear-gradient(90deg,var(--line2) 0 5px,transparent 5px 11px);animation:go 1.9s linear infinite}
+.way li:nth-child(2)::after{animation-delay:.6s}.way li:nth-child(3)::after{animation-delay:1.2s}
+@keyframes go{from{background-position:-7px 0,0 0}to{background-position:calc(100% + 7px) 0,0 0}}
+.way li:last-child::after{display:none}
+.way li:last-child::before{box-shadow:inset 0 0 0 3px var(--cy),0 0 24px rgba(34,211,238,.55)}
+.way b{display:block;font:500 21px/1.2 var(--disp);letter-spacing:-.015em;margin-bottom:6px}
+.way p{color:var(--sub);font-size:15.5px;line-height:1.5}
+.pick{display:grid;grid-template-columns:auto 1fr auto;gap:9px 14px;align-items:center;margin-top:16px;font-size:15.5px}
+.pick i{height:5px;border-radius:3px;background:var(--dim);opacity:.6;transform-origin:left}
+.pick i.a{background:var(--cy);opacity:1}
+.pick strong{font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.way{grid-template-columns:minmax(0,1fr)}.way li{padding:0 0 32px 40px}.way li::after{top:28px;bottom:4px;left:8px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(var(--line2) 0 5px,transparent 5px 11px);animation:none}}
 
-.checks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.checks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;color:var(--sub)}
-.checks li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,#fff 0 2.5px,transparent 3px),var(--brand)}
-.checks b{color:var(--ink);font-weight:600}
-@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.labshot{order:2;margin-bottom:40px}}
+/* hands off */
+.off{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px)}
+.off h2{font-size:clamp(30px,3.5vw,46px);margin-bottom:26px}
+.off li{padding:14px 0;border-top:1px solid var(--line);color:var(--sub)}
+.off li b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.off{grid-template-columns:minmax(0,1fr)}}
 
-/* pricing */
-.plans{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:stretch}
-.plan{padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column;gap:14px}
-.plan.free{opacity:.92}
-.plan.pro2{background:radial-gradient(110% 80% at 100% 0%,rgba(219,39,119,.18),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(109,40,217,.22),transparent 60%),#0d0a18;box-shadow:0 40px 100px -40px rgba(219,39,119,.45)}
-.plan.pro2::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(167,139,250,.9),rgba(219,39,119,.5) 40%,rgba(34,211,238,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.plan .lbl{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.plan h3{font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
-.badge{font:700 10.5px/1 var(--mono);letter-spacing:.1em;padding:6px 9px;border-radius:999px;color:#fff;background:var(--brand)}
-.price{font:600 clamp(42px,4.6vw,60px)/1 var(--disp);letter-spacing:-.04em}
-.price small{font-size:15px;color:var(--dim);letter-spacing:0;font-family:Inter,sans-serif;font-weight:400;margin-left:8px}
-.plan ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:11px;flex:1}
-.pro2 ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 20px;align-content:start}
-.plan li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;color:var(--sub);font-size:14.5px}
-.plan li::before{content:"";width:11px;height:6px;margin-top:7px;border-left:2px solid var(--lav);border-bottom:2px solid var(--lav);transform:rotate(-45deg)}
-.plan li b{color:var(--ink);font-weight:600}
-.plan .btn{align-self:flex-start}
-.plan .small{color:var(--dim);font-size:13px}
-@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.pro2 ul{grid-template-columns:minmax(0,1fr)}}
+/* the warning */
+.warn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(36px,6vw,100px);align-items:start}
+.warn .lead{margin-top:22px}
+.warn ol{counter-reset:s;margin-top:34px}
+.warn ol li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:17px 0;border-top:1px solid var(--line);color:var(--sub)}
+.warn ol li::before{content:counter(s);font:700 30px/1.05 var(--disp);color:var(--lav)}
+.warn ol b{color:var(--ink);font-weight:600}
+.ticket{background:var(--paper);color:var(--pen);border-radius:4px;padding:28px 26px;font:14.5px/1.55 var(--mono);transform:rotate(-1.1deg);box-shadow:0 36px 80px -20px rgba(0,0,0,.8)}
+.ticket h3{font-size:22px;margin-bottom:10px}
+.ticket code{display:block;font:700 15px/1.6 var(--mono);overflow-wrap:anywhere;color:var(--pink-ink);border-block:1.5px dashed #a99cc9;margin:16px 0;padding:14px 0}
+.ticket kbd{font:inherit;background:#d9cff0;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.ticket button{font:700 14px/1 var(--mono);color:var(--paper);background:var(--pen);border:0;border-radius:8px;min-height:44px;padding:0 20px;margin-top:18px;cursor:pointer}
+@media(max-width:900px){.warn{grid-template-columns:minmax(0,1fr)}}
 
-/* privacy */
-.priv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
-.priv>.card{padding:clamp(24px,3vw,36px)}
-.net div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.net div:last-child{border-bottom:0;padding-bottom:0}
-.net b{font-weight:600}
-.net span{font:11.5px var(--mono);color:var(--lav);align-self:center;text-align:right;padding:4px 8px;border-radius:6px;background:rgba(167,139,250,.1)}
-.net p{grid-column:1/-1;color:var(--sub);font-size:14.5px}
-.never{color:var(--sub);display:grid;gap:10px;list-style:none;padding:0;margin:0 0 28px}
-.never li{position:relative;padding-left:26px}
-.never li::before,.never li::after{content:"";position:absolute;left:2px;top:.72em;width:12px;height:2px;border-radius:2px;background:#f87171;transform:rotate(45deg)}
-.never li::after{transform:rotate(-45deg)}
-.hash{display:block;margin-top:12px;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px var(--line);font:12.5px/1.6 var(--mono);word-break:break-all;color:var(--ink);cursor:copy;transition:box-shadow .2s}
-.hash:hover{box-shadow:inset 0 0 0 1px var(--line3)}
-code{font:13px var(--mono);background:rgba(255,255,255,.07);border-radius:6px;padding:1px 6px}
-@media(max-width:860px){.priv{grid-template-columns:minmax(0,1fr)}}
+/* price */
+.price{border-block:1px solid var(--line);padding-block:clamp(56px,6vw,92px)}
+.prow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px clamp(40px,7vw,120px);align-items:start}
+.prow .lead{margin-top:20px}
+.pro h3{font-size:25px;margin-bottom:10px}
+.pro p{color:var(--sub)}
+.pro .btn{margin-top:20px}
+#pronote{font-size:15px;color:var(--dim);margin-top:14px}
+@media(max-width:860px){.prow{grid-template-columns:minmax(0,1fr)}}
 
-/* faq */
-.faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px)}
-.faqs{display:grid;gap:8px}
-details{border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,box-shadow .3s}
-details[open]{background:var(--card2);box-shadow:inset 0 0 0 1px var(--line2)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:19px 22px;font-weight:600;font-size:16.5px}
-summary::-webkit-details-marker{display:none}
-summary i{flex:none;width:14px;height:14px;position:relative;margin-top:5px}
-summary i::before,summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;border-radius:2px;background:var(--lav);transition:transform .4s var(--ease)}
-summary i::after{transform:rotate(90deg)}
-details[open] summary i::after{transform:rotate(0)}
-details .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-details[open] .ans{grid-template-rows:1fr}
-details .ans>div{overflow:hidden}
-details p{color:var(--sub);padding:0 22px 22px;max-width:68ch}
-details a{color:var(--lav)}
-@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+/* guides */
+.guides ol{margin-top:clamp(28px,4vw,50px)}
+.guides li a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:8px clamp(20px,4vw,64px);align-items:center;padding:25px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .45s var(--ease),color .25s}
+.guides li:last-child a{border-bottom:1px solid var(--line)}
+.guides b{font:500 clamp(21px,2.1vw,28px)/1.2 var(--disp);letter-spacing:-.02em}
+.guides span{color:var(--sub);font-size:16px}
+.guides a::after{content:"→";font-size:22px;color:var(--lav)}
+.guides a:hover{padding-left:16px;color:var(--lav)}
+@media(max-width:760px){.guides li a{grid-template-columns:minmax(0,1fr) auto}.guides span{grid-row:2;grid-column:1}.guides a::after{grid-row:1/3;grid-column:2}}
 
-/* closing */
-.end{position:relative;overflow:hidden;text-align:center;padding-block:clamp(110px,14vw,180px);isolation:isolate}
-#core2{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
-.end h2{font-size:clamp(44px,7vw,96px);letter-spacing:-.05em;line-height:.95}
-.end .lead{margin:22px auto 34px;text-align:center}
-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--dim);font-size:13.5px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center}
-footer a{color:var(--sub);text-decoration:none}
-footer a:hover{color:var(--ink)}
+.faq .wrap{max-width:980px}
+.faq h2{margin-bottom:34px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;gap:20px;padding:21px 0;font:600 18px/1.35 Inter,sans-serif}
+.faq summary:hover{color:var(--lav)}
+.faq details p{color:var(--sub);max-width:70ch;padding-bottom:24px}
+.faq details a{color:var(--lav)}
 
-/* phone download bar */
-.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:rgba(14,11,26,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line2),0 20px 40px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .6s var(--ease)}
-.mbar.show{transform:none}
-.mbar span{font-size:13px;color:var(--sub);line-height:1.3}
-.mbar b{display:block;color:var(--ink);font-size:14px}
-.mbar .btn{--h:42px;margin-left:auto;padding:0 18px;font-size:14px}
-@media(max-width:760px){.mbar{display:flex}}
-
-/* motion */
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
-h2.rv,h1.rv{filter:blur(10px)}
-.rv.in{opacity:1;transform:none;filter:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.ln{opacity:1;transform:none;filter:none;transition:none}.tw{animation:none}.frame,.hshot .win{transform:none!important}.float{animation:none}.pin i::after{animation:none}}
+.end{text-align:center;overflow:hidden;isolation:isolate;padding-block:clamp(120px,15vw,220px)}
+#core2{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask:linear-gradient(transparent,#000 24% 78%,transparent);mask:linear-gradient(transparent,#000 24% 78%,transparent)}
+.end h2{font-size:clamp(42px,6.6vw,94px);letter-spacing:-.045em;margin-bottom:34px;text-shadow:0 4px 50px var(--bg)}
+.end p{color:#cfc8e2;margin-top:20px;font-size:15.5px}
 </style>
+<script>{let m;try{m=localStorage.getItem('motion')}catch{}document.documentElement.classList.add('js',(m?m==='on':!matchMedia('(prefers-reduced-motion: reduce)').matches)?'lively':'calm')}</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".5" stop-color="#db2777"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
 
-<nav id="nav">
-  <div class="bar">
-    <a class="logo" href="#top" aria-label="Nebula Tuning home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 1-11.3 8M16 9a7 7 0 1 1-6.6 4.7M16 14a2 2 0 1 1 0 4" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg><span>NEBULA<small>TUNING</small></span></a>
-    <div class="links" id="links"><a href="#app">The app</a><a href="#proof">Benchmark</a><a href="#tweaks">Tweaks</a><a href="#safety">Safety</a><a href="#pro">Pricing</a><a href="#faq">FAQ</a></div>
-    <a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download</a>
-    <span id="prog" aria-hidden="true"></span>
+<nav class="top" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nebula Tuning, to the top"><img src="logo.png" width="40" height="40" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a class="nl" href="#app">The app</a><a class="nl" href="#tweaks">Tweaks</a><a class="nl keep" href="ping-test.html">Ping test</a><a class="nl" href="#guides">Guides</a><a class="nl" href="#faq">Questions</a>
+    <a class="btn dl" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download</a>
   </div>
 </nav>
 
+<main>
 <header class="hero" id="top">
   <canvas id="core" aria-hidden="true"></canvas>
-  <div class="wrap" style="width:100%">
-    <div class="hgrid">
-      <div class="htext">
-        <a class="tag rv" href="#app"><b>NEW IN 1.4</b>Live network monitor and a fresh look <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
-        <h1 class="rv" style="--d:.08s"><span>More frames.</span><span class="g">Nothing you can't undo.</span></h1>
-        <p class="lead rv" style="--d:.16s">A Windows optimizer built for Fortnite. Only changes with a measurable effect, each one logged, and your PC back exactly as it was in one click.</p>
-        <div class="cta rv" style="--d:.24s">
-          <a class="btn pri lg mag" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Windows</a>
-          <a class="btn ghost lg" href="#app">See the app</a>
-        </div>
-        <p class="fine rv" style="--d:.3s"><span>Free · v1.4.0 · Windows 10 &amp; 11 · 50 MB</span><span><i>●</i> <a href="#verify">SHA-256 published</a></span><a href="#smartscreen">Windows may warn: here's why</a></p>
-        <div class="pills rv" style="--d:.36s"><span><b data-count="53">53</b>tweaks</span><span><b data-count="100" data-suffix="%">100%</b>reversible</span><span><b>0</b>anti-cheat contact</span><span><b>0</b>telemetry</span></div>
+  <div class="wrap hgrid">
+    <div>
+      <h1>Tune your PC for Fortnite. <em>Keep the receipts.</em></h1>
+      <p class="lead">Nebula is a free Windows optimizer. For every setting it changes, it tells you why, writes down what was there before, and puts it back exactly when you ask.</p>
+      <div class="get">
+        <a class="btn lg dl spin" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download for Windows</a>
+        <a class="link" href="#app">See the app</a>
       </div>
-      <div class="hshot rv" style="--d:.2s" id="hshot">
-        <div class="win"><img src="shots/dashboard.jpg" width="1600" height="1000" alt="The Nebula Tuning dashboard: Optimization Score 88, live CPU, GPU, memory and network graphs, and recommendations" fetchpriority="high"></div>
-        <img class="float" src="shots/float-ping.jpg" width="640" height="160" alt="Ping Lab result: 92, Tournament ready">
-      </div>
+      <p class="fine">Free, no account. Version <span data-fact="version">2.0.0</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p>
+    </div>
+    <div class="rwrap">
+      <aside class="paper" id="receipt" aria-label="Example of Nebula's change log. The buttons undo and redo each example line.">
+        <div class="phead"><b>Your changes</b><span>example PC</span></div>
+        <ul>
+          <li><div><b>Monitor</b><span class="was">60 Hz</span> → <span class="now">240 Hz</span></div><button type="button">Undo</button></li>
+          <li><div><b>V-Sync</b><span class="was">On</span> → <span class="now">Off</span></div><button type="button">Undo</button></li>
+          <li><div><b>View distance</b><span class="was">Epic</span> → <span class="now">Near</span></div><button type="button">Undo</button></li>
+          <li><div><b>Game Bar recording</b><span class="was">On</span> → <span class="now">Off</span></div><button type="button">Undo</button></li>
+          <li><div><b>Network power saving</b><span class="was">On</span> → <span class="now">Off</span></div><button type="button">Undo</button></li>
+        </ul>
+        <div class="sum" aria-live="polite"><span>Changed</span><b id="rOn">5</b><span>Put back</span><b id="rOff">0</b><span class="big">Stuck forever</span><b class="big">0</b></div>
+      </aside>
     </div>
   </div>
+  <button type="button" id="motion" aria-pressed="true"><i aria-hidden="true"></i><span>Pause animations</span></button>
 </header>
 
-<section class="sec" id="app" style="--gc:109,40,217;--gx:50%;--gy:40%">
+<section id="app">
   <div class="wrap">
-    <div class="head c">
-      <div><div class="kicker rv">The app</div><h2 class="rv">Real software. <span class="g">Not a mock-up.</span></h2></div>
-      <p class="lead rv" style="--d:.1s">Real screenshots of the app. The hardware shown is an example PC; the graphs, score and readings are live.</p>
-    </div>
-    <div class="stage rv">
-      <div class="seg"><div role="tablist" aria-label="App pages" id="pages"><span class="thumb" aria-hidden="true"></span>
-        <button role="tab" aria-selected="true" data-cap="Four one-click profiles. Each shows how much of it is already on, and lists every change before it makes one.">Quick Optimize</button>
-        <button role="tab" aria-selected="false" tabindex="-1" data-cap="Ping, jitter and packet loss to Fortnite's servers, and a plain-words answer to where lag comes from.">Ping Lab</button>
-        <button role="tab" aria-selected="false" tabindex="-1" data-cap="Your hardware, a live score, CPU, GPU, memory and network graphs, and what to fix first.">Dashboard</button>
-      </div></div>
-      <div class="frame" id="frame">
-        <div class="screen" id="screen">
-          <img class="on" src="shots/quick.jpg" width="1600" height="800" loading="lazy" alt="Quick Optimize: Competitive, Balanced, Streaming and Laptop profiles, each with a bar showing how much of it is on">
-          <img src="shots/pinglab.jpg" width="1600" height="910" loading="lazy" alt="Ping Lab: score 92, Tournament ready, 37 ms ping, 1.4 ms jitter, no packet loss, and a diagnosis with no problems found">
-          <img src="shots/dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Dashboard: example hardware, Optimization Score 88, live CPU, GPU, memory and network graphs, and recommendations">
-          <div class="pins on" data-for="0"><div class="pin r" style="--x:34.8%;--y:33.4%;--i:0"><i></i><span>Picked for your PC</span></div><div class="pin r" style="--x:24%;--y:55.2%;--i:1"><i></i><span>How much is already on</span></div><div class="pin r" style="--x:35.4%;--y:92%;--i:2"><i></i><span>Undo everything, any time</span></div></div>
-          <div class="pins" data-for="1"></div>
-          <div class="pins" data-for="2"><div class="pin l" style="--x:76.5%;--y:26.3%;--i:0"><i></i><span>Live Optimization Score</span></div><div class="pin l" style="--x:78.5%;--y:57%;--i:1"><i></i><span>Real-time network</span></div><div class="pin l" style="--x:87.5%;--y:81.6%;--i:2"><i></i><span>What to fix first</span></div></div>
+    <h2 class="rv" style="max-width:14ch">One score. Every switch explained.</h2>
+    <div class="tour rv">
+      <div class="tabs" role="tablist" aria-label="Pages of the app" aria-orientation="vertical" id="tabs">
+        <button role="tab" id="t0" aria-controls="screen" aria-selected="true"><b>Home</b><span><i>A score for how well your PC is set up, live graphs, and what to do next.</i></span></button>
+        <button role="tab" id="t1" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Tweaks</b><span><i>One switch each, with how it works and where the claim comes from.</i></span></button>
+        <button role="tab" id="t2" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Profiles</b><span><i>Competitive, Balanced, Streaming or Laptop. You see the full list before anything changes.</i></span></button>
+        <button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Real games</b><span><i>Play as usual. When you close Fortnite, you see the FPS of the whole game and where it struggled.</i></span></button>
+        <button role="tab" id="t4" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Ping Lab</b><span><i>Finds where your lag starts and which Fortnite server is closest to you.</i></span></button>
+        <button role="tab" id="t5" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Mouse Lab</b><span><i>Draw a few circles and see how often your mouse really reports, up to 8000 times a second.</i></span></button>
+      </div>
+      <div class="shotcol">
+        <div class="screen" id="screen" role="tabpanel" aria-labelledby="t0">
+          <img class="on" src="shots/home.jpg" srcset="shots/home-s.jpg 900w, shots/home.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" alt="Nebula's home page: a score of 91 inside a turning nebula, live graphs for processor, graphics card, memory and network, and one suggested tweak">
+          <img src="shots/tweaks.jpg" srcset="shots/tweaks-s.jpg 900w, shots/tweaks.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="The System page: a list of Windows tweaks with switches, and a panel that explains Full monitor refresh rate and links to nvidia.com">
+          <img src="shots/profiles.jpg" srcset="shots/profiles-s.jpg 900w, shots/profiles.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="The Profiles page: Competitive with 13 of 14 changes on, then Balanced, Streaming and Laptop, and Revert to my originals">
+          <img src="shots/games.jpg" srcset="shots/games-s.jpg 900w, shots/games.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="Measure my real games: 223 FPS on average over 43 minutes, a graph of the whole game, and its roughest moment in minute 27">
+          <img src="shots/pinglab.jpg" srcset="shots/pinglab-s.jpg 900w, shots/pinglab.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="A Ping Lab result: Virginia is the fastest server at 22 ms, Ohio is 13 ms slower, and which setting to choose in Fortnite">
+          <img src="shots/mouselab.jpg" srcset="shots/mouselab-s.jpg 900w, shots/mouselab.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="1000" loading="lazy" alt="Mouse Lab: the path of the mouse as a glowing trail, 1000 Hz, and every report on a scale from 125 to 8000 Hz">
         </div>
-      </div>
-    </div>
-    <p class="cap" id="cap" aria-live="polite">Four one-click profiles. Each shows how much of it is already on, and lists every change before it makes one.</p>
-  </div>
-</section>
-
-<section class="sec" id="proof" style="--gc:219,39,119;--gx:85%;--gy:30%">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="kicker rv">Built-in benchmark</div><h2 class="rv">Don't trust a booster. <span class="g">Measure it.</span></h2></div>
-      <p class="lead rv" style="--d:.1s">Nebula records every frame Fortnite draws for 30, 60 or 120 seconds and compares the run with your baseline. Hover the graph to read any second.</p>
-    </div>
-    <div class="card bench rv">
-      <div class="btop">
-        <div class="stats" id="stats">
-          <div><b id="sAvg">–</b><span>Average FPS</span><em id="dAvg"></em></div>
-          <div><b id="s1">–</b><span>1 % low</span><em id="d1"></em></div>
-          <div><b id="s01">–</b><span>0.1 % low</span><em id="d01"></em></div>
-        </div>
-        <div class="seg"><div role="tablist" aria-label="Show run" id="runs"><span class="thumb" aria-hidden="true"></span><button role="tab" aria-selected="true" data-v="both">Both</button><button role="tab" aria-selected="false" tabindex="-1" data-v="after">After</button><button role="tab" aria-selected="false" tabindex="-1" data-v="before">Before</button></div></div>
-      </div>
-      <div class="legend"><span><i style="background:var(--brand)"></i>After</span><span><i style="background:repeating-linear-gradient(90deg,#aca6c2 0 4px,transparent 4px 7px)"></i>Before</span></div>
-      <div class="plot" id="plot"><svg id="chart" role="img" aria-label="Frames per second for each second of a 60-second sample run, after tuning drawn above before tuning"></svg><div class="tip" id="tip"></div></div>
-      <p class="note">Illustrative sample, calculated from simulated frame times the same way the app does it. Your gain depends on your PC, which is exactly why the benchmark is built in.</p>
-    </div>
-    <div class="defs">
-      <div class="card spot def rv"><b>AVG FPS</b><p>Frames drawn divided by seconds. Useful, but it hides stutter.</p></div>
-      <div class="card spot def rv" style="--d:.05s"><b>1 % LOW</b><p>Your slowest 1 % of frames: the hitches you feel in a build fight.</p></div>
-      <div class="card spot def rv" style="--d:.1s"><b>0.1 % LOW</b><p>The worst spikes. Far below average means something interrupts the game.</p></div>
-      <div class="card spot def rv" style="--d:.15s"><b>NOISE</b><p>Runs vary 3–5 % on their own, so small changes show as neutral, never a win.</p></div>
-      <div class="card spot def rv" style="--d:.2s"><b>SOURCE</b><p>Windows' own DirectX events, like PresentMon. Nothing is injected.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="tweaks" style="--gc:109,40,217;--gx:15%;--gy:40%">
-  <div class="wrap">
-    <div class="head c">
-      <div><div class="kicker rv">What it tunes</div><h2 class="rv">53 tweaks. <span class="g">Every one explained.</span></h2></div>
-      <p class="lead rv" style="--d:.1s">Windows, the GPU driver, input, power, network and Fortnite's own settings file. Tweaks your PC doesn't support are hidden in the app.</p>
-    </div>
-    <div class="ctabs seg rv"><div role="tablist" aria-label="Tweak categories" id="cats"><span class="thumb" aria-hidden="true"></span></div></div>
-    <div class="tgrid" id="rows" role="tabpanel" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="sec" id="safety" style="--gc:34,211,238;--gx:80%;--gy:40%">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="kicker rv">Safety</div><h2 class="rv">Built so it can't get you banned <span class="g">or break Windows.</span></h2></div>
-      <p class="lead rv" style="--d:.1s">These rules are written into the app and checked by its tests, not left to good intentions.</p>
-    </div>
-    <div class="rules">
-      <div class="card spot rule rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7.5 10v4M5.5 12h4M15.5 11h.01M18 13h.01"/></svg></div><h3>Never touches the game</h3><p>No memory reads or writes, no injection, no changes to Fortnite's executables or game files.</p></div>
-      <div class="card spot rule rv" style="--d:.05s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Never touches anti-cheat</h3><p>Easy Anti-Cheat and BattlEye are left alone, and the game's process is never opened or ended.</p></div>
-      <div class="card spot rule rv" style="--d:.1s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></div><h3>One game file, backed up</h3><p>The only game file it edits is GameUserSettings.ini, the same file the in-game menu writes.</p></div>
-      <div class="card spot rule rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div><h3>Your security stays on</h3><p>Defender, the firewall, Windows Update and CPU mitigations are never turned off.</p></div>
-      <div class="card spot rule rv" style="--d:.05s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><h3>No placebo</h3><p>No measurable effect, no place in the app. Tweaks that turn out not to help are removed and undone.</p></div>
-      <div class="card spot rule rv" style="--d:.1s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.5 2.5 20.5h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></div><h3>Risk is labelled</h3><p>Advanced tweaks explain their trade-off, ask first, and are never part of a one-click profile.</p></div>
-    </div>
-    <div class="card term rv" id="term" aria-label="Example of the change log">
-      <div class="tb"><i></i><i></i><i></i><span>Backups · Change log</span><em>Example entries · every one stores the exact original value</em></div>
-      <div class="lines">
-        <div class="ln"><time>21:40</time><div><span class="a">RESTORE POINT</span> created<small>before the first change</small></div></div>
-        <div class="ln" style="transition-delay:.08s"><time>21:41</time><div><span class="a">APPLIED</span> Nebula power plan<small>was: Balanced</small></div></div>
-        <div class="ln" style="transition-delay:.16s"><time>21:41</time><div><span class="a">APPLIED</span> Frame rate cap: 240<small>was: Unlimited</small></div></div>
-        <div class="ln" style="transition-delay:.24s"><time>21:41</time><div><span class="a">APPLIED</span> Background recording off<small>was: on</small></div></div>
-        <div class="ln" style="transition-delay:.32s"><time>21:42</time><div><span class="a">APPLIED</span> NIC power saving off<small>was: Green Ethernet on</small></div></div>
-        <div class="ln" style="transition-delay:.4s"><time>21:58</time><div><span class="u">REVERTED</span> Mouse acceleration off<small>exact original restored</small></div></div>
+        <p class="cap">Real pictures of version 2.0. The PC and the numbers on it are examples.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="pinglab" style="--gc:34,211,238;--gx:20%;--gy:50%">
-  <div class="wrap lab">
-    <div class="labshot rv">
-      <div class="shot"><img src="shots/pinglab.jpg" width="1600" height="910" loading="lazy" alt="Ping Lab result in the app: score 92, Tournament ready, 37 ms ping, 1.4 ms jitter, 0 % packet loss, 6 ms to the router"></div>
+<section class="gone" id="removed">
+  <div class="wrap">
+    <div class="ghead rv">
+      <h2>Ten popular tweaks we threw out</h2>
+      <p class="lead">They turn up in one tweak guide after another, and they used to be in Nebula. Then we read what Microsoft and NVIDIA say about them. Open one to see why it went.</p>
     </div>
-    <div>
-      <div class="kicker rv">Ping Lab</div>
-      <h2 class="rv">Find out where your lag <span class="g">actually</span> comes from.</h2>
-      <ul class="checks">
-        <li class="rv"><span><b>Your Wi-Fi or cable.</b> Ping to your own router shows whether the problem is inside your house.</span></li>
-        <li class="rv" style="--d:.06s"><span><b>Every Fortnite region.</b> Ping, jitter and packet loss to Epic's servers, so you pick the right one.</span></li>
-        <li class="rv" style="--d:.12s"><span><b>Epic's status.</b> If Fortnite itself is having a bad day, you'll know in a second.</span></li>
-        <li class="rv" style="--d:.18s"><span><b>A plain answer.</b> A score out of 100 and a diagnosis in words, not a wall of numbers.</span></li>
+    <div class="rv">
+    <details><summary><span>Foreground priority boost</span></summary><p>The usual value gives your game and background programs the <em>same</em> time slices. The Windows default already favors the program in front, three to one. It did the opposite of its name. <a class="src" href="https://learn.microsoft.com/en-us/archive/blogs/embedded/master-your-quantum" rel="noopener">Microsoft: Master your quantum</a></p></details>
+    <details><summary><span>Global timer resolution</span></summary><p>Windows 11 only takes a finer timer away from a window that is hidden or minimized. A game you're playing keeps its own. <a class="src" href="https://learn.microsoft.com/en-us/windows/win32/api/timeapi/nf-timeapi-timebeginperiod" rel="noopener">Microsoft: timeBeginPeriod</a></p></details>
+    <details><summary><span>Multimedia scheduler: game priority</span></summary><p>Microsoft's own page says two of its values aren't used at all, and that setting the third below 10 is treated as 20. <a class="src" href="https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service" rel="noopener">Microsoft: Multimedia Class Scheduler</a></p></details>
+    <details><summary><span>Network throttling index</span></summary><p>The limit it removes is 10 packets per millisecond. Fortnite sends nowhere near that many. We found no official source that recommends it for games.</p></details>
+    <details><summary><span>Fullscreen optimizations off</span></summary><p>DirectX 12 games always use the modern way of showing frames, so the checkbox does nothing for them. <a class="src" href="https://walbourn.github.io/care-and-feeding-of-modern-swap-chains-3/" rel="noopener">A Microsoft engineer's blog</a></p></details>
+    <details><summary><span>NVIDIA Low Latency Mode</span></summary><p>It works in DirectX 9 and 11 games. Fortnite runs on DirectX 12, where NVIDIA Reflex in the game's own settings does this job. <a class="src" href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/" rel="noopener">NVIDIA: latency guide</a></p></details>
+    <details><summary><span>Core parking off</span></summary><p>A high-performance power plan already does this. On Ryzen X3D processors with two groups of cores it can even hurt, because they rely on parking the slower group.</p></details>
+    <details><summary><span>Power throttling off</span></summary><p>The window you're using already runs at full speed. Turning throttling off only speeds up what runs behind it. <a class="src" href="https://learn.microsoft.com/en-us/windows/win32/procthread/quality-of-service" rel="noopener">Microsoft: Quality of Service</a></p></details>
+    <details><summary><span>Search indexing off</span></summary><p>The indexer already pauses in Game Mode and when the PC is busy. Turning it off only breaks search. <a class="src" href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues" rel="noopener">Microsoft: Windows Search performance</a></p></details>
+    <details><summary><span>SysMain (Superfetch) off</span></summary><p>The one recent test we found saw no gain on a normal PC and slower app launches on a weak one. <a class="src" href="https://www.windowslatest.com/2026/10/26/everyone-says-disabling-sysmain-speeds-up-windows-11-so-i-benchmarked-it-on-two-pcs-k4l9/" rel="noopener">Windows Latest: test on two PCs</a></p></details>
+    </div>
+  </div>
+</section>
+
+<section id="tweaks">
+  <div class="wrap kept">
+    <div class="rv">
+      <h2><span data-fact="all">47</span> tweaks stayed</h2>
+      <p class="lead">Each says what it does for Fortnite, even when the answer is "nothing, but it stops an interruption". The app hides the ones your PC can't use.</p>
+      <p class="fine">High, medium and low say how much a tweak can matter if your PC needs it. They aren't measured results.</p>
+    </div>
+    <div class="rv">
+<!-- tweaks:start -->
+<details class="cat" open><summary>Fortnite settings <i>8</i></summary><ul>
+<li class="High"><b>Rendering mode</b><em>High</em><p>Performance mode gives the biggest FPS jump on most PCs with simpler visuals. DirectX 12 suits modern GPUs (RTX 30 or RX 6000 and newer) and supports more features. <a class="src" href="https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026" rel="noopener">store.epicgames.com</a></p></li>
+<li class="High"><b>Competitive visuals</b><em>High</em><p>Lowest view distance, shadows, effects, textures, post-processing and foliage. Motion blur, grass and Nanite off. Epic says players stay just as visible with view distance on Near. <a class="src" href="https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026" rel="noopener">store.epicgames.com</a></p></li>
+<li class="High"><b>3D resolution</b><em>High</em><p>Renders the 3D world at a lower resolution while the HUD stays sharp. Lower values raise FPS on GPU-limited PCs at the cost of a softer image. <a class="src" href="https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026" rel="noopener">store.epicgames.com</a></p></li>
+<li class="Medium"><b>Frame rate cap</b><em>Medium</em><p>Holds Fortnite at a steady number of frames for smoother pacing. Running uncapped with NVIDIA Reflex on gives slightly lower input lag, so pick what matters more to you. <a class="src" href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/" rel="noopener">nvidia.com</a></p></li>
+<li class="Medium"><b>Fullscreen mode</b><em>Medium</em><p>Runs Fortnite in Fullscreen instead of Windowed Fullscreen. NVIDIA still recommends it for lower latency, and stretched resolutions need it. <a class="src" href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/" rel="noopener">nvidia.com</a></p></li>
+<li class="Medium"><b>V-Sync off</b><em>Medium</em><p>V-Sync waits for the monitor before showing each frame, which adds noticeable input lag. Competitive players turn it off. <a class="src" href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/" rel="noopener">nvidia.com</a></p></li>
+<li class="Low"><b>Show FPS counter</b><em>Low</em><p>Turns on Fortnite's built-in FPS counter so you can see the effect of each change. <a class="src" href="https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026" rel="noopener">store.epicgames.com</a></p></li>
+<li class="Low"><b>Lock game settings</b><em>Low</em><p>Makes the settings file read-only so updates or the game can't reset your settings. While locked, changes you make in-game won't be saved.</p></li>
+</ul></details>
+<details class="cat"><summary>Windows <i>17</i></summary><ul>
+<li class="High"><b>Full monitor refresh rate</b><em>High</em><p>Runs your main monitor at the fastest rate it supports. Many 144, 240 and 360 Hz monitors are left at 60 Hz without anyone noticing. <a class="src" href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/" rel="noopener">nvidia.com</a></p></li>
+<li class="Medium"><b>Game Mode</b><em>Medium</em><p>Lets Windows prioritize the game and hold back driver installs from Windows Update while you play. Other updates can still download. <a class="src" href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/" rel="noopener">nvidia.com</a></p></li>
+<li class="Medium"><b>Hardware-accelerated GPU scheduling</b><em>Medium</em><p>Lets the graphics card manage its own memory scheduling. It's required for DLSS Frame Generation. <a class="src" href="https://devblogs.microsoft.com/directx/hardware-accelerated-gpu-scheduling/" rel="noopener">devblogs.microsoft.com</a></p></li>
+<li class="Medium"><b>Turn off Memory Integrity</b><em>Medium</em><p>Turns off virtualization-based code integrity, which costs some performance in games. <a class="src" href="https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity" rel="noopener">learn.microsoft.com</a></p></li>
+<li class="Low"><b>Turn off Game Bar recording</b><em>Low</em><p>Stops Xbox Game Bar from recording, also in the background, which can slow games down. Its own record button stops working too. <a class="src" href="https://news.xbox.com/en-us/2016/10/14/tips-on-windows-10-and-game-dvr-optimization/" rel="noopener">news.xbox.com</a></p></li>
+<li class="Low"><b>Turn off the controller's Game Bar button</b><em>Low</em><p>Stops the Xbox button on a controller from opening Game Bar mid-match. Win+G still opens it. No effect on FPS, and nothing to gain if you play on mouse and keyboard.</p></li>
+<li class="Low"><b>Optimizations for windowed games</b><em>Low</em><p>Gives older DirectX 10 and 11 games in a window or borderless the faster way of showing frames that newer games use. Fortnite already has it. <a class="src" href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/optimizations-for-windowed-games-in-windows-11" rel="noopener">support.microsoft.com</a></p></li>
+<li class="Low"><b>Lighter visual effects</b><em>Low</em><p>Turns off window animations, shadows and Peek. Thumbnails and smooth fonts stay on. <a class="src" href="https://support.microsoft.com/en-us/topic/b3b3ef5b-5953-fb6a-2528-4bbed82fba96" rel="noopener">support.microsoft.com</a></p></li>
+<li class="Low"><b>Turn off transparency effects</b><em>Low</em><p>Removes the blur behind the taskbar, Start and Settings.</p></li>
+<li class="Low"><b>Faster desktop start-up</b><em>Low</em><p>Starts your startup apps right after sign-in instead of waiting. It gets the desktop ready sooner and doesn't change Fortnite.</p></li>
+<li class="Low"><b>Stop background apps</b><em>Low</em><p>Stops Store apps from running in the background when you aren't using them.</p></li>
+<li class="Low"><b>No tips and suggestions</b><em>Low</em><p>Stops Windows tips, suggested content and &quot;finish setting up&quot; screens from popping up.</p></li>
+<li class="Low"><b>Variable refresh rate for older games</b><em>Low</em><p>Lets G-SYNC and FreeSync monitors use variable refresh in older full-screen games that don't support it themselves. Fortnite doesn't need it. <a class="src" href="https://devblogs.microsoft.com/directx/os-variable-refresh-rate/" rel="noopener">devblogs.microsoft.com</a></p></li>
+<li class="Low"><b>No notification pop-ups</b><em>Low</em><p>Stops app notifications from popping up, making noise or taking focus in the middle of a match.</p></li>
+<li class="Low"><b>Turn off Widgets</b><em>Low</em><p>Removes the Widgets board and its news feed, which keeps a background process and network traffic running. <a class="src" href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests" rel="noopener">learn.microsoft.com</a></p></li>
+<li class="Low"><b>Stop Edge running in the background</b><em>Low</em><p>Stops Microsoft Edge from preloading at sign-in and staying open after you close it, which frees memory and CPU. <a class="src" href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/startupboostenabled" rel="noopener">learn.microsoft.com</a></p></li>
+<li class="Low"><b>Turn off multiplane overlay (MPO)</b><em>Low</em><p>Fixes black-screen flicker and stutter some PCs get in borderless games. Only use it if you have that problem.</p></li>
+</ul></details>
+<details class="cat"><summary>Power and processor <i>4</i></summary><ul>
+<li class="Low"><b>Nebula power plan</b><em>Low</em><p>Switches to a plan based on High Performance, so the CPU doesn't save power while you play. On recent desktop CPUs the gain is usually small. <a class="src" href="https://www.epicgames.com/help/en-US/c-Category_Fortnite/c-Fortnite_TechnicalSupport/troubleshooting-low-frame-rate-fps-in-fortnite-a000084818" rel="noopener">epicgames.com</a></p></li>
+<li class="Low"><b>Full CPU speed, always</b><em>Low</em><p>Sets the minimum and maximum processor state to 100% and tells the CPU to favor speed over saving energy, so clocks go up right away. <a class="src" href="https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/options-for-perf-state-engine-perfenergypreference" rel="noopener">learn.microsoft.com</a></p></li>
+<li class="Low"><b>No USB selective suspend</b><em>Low</em><p>Stops Windows from putting idle USB devices to sleep. Only needed if your mouse, keyboard or headset cuts out. <a class="src" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-selective-suspend" rel="noopener">learn.microsoft.com</a></p></li>
+<li class="Low"><b>No PCIe link power saving</b><em>Low</em><p>Keeps the PCIe link to your graphics card and NVMe drive awake when nothing is using it. <a class="src" href="https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/pci-express-settings-link-state-power-management" rel="noopener">learn.microsoft.com</a></p></li>
+</ul></details>
+<details class="cat"><summary>NVIDIA driver <i>3</i></summary><ul>
+<li class="Low"><b>Prefer maximum performance</b><em>Low</em><p>Keeps the GPU at full clocks while Fortnite runs, so it never has to ramp up mid-fight. Only Fortnite's profile changes, so idle power use on the desktop is unaffected.</p></li>
+<li class="Low"><b>Driver V-Sync off</b><em>Low</em><p>Forces V-Sync off in the driver for Fortnite. Only needed if your NVIDIA settings turn V-Sync on for every game. <a class="src" href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/" rel="noopener">nvidia.com</a></p></li>
+<li class="Low"><b>Texture filtering: high performance</b><em>Low</em><p>Uses the fastest texture filtering quality. A small, free FPS gain that's barely visible.</p></li>
+</ul></details>
+<details class="cat"><summary>Mouse and keyboard <i>4</i></summary><ul>
+<li class="Medium"><b>No Sticky Keys pop-ups</b><em>Medium</em><p>Stops the Sticky Keys, Toggle Keys and Filter Keys shortcuts (like pressing Shift five times) from popping up a dialog mid-match. The features themselves stay available.</p></li>
+<li class="Low"><b>Mouse acceleration off</b><em>Low</em><p>Turns off &quot;Enhance pointer precision&quot; so the cursor moves the same distance for the same hand movement. Fortnite aims with raw input and isn't affected; this helps menus, the desktop and other games.</p></li>
+<li class="Low"><b>Windows pointer speed 6/11</b><em>Low</em><p>Sets the Windows pointer speed to the default 6 of 11, where one mouse count is one pixel. Fortnite's aim uses raw input, so this only changes the desktop and menus.</p></li>
+<li class="Low"><b>Fastest key repeat</b><em>Low</em><p>Shortest delay before a held key repeats and the fastest repeat rate. Feels snappier in chat and menus; it doesn't change movement in game.</p></li>
+</ul></details>
+<details class="cat"><summary>Network <i>4</i></summary><ul>
+<li class="Low"><b>Network adapter power saving off</b><em>Low</em><p>Stops your network adapter from dropping into low-power modes such as Energy-Efficient Ethernet. That can prevent short drops and slowdowns on some adapters. It won't lower your ping. <a class="src" href="https://www.intel.com/content/www/us/en/support/articles/000093989/ethernet-products.html" rel="noopener">intel.com</a></p></li>
+<li class="Low"><b>Don't upload updates to other PCs</b><em>Low</em><p>Stops Windows from using your upload to send its updates to other computers. Your own updates still arrive as usual. <a class="src" href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference" rel="noopener">learn.microsoft.com</a></p></li>
+<li class="Low"><b>Handle network packets right away</b><em>Low</em><p>Your network adapter stops grouping packets before passing them on. Saves a fraction of a millisecond and uses a little more CPU. <a class="src" href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics" rel="noopener">learn.microsoft.com</a></p></li>
+<li class="Low"><b>Wi-Fi roaming: lowest</b><em>Low</em><p>Wi-Fi scans for another access point only when your signal is very low. Try it if your ping spikes on Wi-Fi with a good signal. <a class="src" href="https://www.intel.com/content/www/us/en/support/articles/000005585/wireless.html" rel="noopener">intel.com</a></p></li>
+</ul></details>
+<details class="cat"><summary>Services <i>4</i></summary><ul>
+<li class="Low"><b>Print Spooler off</b><em>Low</em><p>No printer is installed, so the print service only uses memory in the background. Turn it back on if you add a printer.</p></li>
+<li class="Low"><b>Telemetry service off</b><em>Low</em><p>Disables &quot;Connected User Experiences and Telemetry&quot;, which uploads usage data in the background.</p></li>
+<li class="Low"><b>Xbox Live services off</b><em>Low</em><p>Disables Xbox sign-in, cloud saves and Xbox networking. Only for PCs that never use the Xbox app, Game Pass or Xbox-linked games.</p></li>
+<li class="Low"><b>Bluetooth service off</b><em>Low</em><p>This PC has no Bluetooth hardware, so the service does nothing but run in the background.</p></li>
+</ul></details>
+<details class="cat"><summary>Nebula Pro <i>3</i></summary><ul>
+<li class="High"><b>Run Fortnite on your fastest GPU</b><em>High</em><p>Your PC has more than one graphics chip. This makes Windows always run Fortnite on the high-performance one. <a class="src" href="https://www.epicgames.com/help/en-US/c-Category_Fortnite/c-Fortnite_TechnicalSupport/troubleshooting-low-frame-rate-fps-in-fortnite-a000084818" rel="noopener">epicgames.com</a></p></li>
+<li class="Low"><b>Fortnite on high CPU priority</b><em>Low</em><p>Windows starts Fortnite at High priority every time, so it gets the CPU first when background apps are busy. With nothing else running, it changes nothing. <a class="src" href="https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities" rel="noopener">learn.microsoft.com</a></p></li>
+<li class="Low"><b>Prioritize Fortnite's network traffic</b><em>Low</em><p>Marks Fortnite's packets as real-time traffic, so routers and Wi-Fi that support QoS can send them first. <a class="src" href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/qos/qos-policy-manage" rel="noopener">learn.microsoft.com</a></p></li>
+</ul></details>
+<!-- tweaks:end -->
+    </div>
+  </div>
+</section>
+
+<section id="benchmark">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:15ch">Same average. Very different game.</h2>
+    <div class="runs rv" id="runs">
+      <div class="run good"><svg id="g1" role="img" aria-label="Example run A: every frame takes about 5 milliseconds"></svg><dl><dt>Average FPS</dt><dd id="a1">200</dd><dt>1% low</dt><dd class="lo" id="l1">–</dd></dl></div>
+      <div class="run bad"><svg id="g2" role="img" aria-label="Example run B: most frames are fast, but some take three to five times as long"></svg><dl><dt>Average FPS</dt><dd id="a2">200</dd><dt>1% low</dt><dd class="lo" id="l2">–</dd></dl></div>
+    </div>
+    <p class="cap">Two made-up runs of three seconds. Every spike is a frame that took too long, and you'd feel it in a build fight.</p>
+    <div class="two rv">
+      <p>That's why Nebula records every single frame, not just an average. Measure twice before you change anything and twice after. It compares them and tells you if your PC really got faster, or if the difference is just noise.</p>
+      <p>We don't promise you a number of FPS, because nobody can know it for your PC. The frames are counted with Windows' own DirectX events, so nothing is put into the game. <a class="link" href="guides/fortnite-1-percent-lows-stutter.html">What 1% lows tell you</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="lab" id="pinglab">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:17ch">Lag starts somewhere. Ping&nbsp;Lab finds out where.</h2>
+    <ol class="way rv">
+      <li><b>Your PC</b><p>Cable or Wi-Fi? That alone explains a lot of spikes.</p></li>
+      <li><b>Your router</b><p>Should answer in about 1 to 3 ms. If it doesn't, the problem is in your home.</p></li>
+      <li><b>Your provider</b><p>A slow or lossy part of the route shows up here. (Pro shows every stop.)</p></li>
+      <li><b>Fortnite's servers</b><p>"NA East" is two cities, not one. Nebula tests each by itself.</p>
+        <div class="pick"><span>Virginia</span><i class="a" style="transform:scaleX(.42)"></i><strong>22 ms</strong><span>Ohio</span><i style="transform:scaleX(.68)"></i><strong>35 ms</strong></div></li>
+    </ol>
+    <div class="two rv">
+      <p>Fortnite has a setting called Subregion Preference that lets you ask for the closer city. Ping Lab tests all 16 locations and tells you which one to choose. The times above are an example.</p>
+      <p>Curious now? Our online test measures 13 of them right here in your browser, on a phone too. Nothing to install.<br><a class="btn" style="margin-top:18px" href="ping-test.html">Find my city</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap off">
+    <div class="rv">
+      <h2>What it never touches</h2>
+      <ul>
+        <li><b>The game.</b> No memory, no injection, no changed game files. The one file it edits is the settings file that Fortnite's own menu writes.</li>
+        <li><b>The anti-cheat.</b> Easy Anti-Cheat and BattlEye are left alone.</li>
+        <li><b>Your protection.</b> Defender, the firewall and Windows Update stay on.</li>
+        <li><b>Anything it can't put back.</b> Every tweak saves the original value first, and Windows gets a restore point before the first change.</li>
+      </ul>
+    </div>
+    <div class="rv">
+      <h2>When it goes online</h2>
+      <ul>
+        <li><b>To look for updates.</b> It reads a small file on GitHub. You can turn this off.</li>
+        <li><b>To show the Pro price.</b> Also a small file, on GitHub Pages.</li>
+        <li><b>When you start a ping test.</b> It reaches Epic's test servers and status page, and Cloudflare for the Pro load test.</li>
+        <li><b>If you enter a Pro key.</b> Gumroad confirms the purchase.</li>
+        <li>That's the full list. No account, ads or tracking. <a href="privacy.html">Privacy policy</a></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="sec" id="pro" style="--gc:219,39,119;--gx:75%;--gy:60%">
-  <div class="wrap">
-    <div class="head c">
-      <div><div class="kicker rv">Pricing</div><h2 class="rv">Free does the heavy lifting. <span class="g">Pro finds the rest.</span></h2></div>
-      <p class="lead rv" style="--d:.1s">No account, ads, trial or time limit. Pro is an optional one-time unlock for the deepest tweaks.</p>
+<section id="warning">
+  <div class="wrap warn">
+    <div class="rv">
+      <h2>Windows will warn you</h2>
+      <p class="lead">The installer isn't signed yet. A certificate costs money every year, and Nebula is new and free. So Windows says it doesn't know the app. That doesn't mean it found a virus.</p>
+      <ol>
+        <li><span><b>In Edge:</b> point at the download, open the ⋯ menu and choose Keep. If it asks again, choose Keep anyway.</span></li>
+        <li><span><b>When you open it:</b> choose More info, then Run anyway.</span></li>
+        <li><span><b>Not sure? Check first.</b> The fingerprint shows that you have the exact file we published. You can also upload it to a virus scanner of your choice.</span></li>
+      </ol>
     </div>
-    <div class="plans">
-      <div class="card spot plan free rv">
-        <div class="lbl"><h3>Nebula Tuning</h3></div>
-        <div class="price">Free<small>forever</small></div>
-        <ul>
-          <li><span><b>44 real, reversible tweaks</b></span></li>
-          <li><span>Quick Optimize profiles and Optimization Score</span></li>
-          <li><span>Built-in FPS benchmark</span></li>
-          <li><span>Ping Lab: score, home network check, every region</span></li>
-          <li><span>Cleaner, startup apps, bloatware removal</span></li>
-          <li><span>Backups, restore points and Revert all</span></li>
-          <li><span>Themes and automatic, verified updates</span></li>
-        </ul>
-        <a class="btn ghost" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download free</a>
-      </div>
-      <div class="card spot plan pro2 rv" style="--d:.08s">
-        <div class="lbl"><h3>Nebula Pro</h3><span class="badge">MOST COMPLETE</span></div>
-        <div class="price" id="proprice">One-time</div>
-        <ul>
-          <li><span><b>Everything in Free, plus 9 Pro tweaks</b></span></li>
-          <li><span>Fortnite on high CPU priority</span></li>
-          <li><span>Always on your fastest GPU</span></li>
-          <li><span>Game traffic first on QoS routers</span></li>
-          <li><span>Fullscreen optimizations off</span></li>
-          <li><span>Global timer resolution (Win 11)</span></li>
-          <li><span>Scheduler tuning, no core parking</span></li>
-          <li><span>Ping Lab Pro: route and lag under load</span></li>
-        </ul>
-        <a class="btn pri mag" id="buypro" href="#pro">Get Nebula Pro</a>
-        <p class="small" id="pronote">After buying, paste your key on the Pro page in the app. Works on up to 5 of your PCs.</p>
-      </div>
+    <div class="ticket rv">
+      <h3>Fingerprint of version <span data-fact="version">2.0.0</span></h3>
+      <p>Paste this into PowerShell in your Downloads folder and compare:</p>
+      <p style="margin-top:8px"><kbd>Get-FileHash .\NebulaTuning-Setup.exe</kbd></p>
+      <code id="sha" data-fact="sha">ed3bf43be32bddf4b6336b138af102f4befb7d6f6dd1ee7595d1d0a2ba1e0a0c</code>
+      <p>Only download Nebula from this site or from <a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">our GitHub page</a>.</p>
+      <button type="button" id="copysha">Copy fingerprint</button>
     </div>
   </div>
 </section>
 
-<section class="sec" id="privacy" style="--gc:109,40,217;--gx:30%;--gy:30%">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="kicker rv">Privacy</div><h2 class="rv">Your data stays <span class="g">on your PC.</span></h2></div>
-      <p class="lead rv" style="--d:.1s">No account, ads, analytics or telemetry. Nebula goes online for exactly four things, and the app shows the same list under Settings.</p>
+<section class="price" id="pro">
+  <div class="wrap prow rv">
+    <div>
+      <h2>Free means free</h2>
+      <p class="lead"><span data-fact="free">44</span> tweaks, the profiles, the benchmark, Ping Lab, the cleaner and every way back. No trial, no time limit.</p>
     </div>
-    <div class="priv">
-      <div class="card net rv">
-        <div><b>Update check</b><span>GitHub</span><p>Asks for a small version file. Nothing about you or your PC is sent, and you can turn it off.</p></div>
-        <div><b>Pro price and store link</b><span>GitHub Pages</span><p>Reads the current price, so it can change without a new version.</p></div>
-        <div><b>Ping tests and Ping Lab</b><span>Epic · Cloudflare</span><p>Only when you run them: standard pings and a route trace, Epic's public status page, and (Pro) Cloudflare's speed test.</p></div>
-        <div><b>Pro key check</b><span>Gumroad</span><p>Only if you enter a key you bought: the key and product ID, to confirm the purchase.</p></div>
-      </div>
-      <div class="card rv" style="--d:.08s">
-        <h3 style="margin:0 0 16px">Never collected</h3>
-        <ul class="never">
-          <li>Usage statistics, crash reports or advertising IDs</li>
-          <li>Your hardware details (shown in the app, never sent)</li>
-          <li>Your files, browser data, passwords or messages</li>
-          <li>Your Epic account or anything inside the game</li>
-        </ul>
-        <h3 id="verify" style="margin:0 0 8px">Check your download</h3>
-        <p style="color:var(--sub);font-size:14.5px">The installer's SHA-256 fingerprint for version 1.4.0. Compare it in PowerShell with <code>Get-FileHash .\NebulaTuning-Setup.exe</code>. Click to copy.</p>
-        <code class="hash" id="sha" title="Click to copy">ff137968ff7bf883a0929fc1528cd15c93cd5dab7c1d6f1efbe299b1007e3436</code>
-        <p style="margin-top:22px"><a class="btn ghost" href="privacy.html">Read the full privacy policy</a></p>
-      </div>
+    <div class="pro">
+      <h3>Nebula Pro <span id="proprice"></span></h3>
+      <p>An optional one-time purchase for a few special cases: <span data-fact="pro">3</span> more tweaks (your fastest graphics chip, high processor priority, network priority on routers that support it), every stop on the way to the server, and lag under load. Most players don't need it.</p>
+      <a class="btn" id="buypro" hidden>Get Nebula Pro</a>
+      <p id="pronote">Not on sale yet.</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="faq" style="--gc:219,39,119;--gx:10%;--gy:40%">
-  <div class="wrap faq">
-    <div><div class="kicker rv">FAQ</div><h2 class="rv">Questions, <span class="g">answered.</span></h2><p class="lead rv" style="margin-top:18px;--d:.08s">Anything else? The full release notes are on <a href="https://github.com/joshkedinger-ops/nebula-tuning/releases" style="color:var(--lav)">GitHub</a>.</p></div>
-    <div class="faqs" id="faqs"></div>
+<section class="guides" id="guides">
+  <div class="wrap">
+    <h2 class="rv">Do it yourself</h2>
+    <ol class="rv">
+      <li><a href="guides/fortnite-lag-test.html"><b>Where does your Fortnite lag come from?</b><span>Test all 16 server locations, your router and the way in between.</span></a></li>
+      <li><a href="guides/fortnite-tweaks-that-do-nothing.html"><b>Fortnite tweaks that do nothing</b><span>Ten registry and driver tips, and what the makers say about them.</span></a></li>
+      <li><a href="guides/best-fortnite-settings-fps-input-delay.html"><b>Best settings for FPS and input delay</b><span>In the order that matters, with the trade-offs.</span></a></li>
+      <li><a href="guides/fortnite-1-percent-lows-stutter.html"><b>High FPS, but it stutters</b><span>What 1% lows mean and how to find the cause.</span></a></li>
+      <li><a href="guides/is-an-fps-booster-safe.html"><b>Is an FPS booster safe?</b><span>Seven checks before you run one. Ours included.</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="rv">Questions</h2>
+    <div class="rv">
+    <details open><summary>Can this get my Fortnite account banned?</summary><p>Nebula doesn't touch the game, its memory or its anti-cheat. It changes Windows settings, your graphics driver's profile for Fortnite, and the settings file that the game's own menu writes. Epic hasn't published a list of approved optimizers, so nobody can show you an official yes. <a href="guides/is-an-fps-booster-safe.html">What to check in any booster</a></p></details>
+    <details><summary>How much FPS will I gain?</summary><p>That depends on what is wrong with your setup today. A 240 Hz monitor left at 60 Hz is a huge difference. A PC that is already set up well may gain nothing. Measure before and after with the built-in benchmark.</p></details>
+    <details><summary>How do I undo something?</summary><p>Turn the tweak off, or open Backups. "Revert to my originals" undoes everything at once and puts back the exact values from before. The uninstaller offers the same.</p></details>
+    <details><summary>Why does it ask for administrator rights?</summary><p>Power plans, services and settings for the whole PC need them, and so does counting frames.</p></details>
+    <details><summary>Does it work on laptops?</summary><p>Yes. It recognizes a laptop and suggests a profile that leaves every power setting alone, so your battery lasts as long as before.</p></details>
+    <details><summary>Does Nebula slow down my PC?</summary><p>The app measures itself too. On our test PC, version 2.0 uses less than half a percent of one processor core while it waits in the notification area. Version 1.4 had a bug that used far more, so please update.</p></details>
+    <details><summary>Is it made by Epic Games?</summary><p>No. Nebula Tuning isn't affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="end">
   <canvas id="core2" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h2 class="rv">Tune your PC <span class="g">tonight.</span></h2>
-    <p class="lead rv" style="--d:.08s">Free to download and use. Every change can be undone from the app.</p>
-    <div class="rv" style="--d:.16s"><a class="btn pri lg mag" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download Nebula Tuning</a></div>
+    <h2>Try it tonight.</h2>
+    <a class="btn lg dl spin" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download for Windows</a>
+    <p>Don't like it? One click puts everything back.</p>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Back to top"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 1-11.3 8M16 9a7 7 0 1 1-6.6 4.7M16 14a2 2 0 1 1 0 4" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/></svg><span>NEBULA<small>TUNING</small></span></a>
-    <span>Version 1.4.0 · <a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">Release notes</a> · <a href="privacy.html">Privacy policy</a></span>
+    <a class="logo" href="#top" aria-label="Back to top"><img src="logo.png" width="34" height="34" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">Release notes</a>
+    <a href="route.html">Nebula Route setup</a>
+    <a href="privacy.html">Privacy</a>
     <span>Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><span><b>Nebula Tuning</b>Free · Windows 10 &amp; 11</span><a class="btn pri" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download</a></div>
-
 <script>
 {
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine = matchMedia('(pointer: fine)').matches;
+const root = document.documentElement, still = () => root.classList.contains('calm'), wakers = [];
 const $ = id => document.getElementById(id);
 
-/* ---------- Signature: the Nebula core (two-armed spiral, differential rotation, paused off-screen) ---------- */
+/* ---- The nebula: two arms, the middle turns faster than the edge. Rests when it is off screen or the tab is hidden. ---- */
 function nebula(cv, opts) {
   const ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1, stars = [], visible = true, px = 0, py = 0, tx = 0, ty = 0, t0 = performance.now(), boost = 0, boostT = 0;
-  const cols = [[255,255,255],[196,181,253],[167,139,250],[236,72,153],[219,39,119],[109,40,217],[34,211,238]];
-  let seed = opts.seed || 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
+  const cols = ['255,255,255', '196,181,253', '167,139,250', '236,72,153', '219,39,119', '124,58,237', '34,211,238'];
+  let W = 0, H = 0, groups = [], visible = true, running = false, px = 0, py = 0, tx = 0, ty = 0, boost = 0, want = 0, last = 0, phase = 0, seed;
+  const rnd = () => (seed = seed * 16807% 2147483647) / 2147483647, gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
   const build = () => {
-    stars = []; seed = opts.seed || 7;
-    const n = Math.round((W < 700 ? 1100 : 2600) * (opts.density || 1));
+    seed = opts.seed; groups = cols.map(() => []);
+    const n = Math.round((W < 700 ? 1000 : 2600) * opts.density);
     for (let i = 0; i < n; i++) {
-      const arm = i % 2, k = Math.pow(rnd(), .72), r = k;
-      const spread = (.1 + .22 * (1 - k)) * gauss();
-      const a = k * 5.2 + arm * Math.PI + spread;
-      const ci = k < .08 ? 0 : k < .25 ? (rnd() < .5 ? 1 : 0) : k < .5 ? (rnd() < .5 ? 2 : 3) : k < .78 ? (rnd() < .55 ? 4 : 5) : (rnd() < .5 ? 6 : 5);
-      stars.push({ r, a, z: gauss() * .04 * (1 - k * .6), s: rnd() < .92 ? .7 + rnd() * 1 : 1.7 + rnd() * 1.4, c: ci, tw: rnd() * 6.28, al: .5 + rnd() * .5 });
+      const k = Math.pow(rnd(), .72), a = k * 5.2 + (i % 2) * Math.PI + (.1 + .22 * (1 - k)) * gauss();
+      const c = k < .08 ? 0 : k < .25 ? (rnd() < .5 ? 1 : 0) : k < .5 ? (rnd() < .5 ? 2 : 3) : k < .78 ? (rnd() < .55 ? 4 : 5) : (rnd() < .5 ? 6 : 5);
+      groups[c].push({ r: k, a, z: gauss() * .04 * (1 - k * .6), s: rnd() < .92 ? .7 + rnd() : 1.7 + rnd() * 1.4, w: rnd() * 6.28, l: .5 + rnd() * .5 });
     }
-    for (let i = 0; i < n * .12; i++) stars.push({ r: Math.pow(rnd(), .5) * 1.25, a: rnd() * 6.28, z: gauss() * .2, s: .5 + rnd() * .6, c: rnd() < .5 ? 1 : 0, tw: rnd() * 6.28, al: .2 + rnd() * .35 });
+    for (let i = 0; i < n * .12; i++) groups[rnd() < .5 ? 1 : 0].push({ r: Math.pow(rnd(), .5) * 1.25, a: rnd() * 6.28, z: gauss() * .2, s: .5 + rnd() * .6, w: rnd() * 6.28, l: .2 + rnd() * .35 });
   };
-  const resize = () => {
-    dpr = Math.min(1.75, devicePixelRatio || 1);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    build();
-  };
-  let last = performance.now(), phase = 0;
   const draw = now => {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    boost += ((boostT) - boost) * .05;
-    phase += dt * (1 + boost * 2.5) * (still ? 0 : 1);
-    const t = (now - t0) / 1000;
-    ctx.clearRect(0, 0, W, H);
+    const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now;
+    boost += (want - boost) * .05; phase += still() ? 0 : dt * (1 + boost * 2.5);
     px += (tx - px) * .04; py += (ty - py) * .04;
-    const ox = typeof opts.x === 'function' ? opts.x() : opts.x, oy = typeof opts.y === 'function' ? opts.y() : opts.y;
-    const cx = W * ox + px * 30, cy = H * oy + py * 20, R = Math.min(W, H * 1.6) * opts.scale;
+    ctx.clearRect(0, 0, W, H);
+    const cx = W * opts.x() + px * 30, cy = H * opts.y() + py * 20, R = Math.min(W, H * 1.6) * opts.scale();
     const tilt = .38 + py * .06, rot = -.42 + px * .05, cr = Math.cos(rot), sr = Math.sin(rot);
-    const glow = (x, y, rad, col, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
-    glow(cx - R * .5, cy - R * .15, R * 1.1, '109,40,217', .28);
-    glow(cx + R * .55, cy + R * .1, R * .9, '219,39,119', .18 + boost * .08);
-    glow(cx + R * .1, cy + R * .45, R * .8, '34,211,238', .09);
+    const glow = (x, y, rad, c, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
+    glow(cx - R * .5, cy - R * .15, R * 1.1, '109,40,217', .3); glow(cx + R * .55, cy + R * .1, R * .9, '219,39,119', .2 + boost * .08); glow(cx + R * .1, cy + R * .45, R * .8, '34,211,238', .1);
     ctx.globalCompositeOperation = 'lighter';
-    for (const s of stars) {
-      const ang = s.a + phase * (.06 / (s.r + .18));
-      const x0 = Math.cos(ang) * s.r, y0 = Math.sin(ang) * s.r * tilt + s.z;
-      const x = cx + (x0 * cr - y0 * sr) * R, y = cy + (x0 * sr + y0 * cr) * R;
-      if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue;
-      const c = cols[s.c], a = s.al * (.65 + .35 * Math.sin(t * 1.3 + s.tw));
-      ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
-      ctx.fillRect(x, y, s.s, s.s);
-    }
-    glow(cx, cy, R * .1, '255,244,255', .7 + boost * .2);
-    glow(cx, cy, R * .3, '196,120,255', .16 + boost * .1);
+    groups.forEach((stars, c) => {
+      ctx.fillStyle = `rgb(${cols[c]})`;
+      for (const s of stars) {
+        const a = s.a + phase * (.06 / (s.r + .18)), x0 = Math.cos(a) * s.r, y0 = Math.sin(a) * s.r * tilt + s.z;
+        const x = cx + (x0 * cr - y0 * sr) * R, y = cy + (x0 * sr + y0 * cr) * R;
+        if (x < -4 || y < -4 || x > W || y > H) continue;
+        ctx.globalAlpha = s.l * (.65 + .35 * Math.sin(t * 1.3 + s.w)); ctx.fillRect(x, y, s.s, s.s);
+      }
+    });
+    ctx.globalAlpha = 1; glow(cx, cy, R * .1, '255,244,255', .7 + boost * .2); glow(cx, cy, R * .3, '196,120,255', .16 + boost * .1);
     ctx.globalCompositeOperation = 'source-over';
   };
-  const loop = now => { if (!visible || document.hidden) return; draw(now); if (!still) requestAnimationFrame(loop); };
-  new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(cv);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { last = performance.now(); requestAnimationFrame(loop); } }).observe(cv);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) { last = performance.now(); requestAnimationFrame(loop); } });
-  if (fine) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
-  return { boost: on => { boostT = on ? 1 : 0; } };
+  const loop = now => { if (!visible || document.hidden) { running = false; return; } draw(now); if (still()) running = false; else requestAnimationFrame(loop); };
+  const wake = () => { if (visible && !document.hidden && !running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  new ResizeObserver(() => {
+    const d = Math.min(1.75, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); build(); draw(performance.now());
+  }).observe(cv);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(cv);
+  document.addEventListener('visibilitychange', wake); wakers.push(wake);
+  if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+  return on => { want = on ? 1 : 0; };
 }
-const hero = nebula($('core'), { x: () => innerWidth < 980 ? .8 : .66, y: () => innerWidth < 980 ? .16 : .5, scale: .5, seed: 11 });
-const end = nebula($('core2'), { x: .5, y: .5, scale: .42, seed: 3, density: .7 });
-// The core spins up while you hover a download button.
-document.querySelectorAll('.mag').forEach(b => {
-  const n = b.closest('.end') ? end : hero;
-  b.addEventListener('pointerenter', () => n.boost(true)); b.addEventListener('pointerleave', () => n.boost(false));
+const narrow = () => innerWidth < 960;
+const hero = nebula($('core'), { x: () => narrow() ? .9 : .7, y: () => narrow() ? .15 : .48, scale: () => narrow() ? .8 : .58, seed: 11, density: 1.25 });
+const end = nebula($('core2'), { x: () => .5, y: () => .5, scale: () => narrow() ? .8 : .44, seed: 3, density: .8 });
+document.querySelectorAll('.spin').forEach(b => { const s = b.closest('.end') ? end : hero; b.addEventListener('pointerenter', () => s(true)); b.addEventListener('pointerleave', () => s(false)); });
+
+/* ---- Play and pause. Starts with what the system asks for; the choice is remembered in this browser only. ---- */
+const motion = $('motion'), label = () => { motion.setAttribute('aria-pressed', !still()); motion.lastElementChild.textContent = still() ? 'Play animations' : 'Pause animations'; };
+motion.addEventListener('click', () => {
+  const on = still(); root.classList.toggle('calm', !on); root.classList.toggle('lively', on);
+  try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch { /* private window */ }
+  label(); wakers.forEach(w => w());
 });
+label();
 
-/* ---------- Nav: glass bar, scroll progress, current section ---------- */
-const nav = $('nav'), prog = $('prog'), mbar = $('mbar');
-const linkMap = new Map([...$('links').querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a]));
-let navTick = false;
-const onScroll = () => {
-  navTick = false;
-  nav.classList.toggle('solid', scrollY > 24);
-  const max = document.documentElement.scrollHeight - innerHeight;
-  prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  mbar.classList.toggle('show', scrollY > innerHeight * .8 && scrollY < max - 500);
-};
-addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
-const navIO = new IntersectionObserver(es => es.forEach(e => { const a = linkMap.get(e.target.id); if (a) a.classList.toggle('cur', e.isIntersecting); }), { rootMargin: '-45% 0px -50% 0px' });
-linkMap.forEach((a, id) => { const s = $(id); if (s) navIO.observe(s); });
+const nav = $('nav'), onScroll = () => nav.classList.toggle('on', scrollY > 24);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-/* ---------- Pointer light on cards, hero window follows the pointer ---------- */
-if (fine && !still) {
-  document.querySelectorAll('.spot').forEach(el => el.addEventListener('pointermove', e => {
-    const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }));
-  const win = document.querySelector('.hshot .win');
-  $('top').addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; win.style.setProperty('--ry', (x * 6) + 'deg'); win.style.setProperty('--rx', (-y * 4) + 'deg'); });
-  $('top').addEventListener('pointerleave', () => { win.style.setProperty('--ry', '0deg'); win.style.setProperty('--rx', '0deg'); });
-}
-
-/* ---------- Segmented controls with a sliding thumb ---------- */
-function segmented(list, onPick) {
-  const btns = [...list.querySelectorAll('button')], thumb = list.querySelector('.thumb');
-  const place = b => { if (!b) return; thumb.style.left = b.offsetLeft + 'px'; thumb.style.width = b.offsetWidth + 'px'; };
-  const pick = (i, focus) => {
-    btns.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-    place(btns[i]); if (focus) btns[i].focus();
-    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: btns[i].offsetLeft - list.clientWidth / 2 + btns[i].offsetWidth / 2, behavior: still ? 'auto' : 'smooth' });
-    onPick(i, btns[i]);
-  };
-  btns.forEach((b, i) => {
-    b.addEventListener('click', () => pick(i));
-    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick((i + d + btns.length) % btns.length, true); } });
-  });
-  new ResizeObserver(() => place(btns.find(b => b.getAttribute('aria-selected') === 'true'))).observe(list);
-  document.fonts?.ready.then(() => place(btns.find(b => b.getAttribute('aria-selected') === 'true')));
-  return pick;
-}
-
-/* ---------- App preview: the window resizes to each screenshot, with callouts ---------- */
-const screen = $('screen'), shots = [...screen.querySelectorAll('img')], pins = [...screen.querySelectorAll('.pins')];
-let cur = 0, auto = 0;
-const fit = () => { const im = shots[cur]; screen.style.height = (screen.clientWidth * +im.getAttribute('height') / +im.getAttribute('width')) + 'px'; };
-new ResizeObserver(fit).observe(screen); fit();
-const cap = $('cap');
-const pickPage = segmented($('pages'), (i, b) => {
-  cur = i; fit();
-  shots.forEach((s, k) => s.classList.toggle('on', k === i));
-  pins.forEach((p, k) => p.classList.toggle('on', k === i));
-  cap.style.opacity = 0; setTimeout(() => { cap.textContent = b.dataset.cap; cap.style.opacity = 1; }, still ? 0 : 200);
-});
-shots.forEach(s => { if (!s.complete) s.loading = 'eager'; });
-$('pages').addEventListener('click', () => clearInterval(auto));
-if (!still) {
-  let page = 0;
-  new IntersectionObserver(([e]) => {
-    clearInterval(auto);
-    if (e.isIntersecting && !$('pages').dataset.touched) auto = setInterval(() => { page = (page + 1) % 3; pickPage(page); }, 6500);
-  }, { threshold: .4 }).observe(screen);
-  $('pages').addEventListener('click', () => { $('pages').dataset.touched = 1; }, true);
-
-  // The window tilts up into place as it scrolls into view.
-  const frame = $('frame'); let ticking = false;
-  const tilt = () => {
-    ticking = false;
-    const r = frame.getBoundingClientRect(), k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .85)));
-    const e = 1 - Math.pow(1 - k, 3);
-    frame.style.transform = `perspective(1800px) rotateX(${(1 - e) * 16}deg) scale(${.92 + e * .08}) translateY(${(1 - e) * 30}px)`;
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } }, { passive: true });
-  tilt();
-}
-
-/* ---------- Benchmark chart ----------
-   Simulated frame times for a 60 s run before and after tuning; the line is FPS per second and the stats are
-   computed from the frames exactly as the app computes them (1 % low = frame rate of the slowest 1 % of frames). */
-let seed = 2024; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-function run(base, wobble, jitter, spikeRate, spike) {
-  const frames = [], perSec = [];
-  for (let sec = 0; sec < 60; sec++) {
-    let t = 0, n = 0;
-    while (t < 1000) {
-      const fps = base + wobble * Math.sin(sec / 6 + base) + (rnd() - .5) * jitter;
-      let ft = 1000 / fps;
-      if (rnd() < spikeRate) ft *= spike * (.6 + rnd() * .8);
-      frames.push(ft); t += ft; n++;
-    }
-    perSec.push(n * 1000 / t);
-  }
-  const total = frames.reduce((a, b) => a + b, 0), sorted = [...frames].sort((a, b) => b - a);
-  const low = p => { const k = Math.max(1, Math.floor(frames.length * p)); return 1000 / (sorted.slice(0, k).reduce((a, b) => a + b, 0) / k); };
-  return { perSec, avg: frames.length * 1000 / total, l1: low(.01), l01: low(.001) };
-}
-const before = run(214, 12, 40, .006, 2.3), after = run(238, 10, 34, .004, 1.9);
-const pct = (a, b) => `+${((a / b - 1) * 100).toFixed(1)} %`;
-let view = 'both';
-const svg = $('chart'), plot = $('plot'), tip = $('tip');
-let geo = null;
-function drawChart() {
-  const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
-  const L = 38, T = 10, B = 24, max = 300, min = 100;
-  const x = i => L + (W - L - 6) * i / 59, y = v => T + (H - T - B) * (1 - (Math.max(min, v) - min) / (max - min));
-  const path = a => a.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
-  let grid = '';
-  for (const v of [100, 150, 200, 250, 300]) grid += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.06)"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#77708f" font-family="ui-monospace,Consolas,monospace">${v}</text>`;
-  for (const s of [0, 15, 30, 45, 59]) grid += `<text x="${x(s)}" y="${H - 4}" text-anchor="middle" font-size="11" fill="#77708f" font-family="ui-monospace,Consolas,monospace">${s === 59 ? '60' : s}s</text>`;
-  const showA = view !== 'before', showB = view !== 'after';
-  svg.innerHTML = `<defs><linearGradient id="fa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#db2777" stop-opacity=".3"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></linearGradient>
-    <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-    <filter id="gl" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>${grid}
-    ${showB ? `<path d="${path(before.perSec)}" fill="none" stroke="#aca6c2" stroke-width="1.6" stroke-dasharray="4 4" opacity=".75"/>` : ''}
-    ${showA ? `<path d="${path(after.perSec)}L${x(59)},${y(min)}L${x(0)},${y(min)}Z" fill="url(#fa)"/>
-      <path d="${path(after.perSec)}" fill="none" stroke="url(#ln)" stroke-width="6" opacity=".35" filter="url(#gl)"/>
-      <path id="aline" d="${path(after.perSec)}" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-      <line x1="${L}" x2="${W}" y1="${y(after.l1)}" y2="${y(after.l1)}" stroke="#ec4899" stroke-opacity=".5" stroke-dasharray="1 5"/>
-      <text x="${W - 4}" y="${y(after.l1) - 6}" text-anchor="end" font-size="11" fill="#f9a8d4" font-family="ui-monospace,Consolas,monospace">1 % low</text>` : ''}
-    <line id="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="rgba(255,255,255,.35)" opacity="0"/>
-    <circle id="pa" r="4.5" fill="#fff" stroke="#ec4899" stroke-width="2" opacity="0"/><circle id="pb" r="4" fill="#0b0916" stroke="#aca6c2" stroke-width="2" opacity="0"/>`;
-  geo = { x, y, L, W };
-  const line = $('aline');
-  if (line && !still && !plot.dataset.drawn) {
-    const len = line.getTotalLength();
-    line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
-    line.getBoundingClientRect();
-    line.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1)';
-    if (plot.dataset.seen) { line.style.strokeDashoffset = 0; plot.dataset.drawn = 1; }
-  }
-}
-const countTo = (el, to) => {
-  const from = +el.dataset.v || 0; el.dataset.v = to;
-  if (still || !from) { el.textContent = Math.round(to); if (!from && !still) { const t0 = performance.now(); const st = n => { const k = Math.min(1, (n - t0) / 1200), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); } return; }
-  const t0 = performance.now(); const st = n => { const k = Math.min(1, (n - t0) / 600), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st);
-};
-function setStats() {
-  const s = view === 'before' ? before : after, cmp = view !== 'before';
-  countTo($('sAvg'), s.avg); countTo($('s1'), s.l1); countTo($('s01'), s.l01);
-  $('dAvg').textContent = cmp ? pct(after.avg, before.avg) : '';
-  $('d1').textContent = cmp ? pct(after.l1, before.l1) : '';
-  $('d01').textContent = cmp ? pct(after.l01, before.l01) : '';
-}
-segmented($('runs'), (i, b) => { view = b.dataset.v; plot.dataset.drawn = 1; drawChart(); if (plot.dataset.seen) setStats(); });
-new ResizeObserver(drawChart).observe(plot);
-plot.addEventListener('pointermove', e => {
-  if (!geo) return;
-  const r = plot.getBoundingClientRect(), mx = e.clientX - r.left;
-  const i = Math.max(0, Math.min(59, Math.round((mx - geo.L) / (geo.W - geo.L - 6) * 59)));
-  const X = geo.x(i), xh = $('xh'), pa = $('pa'), pb = $('pb');
-  xh.setAttribute('x1', X); xh.setAttribute('x2', X); xh.setAttribute('opacity', 1);
-  if (view !== 'before') { pa.setAttribute('cx', X); pa.setAttribute('cy', geo.y(after.perSec[i])); pa.setAttribute('opacity', 1); }
-  if (view !== 'after') { pb.setAttribute('cx', X); pb.setAttribute('cy', geo.y(before.perSec[i])); pb.setAttribute('opacity', 1); }
-  tip.innerHTML = `${i + 1}s` + (view !== 'before' ? ` · after <b>${Math.round(after.perSec[i])}</b>` : '') + (view !== 'after' ? ` · before <b>${Math.round(before.perSec[i])}</b>` : '') + ' FPS';
-  tip.style.left = Math.max(80, Math.min(r.width - 80, X)) + 'px'; tip.style.opacity = 1;
-});
-plot.addEventListener('pointerleave', () => { tip.style.opacity = 0; ['xh', 'pa', 'pb'].forEach(id => $(id)?.setAttribute('opacity', 0)); });
-
-/* ---------- Tweak explorer (names and descriptions come straight from the app's catalogue) ---------- */
-const T=[
-['System','Game Mode','Medium',0,'Lets Windows prioritize the game and pause Windows Update installs and driver installs while you play.'],
-['System','Turn off background recording','Medium',0,'Stops Xbox Game Bar from capturing gameplay in the background, which costs GPU time and disk writes.'],
-['System','Turn off the Game Bar overlay','Low',0,'Stops Win+G and the controller\'s Xbox button from opening the Game Bar overlay mid-match.'],
-['System','Optimizations for windowed games','Medium',0,'Gives borderless and windowed games the same low-latency presentation as fullscreen.'],
-['System','Hardware-accelerated GPU scheduling','Medium',0,'Lets the graphics card manage its own memory scheduling. It\'s required for DLSS Frame Generation.'],
-['System','Lighter visual effects','Low',0,'Turns off window animations, shadows and Peek. Thumbnails and smooth fonts stay on.'],
-['System','Turn off transparency effects','Low',0,'Removes the blur behind the taskbar, Start and Settings, a small saving for the compositor.'],
-['System','Faster desktop start-up','Low',0,'Removes the delay Windows adds before starting your startup apps after sign-in.'],
-['System','Stop background apps','Low',0,'Stops Store apps from running in the background when you aren\'t using them.'],
-['System','No tips and suggestions','Low',0,'Stops Windows tips, suggested content and "finish setting up" screens from popping up.'],
-['System','Variable refresh rate for windowed games','Low',0,'Lets G-SYNC and FreeSync monitors use variable refresh in borderless and windowed games, which reduces tearing and stutter.'],
-['System','Turn off Widgets','Low',0,'Removes the Widgets board and its news feed, which keeps a background process and network traffic running.'],
-['System','Stop Edge running in the background','Low',0,'Stops Microsoft Edge from preloading at sign-in and staying open after you close it, which frees memory and CPU.'],
-['System','Turn off multiplane overlay (MPO)','Low',0,'Fixes black-screen flicker and stutter some PCs get in borderless games. Only use it if you have that problem.'],
-['Pro','Multimedia scheduler: game priority','Low',1,'Raises the priority Windows\' multimedia scheduler gives to threads in the "Games" category.'],
-['Pro','Foreground priority boost','Low',1,'Gives the window you\'re using short, fixed time slices with a 3:1 boost over background apps.'],
-['System','Turn off search indexing','Low',0,'Stops the Windows Search indexer, which can cause disk and CPU spikes in the background.'],
-['System','Turn off SysMain (Superfetch)','Low',0,'Stops Windows from preloading apps into memory, which matters little when Windows is on an SSD.'],
-['System','Turn off Memory Integrity','Medium',0,'Turns off virtualization-based code integrity, which costs some performance in games.'],
-['PowerCpu','Nebula power plan','Medium',0,'Switches to a High Performance-based plan, so the CPU doesn\'t drop into slow, power-saving states mid-fight.'],
-['PowerCpu','Full CPU speed, always','Medium',0,'Sets the minimum and maximum processor state to 100 % and tells the CPU to favor performance over energy saving, so clocks ramp up instantly.'],
-['PowerCpu','No USB selective suspend','Low',0,'Stops Windows from putting USB ports to sleep, which can cause mouse and headset dropouts.'],
-['PowerCpu','No PCIe link power saving','Low',0,'Keeps the PCIe link to your graphics card and NVMe drive fully awake.'],
-['Pro','Turn off core parking','Medium',1,'Keeps all CPU cores available instead of letting Windows park idle ones.'],
-['PowerCpu','Turn off power throttling','Low',0,'Stops Windows from slowing down background processes to save power.'],
-['GameSettings','Frame rate cap','Medium',0,'Caps Fortnite\'s FPS at a steady number. A cap at or just below your refresh rate gives smoother frame pacing and lower input lag than an uncapped, bouncing frame rate.'],
-['GameSettings','Rendering mode','High',0,'Performance mode gives the biggest FPS jump on most PCs with simpler visuals. DirectX 12 suits modern GPUs (RTX 30 or RX 6000 and newer) and supports more features.'],
-['GameSettings','Exclusive fullscreen','Medium',0,'Runs Fortnite in true fullscreen instead of windowed fullscreen, which usually means lower input lag and is needed for stretched resolutions.'],
-['GameSettings','Competitive visuals','High',0,'Lowest shadows, effects, textures, post-processing and foliage, with view distance kept at Epic so you still see players far away. Motion blur, grass and Nanite off.'],
-['GameSettings','3D resolution','High',0,'Renders the 3D world at a lower resolution while the HUD stays sharp. Lower values raise FPS on GPU-limited PCs at the cost of a softer image.'],
-['GameSettings','V-Sync off','Medium',0,'V-Sync waits for the monitor before showing each frame, which adds noticeable input lag. Competitive players turn it off.'],
-['GameSettings','Show FPS counter','Low',0,'Turns on Fortnite\'s built-in FPS counter so you can see the effect of each change.'],
-['GameSettings','Lock game settings','Low',0,'Makes the settings file read-only so updates or the game can\'t reset your settings. While locked, changes you make in-game won\'t be saved.'],
-['Gpu','Prefer maximum performance','Medium',0,'Keeps the GPU at full clocks while Fortnite runs, so it never has to ramp up mid-fight. Only Fortnite\'s profile changes, so idle power use on the desktop is unaffected.'],
-['Gpu','Driver V-Sync off','Medium',0,'Forces V-Sync off at the driver level for Fortnite, so a global driver setting can\'t add input lag behind the game\'s back.'],
-['Gpu','Texture filtering: high performance','Low',0,'Uses the fastest texture filtering quality. A small, free FPS gain that\'s barely visible.'],
-['Gpu','Low Latency Mode','Low',0,'Limits the CPU to one frame ahead of the GPU. In Fortnite, NVIDIA Reflex replaces this when it\'s on, so it only matters if you play with Reflex off.'],
-['Input','No Sticky Keys pop-ups','Medium',0,'Stops the Sticky Keys, Toggle Keys and Filter Keys shortcuts (like pressing Shift five times) from popping up a dialog mid-match. The features themselves stay available.'],
-['Input','Mouse acceleration off','Low',0,'Turns off "Enhance pointer precision" so the cursor moves the same distance for the same hand movement. Fortnite aims with raw input and isn\'t affected; this helps menus, the desktop and other games.'],
-['Input','Windows pointer speed 6/11','Low',0,'Sets the Windows pointer speed to the default 6 of 11, where one mouse count is one pixel. Fortnite\'s aim uses raw input, so this only changes the desktop and menus.'],
-['Input','Fastest key repeat','Low',0,'Shortest delay before a held key repeats and the fastest repeat rate. Feels snappier in chat and menus; it doesn\'t change movement in game.'],
-['Pro','No multimedia network throttling','Low',1,'Stops Windows from limiting network packet processing while audio or video plays. Mostly affects download throughput, rarely ping.'],
-['Network','Network adapter power saving off','Low',0,'Stops your network adapter from dropping into low-power modes (Energy-Efficient Ethernet, Green Ethernet and similar) that can add small delays when traffic picks up again.'],
-['Network','Wi-Fi roaming: lowest','Low',0,'Stops Wi-Fi from scanning for a "better" access point while your signal is fine. Those scans can cause ping spikes and packet loss mid-match.'],
-['ServicesApps','Print Spooler off','Low',0,'No printer is installed, so the print service only uses memory in the background. Turn it back on if you add a printer.'],
-['ServicesApps','Telemetry service off','Low',0,'Disables "Connected User Experiences and Telemetry", which uploads usage data in the background.'],
-['ServicesApps','Xbox Live services off','Low',0,'Disables Xbox sign-in, cloud saves and Xbox networking. Only for PCs that never use the Xbox app, Game Pass or Xbox-linked games.'],
-['ServicesApps','Bluetooth service off','Low',0,'This PC has no Bluetooth hardware, so the service does nothing but run in the background.'],
-['Pro','Fortnite on high CPU priority','Medium',1,'Windows starts Fortnite at High priority every time, so background apps can\'t steal CPU time from the game.'],
-['Pro','Run Fortnite on your fastest GPU','High',1,'Your PC has more than one graphics chip. This makes Windows always run Fortnite on the high-performance one.'],
-['Pro','Turn off fullscreen optimizations for Fortnite','Low',1,'Lets Fortnite\'s Fullscreen mode take the display directly, which some players find gives lower input delay.'],
-['Pro','Prioritize Fortnite\'s network traffic','Medium',1,'Marks Fortnite\'s packets as real-time traffic, so routers and Wi-Fi that support QoS send them first.'],
-['Pro','Global timer resolution','Low',1,'Brings back the precise system timer that older Windows used, for steadier frame pacing in some games.']];
-const catNames = { GameSettings: 'Game settings', System: 'Windows', PowerCpu: 'Power & CPU', Gpu: 'GPU', Input: 'Input', Network: 'Network', ServicesApps: 'Services', Pro: 'Pro' };
-const order = ['GameSettings', 'System', 'PowerCpu', 'Gpu', 'Input', 'Network', 'ServicesApps', 'Pro'];
-const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const lvl = { Low: 1, Medium: 2, High: 3 };
-const cats = $('cats'), rows = $('rows');
-cats.insertAdjacentHTML('beforeend', order.map((c, i) => `<button role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-c="${c}">${catNames[c]}<span>${T.filter(t => t[0] === c).length}</span></button>`).join(''));
-const showCat = c => {
-  rows.innerHTML = T.filter(t => t[0] === c).map(([, n, imp, pro, d], i) =>
-    `<div class="card spot tw" style="--i:${i}"><div class="top"><h3>${esc(n)}${pro ? '<span class="pro">PRO</span>' : ''}</h3><span class="imp" title="${imp} impact"><i>${[1, 2, 3].map(k => `<s class="${k <= (lvl[imp] || 1) ? 'on' : ''}"></s>`).join('')}</i>${imp}</span></div><p>${esc(d)}</p></div>`).join('');
-  if (fine && !still) rows.querySelectorAll('.spot').forEach(el => el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
-};
-segmented(cats, (i, b) => showCat(b.dataset.c));
-showCat(order[0]);
-
-/* ---------- FAQ (smooth open and close) ---------- */
-const faqs = [
-  ['Can this get my Fortnite account banned?', 'Nebula never touches the game, its memory or its anti-cheat. It changes Windows settings, your graphics driver\'s profile and Fortnite\'s own settings file, the same file the in-game menu writes. Frame counting uses Windows\' DirectX events, which is how overlay-free tools like PresentMon work.'],
-  ['Why do Edge and Windows warn about the download?', 'The installer isn\'t code-signed yet and is still new, so Edge may say it "isn\'t commonly downloaded" and Windows SmartScreen may say it doesn\'t recognize the app. Neither means a virus was found. In Edge, point at the download, choose ⋯ then Keep (and Keep anyway if asked). When you open it, choose More info, then Run anyway. Only download it from this site or the official GitHub releases page, and you can <a href="#verify">check its SHA-256 fingerprint</a>.', 'smartscreen'],
-  ['Does Nebula collect my data?', 'No. There\'s no account, no analytics and no telemetry. Your settings, backups and change log stay on your PC. The <a href="privacy.html">privacy policy</a> lists exactly what is sent and when.'],
-  ['How do I undo something?', 'Turn the tweak off on its card, use Revert on the Backups page, or choose Revert to my originals in Quick Optimize. Nebula restores the exact original value it saved, and creates a Windows restore point before its first change. Uninstalling also offers to put everything back first.'],
-  ['How much FPS will I gain?', 'It depends on your PC and how it was set up. A PC with Windows defaults and background apps gains the most; an already tuned one may gain little. That\'s why the benchmark is built in: measure before and after on your own machine.'],
-  ['Why does it ask for administrator rights?', 'Most useful settings (power plans, services, system-wide registry keys and the frame benchmark) are machine-wide and need it. Tweaks that only affect your user account work either way.'],
-  ['Does it work on laptops?', 'Yes. Nebula recognizes laptops and suggests the Laptop profile, which leaves every power setting alone so your battery life doesn\'t change.'],
-  ['What do I get with Nebula Pro?', 'Pro is an optional one-time purchase that unlocks 9 extra tweaks: high CPU priority for Fortnite, always using your fastest GPU, network priority on QoS routers and Wi-Fi, fullscreen optimizations off, global timer resolution, scheduler tuning (game priority, foreground boost, no core parking) and no multimedia network throttling, plus Ping Lab Pro. They follow the same rules as everything else: real, logged and reversible. Everything else stays free.'],
-  ['How does it update?', 'Nebula checks for a new version and offers it in the app. The download is verified against a SHA-256 hash before it installs.']
-];
-$('faqs').innerHTML = faqs.map(([q, a, id], i) => `<details class="rv" style="--d:${Math.min(i, 6) * .04}s"${id ? ` id="${id}"` : ''}${i === 0 ? ' open' : ''}><summary>${q}<i aria-hidden="true"></i></summary><div class="ans"><div><p>${a}</p></div></div></details>`).join('');
-// Animate closing too: hold the element open until the panel has collapsed.
-document.querySelectorAll('#faqs details').forEach(d => d.querySelector('summary').addEventListener('click', e => {
-  if (still || !d.open) return;
-  e.preventDefault(); d.querySelector('.ans').style.gridTemplateRows = '0fr';
-  setTimeout(() => { d.open = false; d.querySelector('.ans').style.gridTemplateRows = ''; }, 380);
+/* ---- Receipt ---- */
+const lines = [...document.querySelectorAll('#receipt li')];
+lines.forEach(li => li.querySelector('button').addEventListener('click', e => {
+  const back = li.classList.toggle('back'); e.currentTarget.textContent = back ? 'Redo' : 'Undo';
+  const n = lines.filter(l => l.classList.contains('back')).length; $('rOff').textContent = n; $('rOn').textContent = lines.length - n;
 }));
-const openHash = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
-addEventListener('hashchange', openHash); openHash();
-document.querySelector('a[href="#smartscreen"]').addEventListener('click', () => { $('smartscreen').open = true; });
+lines.forEach(li => li.querySelector('button').setAttribute('aria-describedby', (li.querySelector('b').id = 'r' + lines.indexOf(li))));
 
-/* ---------- Copy SHA ---------- */
-$('sha').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('sha').textContent.trim()); const o = $('sha').title; $('sha').title = 'Copied'; $('sha').style.boxShadow = 'inset 0 0 0 1px #34d399'; setTimeout(() => { $('sha').style.boxShadow = ''; $('sha').title = o; }, 1200); } catch (e) {}
+/* ---- Pictures of the app ---- */
+const tabs = [...$('tabs').children], shots = [...$('screen').children];
+const show = (i, focus) => {
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+  shots.forEach((s, k) => s.classList.toggle('on', k === i)); $('screen').setAttribute('aria-labelledby', 't' + i);
+  if (focus) tabs[i].focus();
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => show(i));
+  t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); } });
 });
 
-/* ---------- Nebula Pro: price and checkout link come from pro.json ---------- */
+/* ---- Two runs with the same average. Everything shown is calculated from these frame times, like the app does it. ---- */
+let seed = 77; const rnd = () => (seed = seed * 16807% 2147483647) / 2147483647;
+const frames = (jitter, gap, spike) => {
+  let next = gap / 3; // hitches come at random moments and in random sizes, like in a real game
+  const f = Array.from({ length: 600 }, (_, i) => { let ms = 5 + (rnd() - .5) * jitter; if (gap && i >= next) { ms += spike * (.35 + rnd()); next += gap * (.12 + rnd() * 1.9); } return ms; });
+  const k = 3000 / f.reduce((a, b) => a + b); return f.map(x => x * k); // both take exactly three seconds: 200 FPS on average
+};
+const low = f => { const s = [...f].sort((a, b) => b - a).slice(0, 6); return Math.round(6000 / s.reduce((a, b) => a + b)); };
+[[frames(.7, 0, 0), 'g1', 'l1', '#22d3ee'], [frames(.9, 47, 15), 'g2', 'l2', '#f472b6']].forEach(([f, svg, l, c]) => {
+  $(l).textContent = low(f);
+  let t = 0; const top = 25, y = ms => (100 - Math.min(ms, top) / top * 96).toFixed(1);
+  const d = f.map((ms, i) => { const x = t / 3000 * 1000; t += ms; return `${i ? 'L' : 'M'}${x.toFixed(1)},${y(ms)}`; }).join('');
+  $(svg).setAttribute('viewBox', '0 0 1000 100'); $(svg).setAttribute('preserveAspectRatio', 'none');
+  $(svg).innerHTML = `<path d="${d}L1000,100L0,100Z" fill="${c}" opacity=".13"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+});
+
+$('copysha').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText($('sha').textContent.trim()); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('sha')); b.textContent = 'Selected, now copy it'; }
+  setTimeout(() => { b.textContent = 'Copy fingerprint'; }, 1800);
+});
+
+/* ---- A phone can't install a Windows app, so it offers to send the link to the PC instead. ---- */
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) document.querySelectorAll('.dl').forEach(b => {
+  const big = b.classList.contains('lg'); b.textContent = big ? 'Send the link to my PC' : 'Send to PC'; b.setAttribute('role', 'button');
+  b.addEventListener('click', async e => {
+    e.preventDefault(); const url = 'https://nebula-tuning.netlify.app/';
+    try { if (navigator.share) await navigator.share({ title: 'Nebula Tuning for Windows', url }); else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; } } catch { /* closed again */ }
+  });
+});
+
+/* ---- Pro: price and checkout come from pro.json. Without a checkout link there is no button. ---- */
 (async () => {
-  const buy = $('buypro'), price = $('proprice'), note = $('pronote');
   try {
-    const r = await fetch('https://joshkedinger-ops.github.io/nebula-tuning/pro.json?t=' + Date.now());
-    const p = await r.json();
-    if (p.price) price.textContent = p.price;
-    if (/^https:\/\//.test(p.buyUrl || '')) { buy.href = p.buyUrl; buy.target = '_blank'; buy.rel = 'noopener'; return; }
-  } catch (e) { /* offline or blocked: fall through */ }
-  buy.textContent = 'Pro sales open soon'; buy.classList.add('off'); buy.removeAttribute('href');
-  note.textContent = 'Everything else in Nebula is free today. Pro checkout opens shortly.';
+    const p = await (await fetch('https://joshkedinger-ops.github.io/nebula-tuning/pro.json?t=' + Date.now())).json();
+    if (!/^https:\/\//.test(p.buyUrl || '')) return;
+    if (p.price) $('proprice').textContent = '· ' + p.price;
+    Object.assign($('buypro'), { href: p.buyUrl, target: '_blank', rel: 'noopener', hidden: false });
+    $('pronote').textContent = 'After buying, paste your key on the Pro page in the app. It works on up to 5 of your PCs.';
+  } catch { /* offline: stays "not on sale" */ }
 })();
 
-/* ---------- Reveal on scroll, counters, chart draw-in ---------- */
-const countUp = el => {
-  const to = +el.dataset.count, suf = el.dataset.suffix || '';
-  if (still) { el.textContent = to + suf; return; }
-  const t0 = performance.now();
-  const step = now => { const k = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-};
-const io = new IntersectionObserver(es => {
-  for (const en of es) {
-    if (!en.isIntersecting) continue;
-    const el = en.target;
-    el.classList.add('in');
-    el.querySelectorAll('[data-count]').forEach(countUp);
-    if (el.id === 'plot') { plot.dataset.seen = 1; setStats(); const l = $('aline'); if (l) { l.style.strokeDashoffset = 0; plot.dataset.drawn = 1; } }
-    io.unobserve(el);
-  }
-}, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.rv, #plot').forEach(el => io.observe(el));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .06, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+const openHash = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+addEventListener('hashchange', openHash); openHash();
 }
 </script>
 </body>

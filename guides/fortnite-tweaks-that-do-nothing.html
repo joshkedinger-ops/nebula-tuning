@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Fortnite Tweaks That Do Nothing, With Sources</title>
+<meta name="description" content="Win32PrioritySeparation, NetworkThrottlingIndex, timer resolution, SysMain: what Microsoft and NVIDIA say about ten popular Fortnite tweaks, and how to undo them.">
+<link rel="canonical" href="https://nebula-tuning.netlify.app/guides/fortnite-tweaks-that-do-nothing.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nebula Tuning">
+<meta property="og:title" content="10 Fortnite Tweaks That Do Nothing, With Sources">
+<meta property="og:description" content="Win32PrioritySeparation, NetworkThrottlingIndex, timer resolution, SysMain: what Microsoft and NVIDIA say about ten popular Fortnite tweaks, and how to undo them.">
+<meta property="og:url" content="https://nebula-tuning.netlify.app/guides/fortnite-tweaks-that-do-nothing.html">
+<meta property="og:image" content="https://nebula-tuning.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Fortnite tweaks that do nothing","description":"Win32PrioritySeparation, NetworkThrottlingIndex, timer resolution, SysMain: what Microsoft and NVIDIA say about ten popular Fortnite tweaks, and how to undo them.","mainEntityOfPage":"https://nebula-tuning.netlify.app/guides/fortnite-tweaks-that-do-nothing.html","image":"https://nebula-tuning.netlify.app/og-image.png","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Nebula Tuning","url":"https://nebula-tuning.netlify.app/"},"publisher":{"@type":"Organization","name":"Nebula Tuning","url":"https://nebula-tuning.netlify.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nebula Tuning","item":"https://nebula-tuning.netlify.app/"},{"@type":"ListItem","position":2,"name":"Fortnite tweaks that do nothing","item":"https://nebula-tuning.netlify.app/guides/fortnite-tweaks-that-do-nothing.html"}]}]}</script>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/space-700.woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="top solid" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Nebula Tuning, home page"><img src="../logo.png" width="40" height="40" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a class="nl" href="../index.html#app">The app</a><a class="nl" href="../index.html#tweaks">Tweaks</a><a class="nl keep" href="../ping-test.html">Ping test</a><a class="nl" href="../index.html#guides">Guides</a>
+    <a class="btn" href="../index.html">Get Nebula</a>
+  </div>
+</nav>
+<main class="art">
+<article class="wrap">
+<header>
+<p class="crumb"><a href="../index.html#guides">All guides</a></p>
+<h1>Fortnite tweaks that do nothing</h1>
+<p class="meta">By the makers of Nebula Tuning. Written and checked on <time datetime="2026-12-24">December 24, 2026</time>.</p>
+</header>
+<div class="prose">
+<div class="short"><p>Ten tips keep turning up in Fortnite optimization guides. Our own app had all ten. Then we checked them against what Microsoft and NVIDIA write, and removed every one. Here are the reasons, and the default values if you want to go back.</p></div>
+
+<h2>Registry tweaks</h2>
+<h3>1. Win32PrioritySeparation (0x2A, 0x28, 0x26)</h3>
+<p>It decides how long a program may use the processor before the next one gets a turn. Values like <code>0x2A</code> ask for <em>fixed</em> turns, and then your game and everything in the background get the same share. Windows 10 and 11 already give the program in front three times as much by default. The value <code>0x26</code> only spells out that default. <b>Default: 2.</b></p>
+<h3>2. NetworkThrottlingIndex (ffffffff)</h3>
+<p>Windows limits network traffic that isn't multimedia to 10 packets per millisecond while a multimedia program runs. That's 10,000 packets a second. A match of Fortnite needs nowhere near that. We found no official page that recommends changing it for games. <b>Default: 10.</b></p>
+<h3>3. SystemResponsiveness 0 and "Games" priorities</h3>
+<p>Microsoft's page about the multimedia scheduler is clear: values below 10 are treated as 20, which is the default. It also says that the GPU Priority value in the same list isn't used yet, and that SFIO Priority isn't used. <b>Default: 20.</b></p>
+<h3>4. GlobalTimerResolutionRequests</h3>
+<p>Since Windows 11, a program that asked for a precise timer can lose it while its window is hidden or minimized. A game you're looking at keeps its timer, so there's nothing to bring back. <b>Default: the value doesn't exist.</b></p>
+<h3>5. PowerThrottlingOff</h3>
+<p>Power throttling slows down programs in the background. The window you're using already gets full speed. Switching it off only makes everything behind your game faster, which is the opposite of what you want. <b>Default: the value doesn't exist.</b></p>
+
+<h2>Windows services and power</h2>
+<h3>6. Turning off SysMain (Superfetch)</h3>
+<p>The one recent test we found used two PCs. The normal one gained nothing, and the weak one started apps more slowly. It had no games in it, but we found no other test that shows a gain in games. <b>Default: Automatic.</b></p>
+<h3>7. Turning off search indexing</h3>
+<p>The indexer already pauses in Game Mode and when the PC is busy. Without it, search in the Start menu and in folders gets worse. Microsoft advises against tools that switch it off. <b>Default: Automatic (Delayed Start).</b></p>
+<h3>8. Core parking off</h3>
+<p>A high-performance power plan already keeps the cores awake. On Ryzen X3D processors with two groups of cores, such as the 7950X3D, it can even hurt: they rely on parking the slower group while you play.</p>
+
+<h2>Graphics settings</h2>
+<h3>9. Disable fullscreen optimizations</h3>
+<p>This checkbox was made for older games. DirectX 12 games always show their frames the modern way, so it changes nothing for them.</p>
+<h3>10. NVIDIA Low Latency Mode: Ultra</h3>
+<p>It works in DirectX 9 and 11 games. In Fortnite with DirectX 12, use <b>NVIDIA Reflex</b> in the game's own video settings. It does the same job, and does it better, because the game itself takes part.</p>
+
+<h2>What is worth your time</h2>
+<ul>
+<li>Check that your monitor really runs at its full refresh rate. Many are left at 60 Hz.</li>
+<li>Use Performance mode and low visual settings in Fortnite.</li>
+<li>Turn V-Sync off and Reflex on.</li>
+<li>Close what eats your processor or graphics card while you play.</li>
+</ul>
+<p><a href="best-fortnite-settings-fps-input-delay.html">All of them, in the order that matters</a></p>
+
+<h2>Don't believe us either</h2>
+<p>Every PC is different, so measure. Record the same replay twice before a change and twice after it. If the difference is smaller than the difference between two equal runs, the tweak did nothing. <a href="fortnite-1-percent-lows-stutter.html">How to measure it properly</a></p>
+<div class="ask"><p>Nebula leaves these ten out. If an older version of it turned one on, 2.0 puts your original value back.</p><a class="btn" href="../index.html">See Nebula Tuning</a></div>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/archive/blogs/embedded/master-your-quantum" rel="noopener">Microsoft: Master your quantum (Win32PrioritySeparation)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service" rel="noopener">Microsoft: Multimedia Class Scheduler Service</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/api/timeapi/nf-timeapi-timebeginperiod" rel="noopener">Microsoft: timeBeginPeriod</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/procthread/quality-of-service" rel="noopener">Microsoft: Quality of Service (power throttling)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues" rel="noopener">Microsoft: Windows Search performance issues</a></li>
+<li><a href="https://www.windowslatest.com/2026/10/26/everyone-says-disabling-sysmain-speeds-up-windows-11-so-i-benchmarked-it-on-two-pcs-k4l9/" rel="noopener">Windows Latest: SysMain tested on two PCs</a></li>
+<li><a href="https://walbourn.github.io/care-and-feeding-of-modern-swap-chains-3/" rel="noopener">Chuck Walbourn, Microsoft: modern swap chains</a></li>
+<li><a href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/" rel="noopener">NVIDIA: system latency optimization guide</a></li>
+</ul>
+</div>
+</article>
+<div class="wrap next">
+<h2>More guides</h2>
+<ul>
+<li><a href="fortnite-lag-test.html">Where does your Fortnite lag come from?</a></li>
+<li><a href="best-fortnite-settings-fps-input-delay.html">Best Fortnite settings for FPS and input delay</a></li>
+<li><a href="fortnite-1-percent-lows-stutter.html">High FPS, but Fortnite stutters</a></li>
+<li><a href="is-an-fps-booster-safe.html">Is an FPS booster safe for Fortnite?</a></li>
+</ul>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Nebula Tuning, home page"><img src="../logo.png" width="34" height="34" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a href="../privacy.html">Privacy</a>
+    <span>Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
+  </div>
+</footer>
+</body>
+</html>
