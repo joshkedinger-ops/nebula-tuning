@@ -14,6 +14,7 @@
   value is saved first.
 - **Benchmark.** Compares before and after, and says so when the difference is just normal variation.
 - **Did it help?** If you want, Nebula measures your real games and compares them before and after a tweak.
+- **Your last game as a picture.** Average FPS, 1% low and the whole game as a graph, ready for Discord. You see it before you share it.
 - **Setup codes.** Send your setup to a friend or a new PC as a short text. Only safe tweaks travel, and nothing changes without a yes.
 - **Ping Lab.** Tests your router, the way to the server and all 16 Fortnite server cities.
 - **Mouse Lab.** Shows how often your mouse really reports its position, up to 8000 Hz.
