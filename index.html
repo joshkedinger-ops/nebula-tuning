@@ -38,7 +38,7 @@
       "screenshot": "https://nebula-tuning.netlify.app/shots/home.jpg",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "2.1.1",
+      "softwareVersion": "2.2.0",
       "fileSize": "50MB",
       "downloadUrl": "https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -253,7 +253,7 @@ details[open]::details-content{block-size:auto}
         <a class="btn lg dl spin" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download for Windows</a>
         <a class="link" href="#app">See the app</a>
       </div>
-      <p class="fine">Free, no account. Version <span data-fact="version">2.1.1</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p>
+      <p class="fine">Free, no account. Version <span data-fact="version">2.2.0</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p>
     </div>
     <div class="rwrap">
       <aside class="paper" id="receipt" aria-label="Example of Nebula's change log. The buttons undo and redo each example line.">
@@ -280,14 +280,14 @@ details[open]::details-content{block-size:auto}
         <button role="tab" id="t0" aria-controls="screen" aria-selected="true"><b>Home</b><span><i>A score for how well your PC is set up, live graphs, and what to do next.</i></span></button>
         <button role="tab" id="t1" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Tweaks</b><span><i>One switch each, with how it works and where the claim comes from.</i></span></button>
         <button role="tab" id="t2" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Profiles</b><span><i>Competitive, Balanced, Streaming or Laptop. You see every change first, and a short code takes your setup to a friend.</i></span></button>
-        <button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Real games</b><span><i>Play as usual. Nebula measures whole games and compares them before and after a tweak. If it was just luck, it says so.</i></span></button>
+        <button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Real games</b><span><i>Play as usual. Nebula measures whole games and compares them before and after a tweak. If it was just luck, it says so. Your last game also comes as a picture for Discord.</i></span></button>
         <button role="tab" id="t4" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Ping Lab</b><span><i>Finds where your lag starts and which Fortnite server is closest to you.</i></span></button>
         <button role="tab" id="t5" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Mouse Lab</b><span><i>Draw a few circles and see how often your mouse really reports, up to 8000 times a second.</i></span></button>
       </div>
       <p class="say" id="say">A score for how well your PC is set up, live graphs, and what to do next.</p>
       <div class="shotcol">
         <div class="screen" id="screen" role="tabpanel" aria-labelledby="t0">
-          <img class="on" src="shots/home.jpg" srcset="shots/home-s.jpg 900w, shots/home.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:74%" width="1600" height="1000" alt="Nebula's home page: a score of 91 inside a turning nebula, live graphs for processor, graphics card, memory and network, and one suggested tweak">
+          <img class="on" src="shots/home.jpg" srcset="shots/home-s.jpg 900w, shots/home.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:74%" width="1600" height="1000" alt="Nebula's home page: a score of 91 inside a turning nebula, live graphs for processor, graphics card, memory and network, one suggested tweak, and the last game with its average FPS and 1% low">
           <img src="shots/tweaks.jpg" srcset="shots/tweaks-s.jpg 900w, shots/tweaks.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:40%" width="1600" height="1000" loading="lazy" alt="The System page: a list of Windows tweaks with switches, and a panel that explains Full monitor refresh rate and links to nvidia.com">
           <img src="shots/profiles.jpg" srcset="shots/profiles-s.jpg 900w, shots/profiles.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:40%" width="1600" height="1000" loading="lazy" alt="The Profiles page: Competitive with 13 of 14 changes on, then Balanced, Streaming and Laptop, and Revert to my originals">
           <img src="shots/games.jpg" srcset="shots/games-s.jpg 900w, shots/games.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:48%" width="1600" height="1000" loading="lazy" alt="Measure my real games: a graph of a 43-minute game, its roughest moment in minute 27, and below it the question Did it help, with every game before and after a change as a bar">
@@ -466,10 +466,10 @@ details[open]::details-content{block-size:auto}
       </ol>
     </div>
     <div class="ticket rv">
-      <h3>Fingerprint of version <span data-fact="version">2.1.1</span></h3>
+      <h3>Fingerprint of version <span data-fact="version">2.2.0</span></h3>
       <p>Paste this into PowerShell in your Downloads folder and compare:</p>
       <p style="margin-top:8px"><kbd>Get-FileHash .\NebulaTuning-Setup.exe</kbd></p>
-      <code id="sha" data-fact="sha">af4e25652a56e86f61463ffc74ea17e3f01a83ef07b6c7f14f527c2e0f3c3e95</code>
+      <code id="sha" data-fact="sha">ec58c88685b4c8c694022cf4c91a04bc5e07614f82ce85c8070b9f6efe21013f</code>
       <p>Only download Nebula from this site or from <a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">our GitHub page</a>.</p>
       <button type="button" id="copysha">Copy fingerprint</button>
     </div>
