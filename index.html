@@ -154,6 +154,39 @@ details[open]::details-content{block-size:auto}
 .run dd{margin:0 0 10px;font:700 34px/1.1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .run dd:last-child{margin:0}
 .run.good dd.lo{color:var(--cy)}.run.bad dd.lo{color:var(--pink)}
+
+/* luck: ten games, nothing changed */
+.lhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px clamp(30px,6vw,96px);align-items:end}
+.luck{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:34px clamp(30px,5vw,84px);align-items:center;margin-top:clamp(38px,5vw,68px)}
+.gain{font:500 clamp(22px,2.2vw,30px)/1 var(--disp);color:var(--sub);white-space:nowrap}
+.gain span{font:700 clamp(76px,10.4vw,152px)/.86 var(--disp);letter-spacing:-.055em;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 .04em 0 -.05em}
+.tries{color:var(--sub);margin-top:16px;min-height:3.2em;max-width:34ch}
+.says{border-left:3px solid var(--say,var(--lav));padding-left:18px;margin-top:20px;min-height:122px;transition:border-color .4s}
+.says span{color:var(--dim);font-size:14.5px;display:block}
+.says b{display:block;font:700 clamp(23px,2vw,28px)/1.2 var(--disp);letter-spacing:-.02em;margin:3px 0 5px}
+.says p{color:var(--sub);font-size:15.5px;line-height:1.5;max-width:40ch}
+.games{position:relative;height:clamp(250px,27vw,370px);margin-bottom:30px}
+.games u{position:absolute;inset:auto 0 auto 40px;border-top:1px solid var(--line);text-decoration:none}
+.games u::before{content:attr(data-v);position:absolute;left:-40px;top:-.78em;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.games div{position:absolute;inset:0 38px 0 44px}
+.games i{position:absolute;width:clamp(11px,1.7vw,22px);margin-left:calc(clamp(11px,1.7vw,22px)/-2);border-radius:99px;background:rgba(196,181,253,.36)}
+.games i.a{background:linear-gradient(#22d3ee,#db2777 58%,#7c3aed)}
+.games s{position:absolute;border-top:2px solid var(--ink);text-decoration:none}
+.games s::before{content:attr(data-v);position:absolute;left:calc(100% + 7px);top:-9px;font:600 16px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.games s::after{content:attr(data-n);position:absolute;left:0;right:0;text-align:center;top:var(--foot);color:var(--sub);font-size:14.5px;line-height:1}
+.lively .games i,.lively .games s{transition:top .75s var(--ease),height .75s var(--ease);transition-delay:calc(var(--n,0)*26ms)}
+.play{display:grid;grid-template-columns:auto auto minmax(120px,1fr);gap:14px 28px;align-items:center;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.play output{display:inline-block;min-width:3.4em;color:var(--cy);font-weight:600;font-variant-numeric:tabular-nums;margin-left:6px}
+.btn.ghost{background:rgba(196,181,253,.07);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.btn.ghost:hover{background:rgba(196,181,253,.14);box-shadow:inset 0 0 0 1.5px var(--lav)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--cy),var(--cy)) 0/var(--at,0%) 100% no-repeat var(--line2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--cy),var(--cy)) 0/var(--at,0%) 100% no-repeat var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(34,211,238,.2)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(34,211,238,.2)}
+:root:not(.js) .luck,:root:not(.js) .play{display:none}
+@media(max-width:900px){.lhead,.luck{grid-template-columns:minmax(0,1fr)}.tries{min-height:0}}
+@media(max-width:700px){.play{grid-template-columns:minmax(0,1fr);gap:16px}.play .btn{width:100%}}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(30px,6vw,96px);margin-top:36px;color:var(--sub)}
 @media(max-width:700px){.run{grid-template-columns:minmax(0,1fr);gap:6px}.run dl{display:grid;grid-template-columns:auto auto 1fr;grid-auto-flow:column;grid-template-rows:auto auto;gap:0 30px}.run dd{font-size:28px;margin:0}.two{grid-template-columns:minmax(0,1fr)}}
 
@@ -413,6 +446,29 @@ details[open]::details-content{block-size:auto}
   </div>
 </section>
 
+<section id="luck">
+  <div class="wrap">
+    <div class="lhead rv">
+      <h2>We changed nothing. It still got &ldquo;faster&rdquo;.</h2>
+      <p class="lead">Two matches are never alike. Here are ten games on one PC with one setup, cut in half. One half always comes out ahead, and that's how useless tweaks get their five stars.</p>
+    </div>
+    <div class="luck rv">
+      <div>
+        <p class="gain"><span id="gain">+6%</span> FPS</p>
+        <p class="tries" id="tries"></p>
+        <div class="says" aria-live="polite"><span>Nebula says</span><b id="verdict">No clear difference</b><p id="why"></p></div>
+      </div>
+      <div class="games" id="games" role="img" aria-label="Ten games as bars, five before and five after"></div>
+    </div>
+    <div class="play rv">
+      <button class="btn ghost" id="again" type="button">Play ten more games</button>
+      <label for="real"><span>What if a tweak really helped?</span> <output id="realv" for="real">+0%</output></label>
+      <input id="real" type="range" min="0" max="25" step="1" value="0">
+    </div>
+    <p class="cap">Each bar is one game, from its 1% low up to its average. These are made-up games that differ by about 7% from one to the next. That's our assumption for real ones. The answer comes from the same rule as in the app, which does this with your own games while you just play.</p>
+  </div>
+</section>
+
 <section class="lab" id="pinglab">
   <div class="wrap">
     <h2 class="rv" style="max-width:17ch">Lag starts somewhere. Ping&nbsp;Lab finds out where.</h2>
@@ -509,7 +565,7 @@ details[open]::details-content{block-size:auto}
     <h2 class="rv">Questions</h2>
     <div class="rv">
     <details open><summary>Can this get my Fortnite account banned?</summary><p>Nebula doesn't touch the game, its memory or its anti-cheat. It changes Windows settings, your graphics driver's profile for Fortnite, and the settings file that the game's own menu writes. Epic hasn't published a list of approved optimizers, so nobody can show you an official yes. <a href="guides/is-an-fps-booster-safe.html">What to check in any booster</a></p></details>
-    <details><summary>How much FPS will I gain?</summary><p>That depends on what is wrong with your setup today. A 240 Hz monitor left at 60 Hz is a huge difference. A PC that is already set up well may gain nothing. Measure before and after with the built-in benchmark, or let Nebula compare your real games.</p></details>
+    <details><summary>How much FPS will I gain?</summary><p>That depends on what is wrong with your setup today. A 240 Hz monitor left at 60 Hz is a huge difference. A PC that is already set up well may gain nothing. Measure before and after with the built-in benchmark, or let Nebula compare your real games. <a href="#luck">Why a few percent more prove nothing</a></p></details>
     <details><summary>How do I undo something?</summary><p>Turn the tweak off, or open Backups. "Revert to my originals" undoes everything at once and puts back the exact values from before. The uninstaller offers the same. Those values are kept twice, so a damaged file doesn't cost you the way back.</p></details>
     <details><summary>Why does it ask for administrator rights?</summary><p>Power plans, services and settings for the whole PC need them, and so does counting frames.</p></details>
     <details><summary>Does it work on laptops?</summary><p>Yes. It recognizes a laptop and suggests a profile that leaves every power setting alone, so your battery lasts as long as before.</p></details>
@@ -645,6 +701,59 @@ const low = f => { const s = [...f].sort((a, b) => b - a).slice(0, 6); return Ma
   $(svg).setAttribute('viewBox', '0 0 1000 100'); $(svg).setAttribute('preserveAspectRatio', 'none');
   $(svg).innerHTML = `<path d="${d}L1000,100L0,100Z" fill="${c}" opacity=".13"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
 });
+
+/* ---- Luck: ten made-up games, and the app's own rule for calling a difference real (GamesComparison.cs; a test keeps the numbers equal). ---- */
+const rule = { games: 5, spread: 7, spreadLow: 9, weight: 2, certainty: 2.8 };
+const mean = v => v.reduce((s, x) => s + x, 0) / v.length;
+const compare = (b, a, spread) => {
+  const mb = mean(b), ma = mean(a), off = (v, m) => v.reduce((s, x) => s + ((x - m) / m * 100) ** 2, 0);
+  const variance = (rule.weight * spread ** 2 + off(b, mb) + off(a, ma)) / (rule.weight + b.length + a.length - 2);
+  const change = (ma - mb) / mb * 100, noise = rule.certainty * Math.sqrt(variance * (1 / b.length + 1 / a.length));
+  return { change, noise, way: Math.abs(change) <= noise ? 0 : Math.sign(change) };
+};
+const bell = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+const deal = r => Array.from({ length: 2 * rule.games }, () => { const avg = 200 * (1 + bell(r) * rule.spread / 100); return [avg, avg * .7 * (1 + bell(r) * .055)]; });
+const judge = (games, real) => {
+  const up = 1 + real / 100, b = games.slice(0, rule.games), a = games.slice(rule.games).map(g => g.map(x => x * up)), side = k => [b.map(g => g[k]), a.map(g => g[k])];
+  const avg = compare(...side(0), rule.spread), low = compare(...side(1), rule.spreadLow), pct = c => Math.abs(c.change).toFixed(0) + '%';
+  const text = avg.way * low.way < 0 ? 'Mixed result' : avg.way ? pct(avg) + (avg.way > 0 ? ' more FPS' : ' less FPS')
+    : low.way ? (low.way > 0 ? 'Smoother: 1% low up ' : 'Less smooth: 1% low down ') + pct(low) : 'No clear difference';
+  const by = avg.way || !low.way ? avg : low;
+  return { b, a, avg, by, way: by.way, text };
+};
+{
+  const box = $('games'), top = 300, bottom = 100, y = v => (top - Math.min(top, Math.max(bottom, v))) / (top - bottom) * 100;
+  box.innerHTML = [300, 250, 200, 150, 100].map(v => `<u data-v="${v}" style="top:${y(v)}%"></u>`).join('') + '<div>' + '<i></i>'.repeat(rule.games) + '<i class="a"></i>'.repeat(rule.games)
+    + '<s data-n="First five"></s><s data-n="Last five"></s></div>';
+  const bars = [...box.querySelectorAll('i')], lines = [...box.querySelectorAll('s')], step = 8.8, x = i => 4 + i * step + (i >= rule.games ? 12 : 0);
+  bars.forEach((el, i) => { el.style.left = x(i) + '%'; el.style.setProperty('--n', i); });
+  lines.forEach((el, k) => { el.style.left = x(k * rule.games) - 3 + '%'; el.style.width = 4 * step + 6 + '%'; });
+  const sign = v => (Math.round(v) < 0 ? '\u2212' : '+') + Math.abs(v).toFixed(0) + '%';
+  let first = 911, tries = 0, best = -99, games;
+  const start = () => (first = first * 16807% 2147483647) / 2147483647; // the first ten are always the same, all others are new
+  const draw = () => {
+    const real = +$('real').value, r = judge(games, real), shown = [...r.b, ...r.a];
+    bars.forEach((el, i) => { el.style.top = y(shown[i][0]) + '%'; el.style.height = Math.max(4, y(shown[i][1]) - y(shown[i][0])) + '%'; });
+    [r.b, r.a].forEach((side, k) => {
+      const m = mean(side.map(g => g[0]));
+      lines[k].style.top = y(m) + '%'; lines[k].dataset.v = m.toFixed(0); lines[k].style.setProperty('--foot', (100 - y(m)) / 100 * box.clientHeight + 14 + 'px');
+    });
+    $('gain').textContent = sign(r.avg.change);
+    $('realv').textContent = '+' + real + '%'; $('real').style.setProperty('--at', real / 25 * 100 + '%');
+    $('tries').textContent = real ? `The last five games got ${real}% on top. The rest is luck.`
+      : tries < 2 ? 'Last five games against the first five. Same PC, same settings.' : `Best of ${tries} tries: ${sign(best)}. That's the one that ends up in an ad.`;
+    $('verdict').textContent = r.text;
+    const need = r.by.noise.toFixed(0);
+    $('why').textContent = !r.way ? (real > 2 ? 'The gain is real, but luck could have done that too. More games would tell.' : `A change has to be bigger than about ${need}% here to count.`)
+      : real > 2 ? `Luck alone rarely gets past ${need}% here, so this counts.` : 'Wrong this time: it was luck. That happens in about 1 of 40 tries, so Nebula never promises that the tweak was the reason.';
+    document.querySelector('.says').style.setProperty('--say', !r.way ? 'var(--lav)' : r.way > 0 ? 'var(--ok)' : 'var(--pink)');
+    box.setAttribute('aria-label', `Ten games as bars. First five: ${lines[0].dataset.v} FPS on average. Last five: ${lines[1].dataset.v} FPS.`);
+  };
+  const roll = r => { games = deal(r); if (!+$('real').value) { tries++; best = Math.max(best, judge(games, 0).avg.change); } draw(); };
+  $('again').addEventListener('click', () => roll(Math.random));
+  $('real').addEventListener('input', draw); addEventListener('resize', draw);
+  roll(start);
+}
 
 $('copysha').addEventListener('click', async e => {
   const b = e.currentTarget;
