@@ -4,7 +4,7 @@
 
 [Download for Windows](https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe) ·
 [Website](https://nebula-tuning.netlify.app/) ·
-[Online Fortnite ping test](https://joshkedinger-ops.github.io/nebula-tuning/ping-test.html)
+[Online Fortnite ping test](https://joshkedinger-ops.github.io/nebula-tuning/ping-test.html) · [CPU or GPU? Bottleneck test](https://joshkedinger-ops.github.io/nebula-tuning/bottleneck-test.html)
 
 ![Nebula's home page with a score, live graphs and one suggested tweak](https://joshkedinger-ops.github.io/nebula-tuning/shots/home.jpg)
 
@@ -14,6 +14,8 @@
   value is saved first.
 - **Benchmark.** Compares before and after, and says so when the difference is just normal variation.
 - **Did it help?** If you want, Nebula measures your real games and compares them before and after a tweak.
+- **What held you back.** After a game it shows minute by minute whether the graphics card, the processor or an FPS limit set the pace, and
+  what helps against it.
 - **Your last game as a picture.** Average FPS, 1% low and the whole game as a graph, ready for Discord. You see it before you share it.
 - **Room for Fortnite.** Shows what other apps take from your PC. The ones you pick close when Fortnite starts and open again after the game.
 - **Setup codes.** Send your setup to a friend or a new PC as a short text. Only safe tweaks travel, and nothing changes without a yes.
