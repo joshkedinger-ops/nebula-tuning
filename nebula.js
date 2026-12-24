@@ -5,7 +5,19 @@
 (() => {
 const root = document.documentElement, still = () => root.classList.contains('calm');
 const parts = [...document.querySelectorAll('[data-sky]')], alone = parts.some(p => p.dataset.sky === 'globe' && p.hasAttribute('data-sky-plain')); // plain: a globe without ways between the cities
-if (!root.classList.contains('calm') && !root.classList.contains('lively')) { let m; try { m = localStorage.getItem('motion'); } catch { /* private window */ } root.classList.add((m ? m === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'lively' : 'calm'); }
+/* Everything plays by itself, also when animations are off in Windows: many players switch those off for speed, not because motion bothers
+   them. So every page has a button that stops it all, and the choice is remembered in this browser only. */
+if (!still() && !root.classList.contains('lively')) { let m; try { m = localStorage.getItem('motion'); } catch { /* private window */ } root.classList.add(m === 'off' ? 'calm' : 'lively'); }
+{
+  let b = document.getElementById('motion'); const foot = document.querySelector('footer .wrap');
+  if (!b && foot) { b = document.createElement('button'); b.type = 'button'; b.id = 'motion'; b.innerHTML = '<i aria-hidden="true"></i><span></span>'; foot.append(b); }
+  const label = () => { b.lastElementChild.textContent = still() ? 'Play animations' : 'Pause animations'; };
+  b?.addEventListener('click', () => {
+    const on = still(); root.classList.toggle('calm', !on); root.classList.toggle('lively', on); label();
+    try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch { /* private window */ }
+  });
+  if (b) label();
+}
 const cv = document.createElement('canvas'); cv.id = 'cosmos'; cv.setAttribute('aria-hidden', 'true');
 const gl = parts.length && cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
 if (!gl) return;

@@ -11,8 +11,8 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=a055782b">
-<script defer src="nebula.js?v=0b65ade3"></script>
+<link rel="stylesheet" href="site.css?v=a228540f">
+<script defer src="nebula.js?v=bd45d3f2"></script>
 </head>
 <body>
 <nav class="top solid" aria-label="Main">
@@ -35,7 +35,7 @@
   <ul>
     <li><strong>Settings</strong> (theme, start-up options, the apps you want closed while you play, your Pro key if you entered one) and the list of preinstalled apps you removed: <code>%AppData%\NebulaTuning</code>.</li>
     <li><strong>Your last Fortnite session</strong> (since version 2.0): when it ended, how long it was, and the names of the apps that used the most of your PC meanwhile, so Nebula can tell you what is worth closing. Only the last one is kept, in the same folder.</li>
-    <li><strong>How your last 40 games ran</strong> (only if you switch on "Measure my real games"): when each ended, how long it was, its frame rates, which tweaks were on, your FPS limit and the version of Fortnite. Same folder.</li>
+    <li><strong>How your last 40 games ran</strong> (only if you switch on "Measure my real games"): when each ended, how long it was, its frame rates, how busy your graphics card and processor were, how much memory was free, which tweaks were on, your FPS limit, your monitor's refresh rate and the version of Fortnite. Same folder.</li>
     <li><strong>Backups and the change log</strong> (the original value of every setting it changed, so it can put it back, with a second copy in case the file gets damaged), benchmark results and logs: <code>%ProgramData%\NebulaTuning</code>.</li>
     <li><strong>Setup codes</strong> are made and read on your PC. A code only says which tweaks are on. Nebula looks at your clipboard only when you click "Use a copied code".</li>
 <li><strong>Hardware details</strong> shown on the Home page (CPU, graphics card, RAM, drives, Windows version) are read live from Windows and are not saved or sent.</li>
@@ -74,6 +74,7 @@
     <li>The site is hosted on Netlify and GitHub Pages, which keep standard server logs (such as IP address and browser type) to run and protect their service.</li>
     <li>Fonts and pictures come from this site itself. The home page asks GitHub Pages for the current Pro price, like the app does.</li>
     <li>The <a href="ping-test.html">online ping test</a> starts when you press its button. Your browser then sends small requests to Amazon data centers in 13 cities, and Amazon sees your IP address. We don't receive or store the result.</li>
+<li>The <a href="bottleneck-test.html">bottleneck test</a> does its math in your browser. The numbers you type in aren't sent or saved.</li>
     <li>If you pause or play the animations, your browser remembers that choice. It never leaves your browser.</li>
     <li>Downloads come from GitHub Releases.</li>
   </ul>

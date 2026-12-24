@@ -38,7 +38,7 @@
       "screenshot": "https://nebula-tuning.netlify.app/shots/home.jpg",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "2.4.0",
+      "softwareVersion": "2.5.0",
       "fileSize": "50MB",
       "downloadUrl": "https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -48,8 +48,8 @@
 </script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-700.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-400.woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=a055782b">
-<script defer src="nebula.js?v=0b65ade3"></script>
+<link rel="stylesheet" href="site.css?v=a228540f">
+<script defer src="nebula.js?v=bd45d3f2"></script>
 <style>
 section{padding-block:clamp(76px,9.5vw,150px);position:relative}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
@@ -83,10 +83,7 @@ h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8b5cf6 
 .sum{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:14px 0 6px}
 .sum b{font-size:15.5px}
 .sum .big{font:700 19px/1.2 var(--disp)}
-#motion{position:absolute;right:max(5vw,20px);bottom:20px;min-height:44px;display:inline-flex;align-items:center;gap:9px;background:none;border:0;color:var(--sub);font:400 14.5px/1 Inter,sans-serif;cursor:pointer;padding:0 4px}
-#motion:hover{color:var(--ink)}
-#motion i{width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%,0 0)}
-#motion[aria-pressed=false] i{clip-path:polygon(0 0,100% 50%,0 100%)}
+#motion{position:absolute;right:max(5vw,20px);bottom:20px}
 .fine a,.off a,.ticket p a{padding-block:12px}
 @media(max-width:960px){.hero{min-height:0;padding-block:104px 56px}.hgrid{grid-template-columns:minmax(0,1fr);gap:52px}.rwrap{max-width:430px;width:100%;justify-self:center}}
 @media(max-width:480px){.paper{padding-inline:18px;transform:rotate(.8deg)}.get .btn{width:100%}}
@@ -99,6 +96,11 @@ h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8b5cf6 
 .tabs button span{display:grid;grid-template-rows:0fr;font-size:15.5px;line-height:1.5;transition:grid-template-rows .45s var(--ease),margin .45s var(--ease)}
 .tabs button i{font-style:normal;overflow:hidden}
 .tabs button:hover{color:var(--ink)}
+.tabs button{position:relative}
+.lively .tour.auto .tabs button[aria-selected=true]{border-color:var(--line)}
+.lively .tour.auto .tabs button[aria-selected=true]::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--pink);transform-origin:0 0;animation:fill 6.5s linear both}
+.tour:not(.seen) .tabs button::before,.tour:is(:hover,:focus-within) .tabs button::before{animation-play-state:paused!important}
+@keyframes fill{from{transform:scaleY(0)}}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--pink)}
 .tabs button[aria-selected=true] span{grid-template-rows:1fr;margin-top:7px;color:var(--sub)}
 .tabs button:focus-visible{outline:2px solid var(--cy);outline-offset:-2px;border-radius:6px}
@@ -107,7 +109,7 @@ h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8b5cf6 
 .screen img.on{opacity:1;transform:none}
 .cap{color:var(--dim);font-size:14.5px;margin-top:18px}
 .say{display:none;min-height:4.6em;font-size:16.5px;line-height:1.5;color:var(--sub)}
-@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr);gap:20px}.shotcol{order:-1}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.tabs button{padding:12px 4px;border-left:0;border-top:2px solid var(--line);text-align:center}.tabs button b{font-size:16px}.tabs button span{display:none}.screen{border-radius:10px}.say{display:block}}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr);gap:20px}.shotcol{order:-1}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.tabs button{padding:12px 4px;border-left:0;border-top:2px solid var(--line);text-align:center}.tabs button b{font-size:16px}.tabs button span{display:none}.screen{border-radius:10px}.say{display:block}.lively .tour.auto .tabs button[aria-selected=true]::before{left:0;right:0;top:-2px;bottom:auto;width:auto;height:2px;animation-name:fillx}}@keyframes fillx{from{transform:scaleX(0)}}
 /* On a phone a whole desktop window would be unreadable, so the pictures show the part that matters (--x: where it is). */
 @media(max-width:600px){.screen{aspect-ratio:1/1}.screen img{object-position:var(--x,42%) 0}}
 
@@ -187,6 +189,25 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 :root:not(.js) .luck,:root:not(.js) .play{display:none}
 @media(max-width:900px){.lhead,.luck{grid-template-columns:minmax(0,1fr)}.tries{min-height:0}}
 @media(max-width:700px){.play{grid-template-columns:minmax(0,1fr);gap:16px}.play .btn{width:100%}}
+/* one made-up game: what set the FPS, minute by minute */
+.held .lead{margin-top:20px;max-width:74ch}
+.film{margin-top:clamp(30px,4vw,52px)}
+.film .tells{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px clamp(20px,3vw,44px);align-items:start;min-height:96px}
+.film .fps{font:700 clamp(46px,5.4vw,76px)/.92 var(--disp);letter-spacing:-.045em;font-variant-numeric:tabular-nums}.film .fps small{font:600 17px/1 Inter,sans-serif;letter-spacing:0;color:var(--sub);margin-left:8px}
+.film .who{display:flex;align-items:center;gap:11px;font:700 21px/1.3 var(--disp);letter-spacing:-.012em}.film .who i{width:13px;height:13px;border-radius:4px;background:var(--c);flex:none;transition:background .3s}
+.film .tells p{color:var(--sub);font-size:16px;max-width:62ch;margin-top:4px}
+.reel{position:relative;margin-top:20px;--c:#b98a2a}
+.reel svg{display:block;width:100%;height:clamp(150px,17vw,230px);overflow:visible}
+.reel .lim{position:absolute;right:0;top:-3px;font-size:13px;line-height:1;color:var(--dim)}
+.reel .strip{display:flex;gap:2px;height:16px;margin-top:10px}.reel .strip i{background:var(--c);flex:var(--n) 1 0;min-width:1px}.reel .strip i:first-child{border-radius:4px 0 0 4px}.reel .strip i:last-child{border-radius:0 4px 4px 0}
+.reel .head{position:absolute;left:var(--at);top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.reel .head::before{content:"";position:absolute;left:50%;top:var(--y);width:13px;height:13px;margin:-6.5px;translate:.5px 0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--bg),0 0 22px 7px var(--c)}
+.reel input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.reel:has(input:focus-visible){outline:2px solid var(--cy);outline-offset:8px;border-radius:6px}
+.mins{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-top:8px}
+.shares{display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:20px}.shares li{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:15.5px}.shares i{width:11px;height:11px;border-radius:3px;background:var(--c)}.shares b{color:var(--ink);font:700 18px/1 var(--disp)}
+:root:not(.js) .film{display:none}
+@media(max-width:700px){.film .tells{grid-template-columns:minmax(0,1fr);min-height:216px}}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(30px,6vw,96px);margin-top:36px;color:var(--sub)}
 @media(max-width:700px){.run{grid-template-columns:minmax(0,1fr);gap:6px}.run dl{display:grid;grid-template-columns:auto auto 1fr;grid-auto-flow:column;grid-template-rows:auto auto;gap:0 30px}.run dd{font-size:28px;margin:0}.two{grid-template-columns:minmax(0,1fr)}}
 
@@ -265,7 +286,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .end h2{font-size:clamp(42px,6.6vw,94px);letter-spacing:-.045em;margin-bottom:34px;text-shadow:0 4px 50px var(--bg)}
 .end p{color:#cfc8e2;margin-top:20px;font-size:15.5px}
 </style>
-<script>{let m;try{m=localStorage.getItem('motion')}catch{}document.documentElement.classList.add('js',(m?m==='on':!matchMedia('(prefers-reduced-motion: reduce)').matches)?'lively':'calm')}</script>
+<script>{let m;try{m=localStorage.getItem('motion')}catch{}document.documentElement.classList.add('js',m==='off'?'calm':'lively')}</script>
 </head>
 <body>
 
@@ -287,7 +308,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
         <a class="btn lg dl spin" href="https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe">Download for Windows</a>
         <a class="link" href="#app">See the app</a>
       </div>
-      <p class="fine">Free, no account. Version <span data-fact="version">2.4.0</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p></div>
+      <p class="fine">Free, no account. Version <span data-fact="version">2.5.0</span>, 50 MB, Windows 10 and 11.<br>Windows will warn you about it. <a href="#warning">Here's why.</a></p></div>
     </div>
     <div class="rwrap">
       <aside class="paper" id="receipt" aria-label="Example of Nebula's change log. The buttons undo and redo each example line.">
@@ -303,7 +324,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
       </aside>
     </div>
   </div>
-  <button type="button" id="motion" aria-pressed="true"><i aria-hidden="true"></i><span>Pause animations</span></button>
+  <button type="button" id="motion"><i aria-hidden="true"></i><span>Pause animations</span></button>
 </header>
 
 <section id="app" data-sky="frame">
@@ -314,7 +335,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
         <button role="tab" id="t0" aria-controls="screen" aria-selected="true"><b>Home</b><span><i>A score for how well your PC is set up, live graphs, and what to do next.</i></span></button>
         <button role="tab" id="t1" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Tweaks</b><span><i>One switch each, with how it works and where the claim comes from.</i></span></button>
         <button role="tab" id="t2" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Profiles</b><span><i>Competitive, Balanced, Streaming or Laptop. You see every change first, and a short code takes your setup to a friend.</i></span></button>
-        <button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Real games</b><span><i>Play as usual. Nebula measures whole games and compares them before and after a tweak. If it was just luck, it says so. Your last game also comes as a picture for Discord.</i></span></button>
+        <button role="tab" id="t3" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Real games</b><span><i>Play as usual. Nebula measures whole games, shows what held you back in each minute, and compares games before and after a tweak. If it was just luck, it says so.</i></span></button>
         <button role="tab" id="t4" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Ping Lab</b><span><i>Finds where your lag starts and which Fortnite server is closest to you.</i></span></button>
         <button role="tab" id="t5" aria-controls="screen" aria-selected="false" tabindex="-1"><b>Mouse Lab</b><span><i>Draw a few circles and see how often your mouse really reports, up to 8000 times a second.</i></span></button>
       </div>
@@ -324,7 +345,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
           <img class="on" src="shots/home.jpg" srcset="shots/home-s.jpg 900w, shots/home.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:74%" width="1600" height="1000" alt="Nebula's home page: a score of 91 inside a turning nebula, live graphs for processor, graphics card, memory and network, one suggested tweak, and the last game with its average FPS and 1% low">
           <img src="shots/tweaks.jpg" srcset="shots/tweaks-s.jpg 900w, shots/tweaks.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:40%" width="1600" height="1000" loading="lazy" alt="The System page: a list of Windows tweaks with switches, and a panel that explains Full monitor refresh rate and links to nvidia.com">
           <img src="shots/profiles.jpg" srcset="shots/profiles-s.jpg 900w, shots/profiles.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:40%" width="1600" height="1000" loading="lazy" alt="The Profiles page: Competitive with 13 of 14 changes on, then Balanced, Streaming and Laptop, and Revert to my originals">
-          <img src="shots/games.jpg" srcset="shots/games-s.jpg 900w, shots/games.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:48%" width="1600" height="1000" loading="lazy" alt="Measure my real games: a graph of a 43-minute game, its roughest moment in minute 27, and below it the question Did it help, with every game before and after a change as a bar">
+          <img src="shots/games.jpg" srcset="shots/games-s.jpg 900w, shots/games.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:48%" width="1600" height="1000" loading="lazy" alt="Measure my real games: a graph of a 43-minute game with a colored strip below it, and the section What held you back: the graphics card, for 64% of the game, with two things that help">
           <img src="shots/pinglab.jpg" srcset="shots/pinglab-s.jpg 900w, shots/pinglab.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:40%" width="1600" height="1000" loading="lazy" alt="A Ping Lab result: Virginia is the fastest server at 22 ms, Ohio is 13 ms slower, and which setting to choose in Fortnite">
           <img src="shots/mouselab.jpg" srcset="shots/mouselab-s.jpg 900w, shots/mouselab.jpg 1600w" sizes="(max-width:600px) 148vw, (max-width:900px) 92vw, 860px" style="--x:43%" width="1600" height="1000" loading="lazy" alt="Mouse Lab: the path of the mouse as a glowing trail, 1000 Hz, and every report on a scale from 125 to 8000 Hz">
         </div>
@@ -439,10 +460,27 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
       <div class="run good"><svg id="g1" role="img" aria-label="Example run A: every frame takes about 5 milliseconds"></svg><dl><dt>Average FPS</dt><dd id="a1">200</dd><dt>1% low</dt><dd class="lo" id="l1">–</dd></dl></div>
       <div class="run bad"><svg id="g2" role="img" aria-label="Example run B: most frames are fast, but some take three to five times as long"></svg><dl><dt>Average FPS</dt><dd id="a2">200</dd><dt>1% low</dt><dd class="lo" id="l2">–</dd></dl></div>
     </div>
-    <p class="cap">Two made-up runs of three seconds. Every spike is a frame that took too long, and you'd feel it in a build fight.</p>
+    <p class="cap">Two made-up runs of three seconds, played four times slower. The white line only moves on when a frame is finished. Every spike is a frame that took too long, and you'd feel it in a build fight.</p>
     <div class="two rv">
       <p>That's why Nebula records every single frame, not just an average. Measure twice before you change anything and twice after. It compares them and tells you if your PC really got faster, or if the difference is just noise.</p>
       <p>We don't promise you a number of FPS, because nobody can know it for your PC. The frames are counted with Windows' own DirectX events, so nothing is put into the game. <a class="link" href="guides/fortnite-1-percent-lows-stutter.html">What 1% lows tell you</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="held" id="held">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:25ch">Low FPS? See who's to blame, minute by minute.</h2>
+    <p class="lead rv">Here's a made-up game, shown the way Nebula shows your real ones. It tells you when the graphics card, the processor or your own FPS limit set the pace. Drag through it.</p>
+    <div class="film rv" id="film">
+      <div class="tells"><div class="fps"><span id="hf">240</span><small>FPS</small></div><div><div class="who"><i></i><span id="hw">FPS limit</span></div><p id="ht"></p></div></div>
+      <div class="reel" id="reel"><svg id="hg" aria-hidden="true"></svg><span class="lim">limit: 240 FPS</span><div class="strip" id="hs" aria-hidden="true"></div><div class="head" aria-hidden="true"></div><input type="range" id="hr" min="0" max="131" step="1" value="0" aria-label="Moment of the game"></div>
+      <div class="mins" aria-hidden="true"><span>Start</span><span>11 min</span><span>22 min</span></div>
+      <ul class="shares" id="hl"></ul>
+    </div>
+    <div class="two rv">
+      <p>Why it matters: if the processor is the slow part, a lower resolution gives you a worse picture and nothing else. If it's the graphics card, closing programs won't do much. Nebula suggests only what fits, and says so when a limit is holding you and there's nothing to fix.</p>
+      <p>Don't want to install anything? You can find out with two numbers from your own game, on your phone too.<br><a class="btn" style="margin-top:18px" href="bottleneck-test.html">Find my bottleneck</a></p>
     </div>
   </div>
 </section>
@@ -524,10 +562,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
       </ol>
     </div>
     <div class="ticket rv">
-      <h3>Fingerprint of version <span data-fact="version">2.4.0</span></h3>
+      <h3>Fingerprint of version <span data-fact="version">2.5.0</span></h3>
       <p>Paste this into PowerShell in your Downloads folder and compare:</p>
       <p style="margin-top:8px"><kbd>Get-FileHash .\NebulaTuning-Setup.exe</kbd></p>
-      <code id="sha" data-fact="sha">b870e8413453b92ca3b66b2d91e58a717dbcec7ceee16ece8d08d95bb4dfb5a3</code>
+      <code id="sha" data-fact="sha">0cda647b47cc69fb94921713bbee666ddbcd75af2803fd2c6e508d0d5284f3e0</code>
       <p>Only download Nebula from this site or from <a href="https://github.com/joshkedinger-ops/nebula-tuning/releases">our GitHub page</a>.</p>
       <button type="button" id="copysha">Copy fingerprint</button>
     </div>
@@ -553,6 +591,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
   <div class="wrap">
     <h2 class="rv">Do it yourself</h2>
     <ol class="rv">
+      <li><a href="bottleneck-test.html"><b>CPU or GPU: what holds you back?</b><span>Two numbers from your own game show it. An online test.</span></a></li>
       <li><a href="guides/fortnite-lag-test.html"><b>Where does your Fortnite lag come from?</b><span>Test all 16 server locations, your router and the way in between.</span></a></li>
       <li><a href="guides/fortnite-tweaks-that-do-nothing.html"><b>Fortnite tweaks that do nothing</b><span>Ten registry and driver tips, and what the makers say about them.</span></a></li>
       <li><a href="guides/best-fortnite-settings-fps-input-delay.html"><b>Best settings for FPS and input delay</b><span>In the order that matters, with the trade-offs.</span></a></li>
@@ -604,15 +643,14 @@ const $ = id => document.getElementById(id);
 
 document.querySelectorAll('.spin,.gone summary').forEach(b => ['pointerenter', 'pointerleave'].forEach((e, i) => b.addEventListener(e, () => window.cosmos?.boost(!i))));
 
-/* ---- Play and pause. Starts with what the system asks for; the choice is remembered in this browser only. ---- */
-const motion = $('motion'), label = () => { motion.setAttribute('aria-pressed', !still()); motion.lastElementChild.textContent = still() ? 'Play animations' : 'Pause animations'; };
-motion.addEventListener('click', () => {
-  const on = still(); root.classList.toggle('calm', !on); root.classList.toggle('lively', on);
-  try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch { /* private window */ }
-  label();
-});
-label();
-
+/* ---- Demos play by themselves while they are on screen. Whoever clicks, touches or types in one takes it over for good; the pause button stops them all. ---- */
+const seen = (box, f) => new IntersectionObserver(es => f(es.at(-1).isIntersecting), { threshold: .35 }).observe(box);
+const demo = (box, every, step, times = Infinity) => {
+  let on = false, mine = false, timer = 0; const live = [...box.querySelectorAll('[aria-live]')];
+  const go = () => { clearTimeout(timer); if (on && !mine && times > 0) timer = setTimeout(() => { if (!still() && !document.hidden) { times--; live.forEach(l => l.setAttribute('aria-live', 'off')); step(); } go(); }, every); };
+  ['pointerdown', 'keydown'].forEach(e => box.addEventListener(e, () => { mine = true; clearTimeout(timer); live.forEach(l => l.setAttribute('aria-live', 'polite')); }, true));
+  seen(box, now => { on = now; go(); });
+};
 const nav = $('nav'), onScroll = () => nav.classList.toggle('on', scrollY > 24);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -623,6 +661,7 @@ lines.forEach(li => li.querySelector('button').addEventListener('click', e => {
   const n = lines.filter(l => l.classList.contains('back')).length; $('rOff').textContent = n; $('rOn').textContent = lines.length - n;
 }));
 lines.forEach(li => li.querySelector('button').setAttribute('aria-describedby', (li.querySelector('b').id = 'r' + lines.indexOf(li))));
+let line = 0; demo($('receipt'), 1900, () => lines[line++ % lines.length].querySelector('button').click()); // undoes them all, then does them all again
 
 /* ---- Pictures of the app ---- */
 const tabs = [...$('tabs').children], shots = [...$('screen').children];
@@ -636,6 +675,11 @@ tabs.forEach((t, i) => {
   t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); } });
 });
 
+/* The next page comes when the line next to the current one is full (CSS). It waits while the mouse or the keyboard is on it. */
+const tour = document.querySelector('.tour'); tour.classList.add('auto'); seen(tour, on => tour.classList.toggle('seen', on));
+tour.addEventListener('animationend', e => { if (e.animationName.startsWith('fill')) show((tabs.findIndex(t => t.getAttribute('aria-selected') === 'true') + 1) % tabs.length); });
+['pointerdown', 'keydown'].forEach(e => $('tabs').addEventListener(e, () => tour.classList.remove('auto')));
+
 /* ---- Two runs with the same average. Everything shown is calculated from these frame times, like the app does it. ---- */
 let seed = 77; const rnd = () => (seed = seed * 16807% 2147483647) / 2147483647;
 const frames = (jitter, gap, spike) => {
@@ -644,13 +688,63 @@ const frames = (jitter, gap, spike) => {
   const k = 3000 / f.reduce((a, b) => a + b); return f.map(x => x * k); // both take exactly three seconds: 200 FPS on average
 };
 const low = f => { const s = [...f].sort((a, b) => b - a).slice(0, 6); return Math.round(6000 / s.reduce((a, b) => a + b)); };
-[[frames(.7, 0, 0), 'g1', 'l1', '#22d3ee'], [frames(.9, 47, 15), 'g2', 'l2', '#f472b6']].forEach(([f, svg, l, c]) => {
+const runs = [[frames(.7, 0, 0), 'g1', 'l1', '#22d3ee'], [frames(.9, 47, 15), 'g2', 'l2', '#f472b6']].map(([f, svg, l, c]) => {
   $(l).textContent = low(f);
   let t = 0; const top = 25, y = ms => (100 - Math.min(ms, top) / top * 96).toFixed(1);
   const d = f.map((ms, i) => { const x = t / 3000 * 1000; t += ms; return `${i ? 'L' : 'M'}${x.toFixed(1)},${y(ms)}`; }).join('');
   $(svg).setAttribute('viewBox', '0 0 1000 100'); $(svg).setAttribute('preserveAspectRatio', 'none');
-  $(svg).innerHTML = `<path d="${d}L1000,100L0,100Z" fill="${c}" opacity=".13"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+  $(svg).innerHTML = `<path d="${d}L1000,100L0,100Z" fill="${c}" opacity=".13"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><line y1="0" y2="100" stroke="#f5f3ff" stroke-width="2" vector-effect="non-scaling-stroke" opacity="0"/>`;
+  let end = 0; return { head: $(svg).querySelector('line'), ends: f.map(ms => end += ms), at: 0 };
 });
+/* Both runs again, four times slower. The line only moves when a frame is finished, so you see what a long frame does. */
+{
+  let on = false, busy = false, t = 0, last = 0;
+  const run = now => {
+    if (!on || still()) { busy = false; runs.forEach(r => r.head.setAttribute('opacity', 0)); return; }
+    t += Math.min(50, now - last) / 4; last = now; if (t > 3150) { t = 0; runs.forEach(r => { r.at = 0; }); }
+    runs.forEach(r => { while (r.at < r.ends.length - 1 && r.ends[r.at] <= t) r.at++; const x = (r.at ? r.ends[r.at - 1] : 0) / 3; r.head.setAttribute('x1', x); r.head.setAttribute('x2', x); r.head.setAttribute('opacity', .9); });
+    requestAnimationFrame(run);
+  };
+  const go = () => { if (on && !busy && !still()) { busy = true; last = performance.now(); requestAnimationFrame(run); } };
+  seen($('runs'), now => { on = now; go(); }); new MutationObserver(go).observe(root, { attributes: true, attributeFilter: ['class'] });
+}
+
+/* ---- One made-up game of 22 minutes in pieces of ten seconds: what set the FPS, and what helps. ---- */
+{
+  const kinds = { cap: ['FPS limit', '#b98a2a'], cpu: ['Processor or game', '#1aa3c6'], gpu: ['Graphics card', '#db3f93'] }, COUNT = 132, TOP = 262;
+  const acts = [ // from piece, who, where, what it means
+    [0, 'cap', 'In the bus', 'Hardly anything to do yet. Your PC could go faster, but your limit of 240 holds it. Nothing to fix.'],
+    [11, 'cpu', 'Landing in a city', 'Players, doors and chests, all at once. The graphics card has to wait. Closing programs beside the game can help.'],
+    [33, 'cap', 'Crossing the map', 'Quiet minutes. You\'re back at your limit, and your PC has time left.'],
+    [68, 'gpu', 'A fight in the smoke', 'Smoke, fire and shadows are a lot to paint. Now the processor has to wait. Lower effects and shadows help here.'],
+    [90, 'cap', 'Running from the storm', 'Back at your limit. Nothing to fix.'],
+    [101, 'cpu', 'The last circles', 'Everybody builds at the same time. A lower resolution wouldn\'t help here.'],
+  ];
+  let s = 4242; const r = () => (s = s * 16807% 2147483647) / 2147483647, base = { cap: 238.5, cpu: 152, gpu: 181 }, wild = { cap: 2, cpu: 30, gpu: 24 };
+  const act = i => acts.findLast(a => a[0] <= i), who = Array.from({ length: COUNT }, (_, i) => [24, 25, 121].includes(i) ? 'cap' : [47, 48, 113].includes(i) ? 'gpu' : act(i)[1]);
+  const fps = who.map(k => Math.min(240, base[k] + (r() - .5) * wild[k] - (k !== 'cap' && r() < .12 ? 26 : 0)));
+  const y = v => (1 - v / TOP) * 200, x = i => (i + .5) / COUNT * 1000, line = fps.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  const g = $('hg'); g.setAttribute('viewBox', '0 0 1000 200'); g.setAttribute('preserveAspectRatio', 'none');
+  g.innerHTML = `<defs><linearGradient id="hgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b79dff" stop-opacity=".3"/><stop offset="1" stop-color="#b79dff" stop-opacity="0"/></linearGradient></defs><path d="M0,${y(240)}H1000" stroke="#a29bbb" stroke-dasharray="3 6" opacity=".6" vector-effect="non-scaling-stroke"/><path d="${line}L${x(COUNT - 1)},200L${x(0)},200Z" fill="url(#hgf)"/><path d="${line}" fill="none" stroke="#d9ccff" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  const parts = []; who.forEach(k => parts.at(-1)?.[0] === k ? parts.at(-1)[1]++ : parts.push([k, 1]));
+  $('hs').innerHTML = parts.map(([k, n]) => `<i style="--c:${kinds[k][1]};--n:${n}"></i>`).join('');
+  const share = k => Math.round(who.filter(w => w === k).length / COUNT * 100), rest = 100 - share('cpu') - share('gpu');
+  $('hl').innerHTML = ['cap', 'cpu', 'gpu'].map(k => `<li style="--c:${kinds[k][1]}"><i></i>${kinds[k][0]}<b>${k === 'cap' ? rest : share(k)}%</b></li>`).join('');
+  const film = $('film'), reel = $('reel'), hr = $('hr'); let at = 0, was = -1, on = false, busy = false, mine = false, free = 0, last = 0;
+  const put = p => {
+    at = Math.max(0, Math.min(COUNT - 1, p)); const i = Math.round(at), a = Math.floor(at), v = fps[a] + (fps[Math.min(COUNT - 1, a + 1)] - fps[a]) * (at - a);
+    reel.style.setProperty('--at', (at + .5) / COUNT * 100 + '%'); reel.style.setProperty('--y', y(v) / 200 * g.clientHeight + 'px'); if (i === was) return; was = i;
+    const k = who[i], [, main, where, text] = act(i), min = Math.floor(i / 6);
+    film.style.setProperty('--c', kinds[k][1]); reel.style.setProperty('--c', kinds[k][1]); $('hf').textContent = Math.round(fps[i]); $('hw').textContent = kinds[k][0];
+    $('ht').textContent = `Minute ${min + 1}, ${where.toLowerCase()}. ` + (k === main ? text : k === 'cap' ? 'A quiet moment: you reach your limit.' : 'For a few seconds the graphics card was the slow part.');
+    hr.value = i; hr.setAttribute('aria-valuetext', `Minute ${min + 1}: ${Math.round(fps[i])} FPS, ${kinds[k][0]}`);
+  };
+  const run = now => { if (!on || mine || still() || document.hidden) { busy = false; return; } if (now > free) put(at >= COUNT - 1 ? 0 : at + Math.min(50, now - last) * .0085); last = now; requestAnimationFrame(run); };
+  const go = () => { if (on && !mine && !busy && !still()) { busy = true; last = performance.now(); requestAnimationFrame(run); } };
+  hr.addEventListener('input', () => { mine = true; put(+hr.value); });
+  hr.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; free = performance.now() + 2500; const b = reel.getBoundingClientRect(); put((e.clientX - b.left) / b.width * COUNT - .5); });
+  put(14); seen(film, now => { on = now; go(); }); new MutationObserver(go).observe(root, { attributes: true, attributeFilter: ['class'] }); document.addEventListener('visibilitychange', go); addEventListener('resize', () => put(at));
+}
 
 /* ---- Luck: ten made-up games, and the app's own rule for calling a difference real (GamesComparison.cs; a test keeps the numbers equal). ---- */
 const rule = { games: 5, spread: 7, spreadLow: 9, weight: 2, certainty: 2.8 };
@@ -702,7 +796,7 @@ const judge = (games, real) => {
   const roll = r => { games = deal(r); if (!+$('real').value) { tries++; best = Math.max(best, judge(games, 0).avg.change); } draw(); };
   $('again').addEventListener('click', () => roll(Math.random));
   $('real').addEventListener('input', draw); addEventListener('resize', draw);
-  roll(start);
+  roll(start); demo(document.querySelector('#luck .wrap'), 3600, () => roll(Math.random), 14);
 }
 
 $('copysha').addEventListener('click', async e => {

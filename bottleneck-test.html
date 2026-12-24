@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortnite Bottleneck Test: Is It Your CPU or GPU?</title>
+<meta name="description" content="Find out what holds back your FPS in Fortnite: graphics card, processor or a limit. Two numbers from your own game are enough. No parts list, no made-up percentage.">
+<link rel="canonical" href="https://nebula-tuning.netlify.app/bottleneck-test.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nebula Tuning">
+<meta property="og:title" content="CPU or GPU: what holds you back in Fortnite?">
+<meta property="og:description" content="Two FPS numbers from your own game show it. Free, nothing to install.">
+<meta property="og:url" content="https://nebula-tuning.netlify.app/bottleneck-test.html">
+<meta property="og:image" content="https://joshkedinger-ops.github.io/nebula-tuning/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fortnite Bottleneck Test","url":"https://nebula-tuning.netlify.app/bottleneck-test.html","description":"Tells from two FPS numbers, one at normal and one at 50% 3D resolution, whether the graphics card, the processor or an FPS limit sets the frame rate in Fortnite.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nebula Tuning","item":"https://nebula-tuning.netlify.app/"},{"@type":"ListItem","position":2,"name":"Fortnite bottleneck test","item":"https://nebula-tuning.netlify.app/bottleneck-test.html"}]}]}</script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/space-700.woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=a228540f">
+<script defer src="nebula.js?v=bd45d3f2"></script>
+<style>
+:root{--gpu:#db3f93;--cpu:#1aa3c6;--cap:#b98a2a}
+.test{padding-top:72px;overflow-x:clip}
+.tgrid{display:grid;grid-template-columns:minmax(430px,1fr) minmax(0,600px);gap:clamp(24px,4vw,72px);align-items:center;min-height:min(calc(100svh - 72px),860px);padding-block:34px 40px}
+h1{font-size:clamp(38px,4.05vw,58px);letter-spacing:-.045em;line-height:.98}
+.tgrid .lead{margin:20px 0 22px;max-width:46ch}
+
+/* the three numbers */
+.ask3{counter-reset:q;margin-bottom:24px}
+.ask3 li{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:6px 22px;align-items:center;padding:14px 0;border-top:1px solid var(--line2)}
+.ask3 label{cursor:pointer}
+.ask3 b{display:block;font:700 18px/1.3 var(--disp);letter-spacing:-.01em}
+.ask3 small{display:block;color:var(--sub);font-size:14.5px;line-height:1.45;margin-top:3px}
+.ask3 :is(input,select){width:100%;height:56px;border:0;border-radius:14px;background:rgba(16,13,28,.86);box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--ink);font:700 24px/1 var(--disp);padding:0 16px;font-variant-numeric:tabular-nums;transition:box-shadow .25s}
+.ask3 input{-moz-appearance:textfield;appearance:textfield;padding-right:52px}
+.ask3 input::-webkit-inner-spin-button,.ask3 input::-webkit-outer-spin-button{appearance:none;margin:0}
+.ask3 select{font-size:18px;appearance:none;background:rgba(16,13,28,.86) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23b5aecb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 5.500 5.500 5.500-5.500'/%3E%3C/svg%3E") no-repeat right 16px center}
+.ask3 option{background:#100d1c}
+.ask3 :is(input,select):hover{box-shadow:inset 0 0 0 1.5px rgba(196,181,253,.44)}
+.ask3 :is(input,select):focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.ask3 [aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--pink)}
+.num{position:relative}.num::after{content:"FPS";position:absolute;right:16px;top:50%;translate:0 -50%;font-size:13.5px;color:var(--dim);pointer-events:none}
+#say{margin-top:16px;color:var(--sub);font-size:15px;min-height:1.6em;max-width:50ch}#say.bad{color:#f9a8d4}
+
+/* how a frame is made: sketched by the processor, painted by the graphics card */
+.line{position:relative;width:100%;aspect-ratio:1/.87;isolation:isolate}
+.line canvas{position:absolute;left:-9%;top:-10.345%;width:118%;height:120.690%;max-width:none;pointer-events:none}/* 9% of the width on every side, room for the glow */
+.tag{position:absolute;translate:-50% 0;text-align:center;line-height:1.3;font-size:14.5px;color:var(--sub);white-space:nowrap;transition:color .4s;text-shadow:0 0 8px var(--bg),0 0 16px var(--bg)}
+.tag b{display:block;color:var(--ink);font:700 18px/1.3 var(--disp);letter-spacing:-.01em}
+.tag.r{translate:-100% -50%;text-align:right}
+.tag.slow{color:var(--ink)}
+.pickx{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
+.pickx button{position:relative;background:none;border:0;color:var(--sub);font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0;cursor:pointer;transition:color .25s}
+.pickx button:hover{color:var(--ink)}
+.pickx button::after{content:"";position:absolute;inset:auto 0 6px;height:2px;border-radius:2px;background:currentColor;scale:0 1;transform-origin:0 50%;transition:scale .5s var(--ease)}
+.pickx [aria-pressed=true]{color:var(--ink)}.pickx [aria-pressed=true]::after{scale:1 1}
+.tell{color:var(--sub);font-size:15.5px;line-height:1.5;min-height:3em;max-width:58ch}
+
+/* the answer */
+.result{padding-block:34px 90px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:clamp(34px,6vw,100px);align-items:start}
+.result h2{margin-bottom:18px;outline-offset:8px}
+.fix{counter-reset:s;margin-top:26px}
+.fix li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;padding:15px 0;border-top:1px solid var(--line);color:var(--sub)}
+.fix li::before{content:counter(s);font:700 27px/1.05 var(--disp);color:var(--lav)}
+.fix b{display:block;color:var(--ink);font-weight:600}
+.can{padding:26px 28px 24px;border-radius:20px;background:rgba(16,13,28,.78);box-shadow:inset 0 0 0 1px var(--line2)}
+.can h3{margin-bottom:4px}.can>p{color:var(--sub);font-size:15px}
+.can dl{margin:20px 0 6px;position:relative}
+.can div.row{padding:9px 0}
+.can dt{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px}
+.can dt i{width:11px;height:11px;border-radius:3px;background:var(--c);flex:none}
+.can dt span{margin-left:auto;font-weight:400;color:var(--sub);font-variant-numeric:tabular-nums}.can dt span b{color:var(--ink);font:700 19px/1 var(--disp)}
+.can dd{margin:8px 0 0;height:14px;position:relative}
+.can dd i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);border-radius:0 4px 4px 0;transform-origin:0 50%;animation:grow .9s var(--ease) both}
+.can .open dd i{border-radius:0;width:calc(var(--w) + 16%);-webkit-mask:linear-gradient(90deg,#000 calc(100% - 78px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 78px),transparent)}
+.can .none dd{height:1px;margin-top:14px;background:var(--line2)}
+.can dd::after{content:"";position:absolute;left:var(--you);top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.can .none dd::after{display:none}
+@keyframes grow{from{transform:scaleX(0)}}
+.can button{font:600 15px/1 Inter,sans-serif;color:var(--ink);background:none;border:0;box-shadow:inset 0 0 0 1px var(--line2);border-radius:12px;min-height:44px;padding:0 18px;margin-top:18px;cursor:pointer}
+.can button:hover{box-shadow:inset 0 0 0 1px var(--lav)}
+@media(max-width:940px){.tgrid{grid-template-columns:minmax(0,1fr);min-height:0;gap:30px}.line{max-width:600px}.rgrid{grid-template-columns:minmax(0,1fr)}.can{max-width:560px}}
+@media(max-width:480px){.tag{font-size:12.5px}.tag b{font-size:15px}#tg{top:51%!important}.pickx{gap:0 15px}.pickx button{font-size:14px}.tgrid .btn{width:100%}.ask3 li{grid-template-columns:minmax(0,1fr) 124px;gap:6px 16px}.ask3 input{padding:0 46px 0 14px;font-size:22px}.ask3 select{padding-left:14px;font-size:16px;background-position:right 13px center}.num::after{right:13px}.can{padding:22px 20px}}
+</style>
+<script>{let m;try{m=localStorage.getItem('motion')}catch{}document.documentElement.classList.add('js',m==='off'?'calm':'lively')}</script>
+</head>
+<body>
+<nav class="top solid" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nebula Tuning, home page"><img src="logo.png" width="40" height="40" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a class="nl" href="index.html#app">The app</a><a class="nl" href="index.html#tweaks">Tweaks</a><a class="nl keep" href="ping-test.html">Ping test</a><a class="nl" href="index.html#guides">Guides</a>
+    <a class="btn" href="index.html">Get Nebula</a>
+  </div>
+</nav>
+<main class="test">
+<div class="wrap tgrid" data-sky="calm" data-sky-from="21">
+  <div>
+    <h1>Fortnite bottleneck test</h1>
+    <p class="lead">Graphics card or processor: which one holds you back? Two numbers from your own game show it. No parts list, no made-up percentage.</p>
+    <form id="form" novalidate>
+      <ol class="ask3">
+        <li><label for="a"><b>Your FPS now</b><small>Stand still somewhere busy and read Fortnite's FPS counter.</small></label><span class="num"><input id="a" type="number" inputmode="numeric" min="10" max="1500" step="1" autocomplete="off" aria-describedby="say"></span></li>
+        <li><label for="b"><b>FPS at 50% 3D Resolution</b><small>Same spot, same view. Set it back afterwards.</small></label><span class="num"><input id="b" type="number" inputmode="numeric" min="10" max="1500" step="1" autocomplete="off" aria-describedby="say"></span></li>
+        <li><label for="cap"><b>Your FPS limit</b><small>Frame Rate Limit in Fortnite's video settings.</small></label><select id="cap"><option value="0">Unlimited</option><option>30</option><option>60</option><option>90</option><option>120</option><option>144</option><option>160</option><option>165</option><option>180</option><option>200</option><option>240</option><option>280</option><option>360</option><option>480</option><option>540</option></select></li>
+      </ol>
+      <button class="btn lg" id="go">Find my bottleneck</button>
+      <p id="say" role="status">Your numbers stay in this browser. Nothing is sent.</p>
+    </form>
+  </div>
+  <div>
+    <div class="line" id="line">
+      <canvas id="cv" role="img" aria-label="How a frame is made: the processor sketches it, the graphics card paints it, the screen shows it. Frames wait in front of the slowest part."></canvas>
+      <div class="tag" id="tl" style="left:12%;top:24%"><b>FPS limit</b><span></span></div>
+      <div class="tag" id="tc" style="left:47%;top:28.500%"><b>Processor</b><span></span></div>
+      <div class="tag r" id="tg" style="left:71.500%;top:47%"><b>Graphics card</b><span></span></div>
+    </div>
+    <div class="pickx" id="pick" role="group" aria-label="Examples"><button type="button" aria-pressed="true">Slow graphics card</button><button type="button" aria-pressed="false">Slow processor</button><button type="button" aria-pressed="false">FPS limit</button><button type="button" aria-pressed="false" hidden>Your PC</button></div>
+    <p class="tell" id="tell"></p>
+  </div>
+</div>
+
+<section class="result" id="result" hidden aria-labelledby="rh">
+  <div class="wrap rgrid">
+    <div>
+      <h2 id="rh" tabindex="-1"></h2>
+      <p class="lead" id="why"></p>
+      <ol class="fix" id="fix"></ol>
+    </div>
+    <div class="can">
+      <h3>What each part can do here</h3>
+      <p id="canp"></p>
+      <dl id="bars"></dl>
+      <button type="button" id="copy">Copy my result</button>
+    </div>
+  </div>
+</section>
+
+<article class="wrap prose" style="max-width:812px" data-sky="calm">
+<h2>How to measure it</h2>
+<ol>
+<li>Turn on <b>Show FPS</b> in Fortnite's settings.</li>
+<li>Go somewhere quiet where a lot is in view. An island in Creative works well, because nobody shoots at you. Stand still, wait ten seconds and note your FPS.</li>
+<li>Set <b>3D Resolution</b> to 50% in the video settings. No such slider? If you use TSR, DLSS or XeSS, choose its Performance mode instead.</li>
+<li>Go back to the same spot and look at the same thing. Wait ten seconds and note your FPS again.</li>
+<li>Put the resolution back.</li>
+</ol>
+<p>A quiet island is easier work than the last circle of a match. If your FPS only drop in big fights, the answer there can be a different one.</p>
+<h2>Why this works</h2>
+<p>Every frame needs two parts of your PC. The processor works out what is happening and prepares the frame. Then the graphics card paints it, pixel by pixel.</p>
+<p>At 50%, a 1920 x 1080 picture is painted at 960 x 540. That's a quarter of the pixels, while the processor has almost the same work as before. If your FPS go up, the graphics card was the slow part. If they stay the same, it was waiting for the processor all along.</p>
+<p>An FPS counter jumps around by a few percent on its own. So we call anything under 6% "no change", and from 15% on we say it's clearly the graphics card. Those two lines are our choice, not a law of nature.</p>
+<h2>Why not a bottleneck calculator?</h2>
+<p>A calculator only knows the names of your parts. It doesn't know your settings, your resolution or what happens in the game. The same PC can wait for the graphics card at Epic settings and for the processor in Performance mode. One percentage can't be right for both.</p>
+<h2>Is a bottleneck bad?</h2>
+<p>No. Every PC has one, because one part is always the slowest. It only matters if you get fewer FPS than your monitor can show, or if you're about to buy a new part. Then you want to know which one.</p>
+<h2>See it for whole matches</h2>
+<p>Nebula can do this while you play. It looks at how busy your graphics card is, every few seconds, and shows you after the game what held you back in which minute. You don't have to change a setting for it.</p>
+<p>Lag is something else: it comes from the network, not from your FPS. <a href="ping-test.html">Test your ping to Fortnite's cities.</a></p>
+<div class="ask"><p>Nebula Tuning is a free Fortnite optimizer for Windows. It explains every tweak and can undo every one.</p><a class="btn" href="index.html">See Nebula Tuning</a></div>
+<h2>Sources</h2>
+<ul id="sources">
+<li><a href="https://wccftech.com/how-to/cpu-or-gpu-bottleneck-how-to-diagnose-whats-really-limiting-your-gaming-performance/" rel="noopener">Wccftech: CPU or GPU bottleneck, how to diagnose it</a></li>
+<li><a href="https://www.tomshardware.com/tech-industry/cpu-scaling-with-dlss-investigating-cpu-performance-in-the-age-of-upscaling" rel="noopener">Tom's Hardware: why the processor becomes the limit at a lower resolution</a></li>
+<li><a href="https://www.nvidia.com/en-us/geforce/news/reflex-low-latency-platform/" rel="noopener">NVIDIA: how frames wait in line, and what Reflex does about it</a></li>
+</ul>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nebula Tuning, home page"><img src="logo.png" width="34" height="34" alt=""><span>NEBULA<small>TUNING</small></span></a>
+    <a href="privacy.html">Privacy</a>
+    <span>Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
+  </div>
+</footer>
+<script>
+{
+const $ = id => document.getElementById(id), calm = () => document.documentElement.classList.contains('calm');
+
+/* ------------------------------------------------------------------ the rule
+   a: FPS now, b: FPS at half the resolution, limit: 0 for none. */
+const SCREENS = [60, 75, 100, 120, 144, 165, 170, 175, 180, 200, 240, 280, 300, 360, 390, 480, 500, 540];
+function judge(a, b, limit) {
+  const gain = b / a - 1, at = v => Math.abs(a - v) <= 1.5 && Math.abs(b - v) <= 1.5;
+  if (limit && a >= limit * .97) return { kind: 'cap', gain, limit };
+  if (gain < -.06) return { kind: 'odd', gain, limit };
+  const sync = SCREENS.find(at), reflex = SCREENS.find(hz => hz >= 120 && at(hz - hz * hz / 3600)); // where V-Sync alone, and V-Sync with Reflex, hold a monitor
+  if (sync || reflex) return { kind: 'outside', gain, limit, hz: sync || reflex, both: !sync };
+  return { kind: gain < .06 ? 'cpu' : gain < .15 ? 'even' : 'gpu', gain, limit };
+}
+
+const pc = g => Math.round(Math.abs(g) * 100) + '%';
+const words = {
+  gpu: (r, a, b) => ({
+    head: 'Your graphics card is the slow part',
+    why: `At half the resolution you got ${pc(r.gain)} more FPS. So your processor can do at least ${b} here, and the graphics card stops you at ${a}.`,
+    fix: [['Rendering Mode: Performance', 'Usually the biggest jump in FPS. The picture gets much simpler.'], ['Shadows, Effects and Post Processing down', 'Less to paint in every single frame.'], ['3D Resolution down in small steps', 'Try 90%, then 80%. Things far away get blurrier.'], ['NVIDIA Reflex: On', "It won't add FPS, but frames stop waiting in line in front of the graphics card. So what you do reaches the screen sooner."]],
+  }),
+  cpu: (r, a) => ({
+    head: 'Your processor or the game is the slow part',
+    why: `A quarter of the pixels, and your FPS hardly moved. Your graphics card was waiting for work both times.`,
+    fix: [['Put the 3D Resolution back to 100%', "A sharp picture costs you almost nothing here."], ['Close what runs beside the game', 'Browser tabs, launchers, recording and overlays need the same processor.'], ['View Distance: Near', 'Fewer things to prepare for every frame.'], ['Check the speed of your memory', "Open the Task Manager, Performance, Memory. If it's lower than what you bought, the memory's XMP or EXPO profile is probably off. Your mainboard's manual shows where to turn it on."]],
+  }),
+  even: (r, a, b) => ({
+    head: 'Graphics card and processor are a close match',
+    why: `Half the resolution only gave you ${pc(r.gain)} more. The graphics card is a little slower, but the processor isn't far ahead.`,
+    fix: [['Shadows and Effects down first', `They can bring you to about ${b} FPS. After that, the processor is probably the limit.`], ['Close what runs beside the game', 'The processor has little to spare, too.'], ['Think twice before you buy one new part', 'The other one would soon be the slow part.']],
+  }),
+  cap: (r, a) => ({
+    head: 'Your FPS limit holds you, not your PC',
+    why: `You're at the ${r.limit} FPS you chose. Your PC could do more, and that spare time keeps your FPS steady.`,
+    fix: [['Compare it with your monitor', "If the limit is lower than your monitor's Hz, raise it. If not, you can leave everything as it is."], ['Want to test the hardware?', 'Set the limit to Unlimited, measure both numbers again, and then put your limit back.']],
+  }),
+  outside: (r, a) => ({
+    head: `Something stops you at about ${a} FPS`,
+    why: `Both numbers are the same, and they sit where ${r.both ? 'V-Sync and Reflex together hold' : 'V-Sync holds'} a ${r.hz} Hz monitor. This looks like a limit, not like your PC's best.`,
+    fix: [['V-Sync: Off', "It's in Fortnite's video settings."], ['Look for a second limit', "The NVIDIA app, AMD's software and RivaTuner can each hold your FPS, too."], ['Then measure again', "If the numbers don't change, your processor or the game is the slow part after all."]],
+  }),
+  odd: r => ({
+    head: "These two numbers don't fit together",
+    why: `With fewer pixels to paint, your FPS should stay the same or go up. Yours went down by ${pc(r.gain)}, so something else changed in between.`,
+    fix: [['Use the same spot and the same view', 'Even turning around can change your FPS a lot.'], ['Wait ten seconds before you read it', 'After a change of settings the game needs a moment.'], ['Measure each one twice', "If the two don't agree, the spot is too busy."]],
+  }),
+};
+
+/* ------------------------------------------------------------------ the picture: a small simulation, 100 times slower than the game */
+const SLOW = 100, MOST = 3; // the processor stops when three frames are waiting
+const cv = $('cv'), x = cv.getContext('2d'), P = [.47, .135], G = [.84, .415], S = [.3, .665], GATE = [.12, .135], R = .09;
+const CPU = [34, 190, 226], GPU = [232, 72, 154], CAP = [214, 163, 60], rgba = (c, a) => `rgba(${c},${a})`;
+const swirl = Array.from({ length: 84 }, (_, i) => ({ a: i * 2.399963, r: .3 + 1.15 * Math.pow((i + .5) / 84, .72), s: .6 + (i * 7 % 10) / 12, h: (i * 13 % 10) / 10 }));
+let job, W = 0, seen = false, going = false, last = 0;
+const fresh = o => ({ ...o, time: 0, cpu: null, gpu: null, line: [], out: [], shown: 0, gate: 0, pulse: 9, flash: 9, spin: [0, 0], live: [.3, .3] });
+const curve = (a, c, b, t) => [a[0] * (1 - t) ** 2 + 2 * c[0] * t * (1 - t) + b[0] * t * t, a[1] * (1 - t) ** 2 + 2 * c[1] * t * (1 - t) + b[1] * t * t];
+const toCard = t => curve(P, [.84, .1], G, t), toScreen = t => curve(G, [.85, .7], [S[0] + .26, S[1] + .02], t);
+const SPOT = [.735, .56, .395];
+
+function step(dt) { // dt in seconds as you see them
+  const j = job, ms = dt * 1000 / SLOW; j.time += ms; j.gate += ms; j.pulse += dt; j.flash += dt;
+  if (j.cpu && (j.cpu.left -= ms) <= 0) { j.line.push({ born: j.cpu.born, u: .1 }); j.over = -j.cpu.left; j.cpu = null; }
+  if (j.gpu && (j.gpu.left -= ms) <= 0) { j.out.push({ born: j.gpu.born, u: .1 }); j.rest = -j.gpu.left; j.gpu = null; }
+  j.line.forEach((f, i) => { f.u = Math.min(f.u + dt * 2.3, SPOT[i] ?? .3); });
+  if (!j.gpu && j.line.length && j.line[0].u >= SPOT[0]) { j.gpu = { born: j.line.shift().born, all: j.gms, left: j.gms - (j.rest || 0) }; j.rest = 0; }
+  else if (!j.gpu) j.rest = 0;
+  if (!j.cpu && j.line.length < MOST && (!j.lms || j.gate >= j.lms)) { if (j.lms) { j.gate %= j.lms; j.pulse = 0; } j.cpu = { born: j.time, all: j.cms, left: j.cms - (j.over || 0) }; j.over = 0; }
+  else if (!j.cpu) j.over = 0;
+  j.out.forEach(f => { f.u += dt * 2; }); if (j.out[0]?.u >= 1) { j.shown = j.out.shift().born; j.flash = 0; }
+  [j.cpu, j.gpu].forEach((w, i) => { j.live[i] += ((w ? 1 : .22) - j.live[i]) * (1 - Math.exp(-dt * 9)); j.spin[i] += dt * j.live[i] * 1.5; });
+}
+
+/* One frame of a made-up game: hills, and a comet that moves on with the time. paint 0: a sketch, 1: finished. */
+function picture(cx, cy, w, h, born, paint, line) {
+  const l = cx - w / 2, t = cy - h / 2, far = born / 150 % 1;
+  x.save(); x.beginPath(); x.roundRect(l, t, w, h, Math.min(8, h * .16)); x.fillStyle = '#0c0917'; x.fill(); x.save(); x.clip();
+  const hills = up => { x.beginPath(); x.moveTo(l, t + h); [[0, .72], [.2, .5], [.34, .66], [.55, .4], [.74, .64], [.88, .52], [1, .68]].forEach(([a, b]) => x.lineTo(l + a * w, t + (b + up) * h)); x.lineTo(l + w, t + h); x.closePath(); };
+  const comet = () => { x.beginPath(); x.arc(l + far * w, t + h * (.34 - .16 * Math.sin(far * Math.PI)), Math.max(1.4, h * .07), 0, 7); };
+  if (paint > 0) {
+    x.save(); x.beginPath(); x.rect(l, t, w, h * paint); x.clip();
+    const sky = x.createLinearGradient(0, t, 0, t + h); sky.addColorStop(0, '#2a1160'); sky.addColorStop(.55, '#8a1c6e'); sky.addColorStop(1, '#ef7fb2'); x.fillStyle = sky; x.fillRect(l, t, w, h);
+    const tail = x.createLinearGradient(l + (far - .34) * w, 0, l + far * w, 0); tail.addColorStop(0, 'rgba(165,243,252,0)'); tail.addColorStop(1, 'rgba(165,243,252,.75)'); x.strokeStyle = tail; x.lineWidth = h * .05; x.beginPath();
+    for (let k = 0; k <= 8; k++) { const f = far - .34 + k * .0425; x.lineTo(l + f * w, t + h * (.34 - .16 * Math.sin(f * Math.PI))); } x.stroke();
+    x.fillStyle = '#ecfeff'; comet(); x.fill(); x.fillStyle = '#4c1d95'; hills(0); x.fill(); x.fillStyle = '#1e0f3f'; hills(.2); x.fill(); x.restore();
+  }
+  if (paint < 1) { x.save(); x.beginPath(); x.rect(l, t + h * paint, w, h * (1 - paint)); x.clip(); x.strokeStyle = 'rgba(190,235,250,.72)'; x.lineWidth = 1; hills(0); x.stroke(); comet(); x.stroke(); x.restore(); }
+  x.restore(); x.strokeStyle = line; x.lineWidth = 1.4; x.beginPath(); x.roundRect(l, t, w, h, Math.min(8, h * .16)); x.stroke(); x.restore();
+}
+function star(at, c, i, work, slow) { // a part of the PC: dust that circles faster while it works
+  const [cx, cy] = [at[0] * W, at[1] * W], r = R * W, live = job.live[i], glow = x.createRadialGradient(cx, cy, 0, cx, cy, r * 2.3);
+  glow.addColorStop(0, rgba(c, .34 * live)); glow.addColorStop(.5, rgba(c, .1 * live)); glow.addColorStop(1, rgba(c, 0)); x.fillStyle = glow; x.fillRect(cx - r * 2.4, cy - r * 2.4, r * 4.8, r * 4.8);
+  x.globalCompositeOperation = 'lighter';
+  for (const d of swirl) { const a = d.a + job.spin[i] * d.s * 1.6 / (d.r + .25), rr = d.r * r * 1.15; x.fillStyle = d.h > .7 ? `rgba(255,255,255,${.75 * live})` : rgba(c, (.3 + d.h) * (.25 + .75 * live)); const z = d.h > .8 ? 2 : 1.3; x.fillRect(cx + Math.cos(a) * rr - z / 2, cy + Math.sin(a) * rr * .94 - z / 2, z, z); }
+  x.globalCompositeOperation = 'source-over';
+  x.lineWidth = 2; x.strokeStyle = rgba(c, .2); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
+  if (work) { const p = Math.min(1, 1 - work.left / work.all); x.lineWidth = slow ? 5 : 3.5; x.lineCap = 'round'; x.strokeStyle = rgba(c, 1); x.beginPath(); x.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); x.stroke(); }
+}
+function draw() {
+  const D = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+  if (cv.width !== Math.round(w * D) || cv.height !== Math.round(h * D)) { cv.width = Math.round(w * D); cv.height = Math.round(h * D); }
+  x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, w, h); W = w / 1.18; x.translate(W * .09, W * .09);
+  const j = job, fw = W * .082, fh = fw * .6;
+  // the way a frame goes
+  x.lineCap = 'round'; x.lineWidth = 1.5; x.setLineDash([2, 8]); x.strokeStyle = 'rgba(196,181,253,.34)';
+  [toCard, toScreen].forEach(f => { x.beginPath(); for (let t = 0; t <= 1.001; t += .04) { const p = f(t); x.lineTo(p[0] * W, p[1] * W); } x.stroke(); });
+  x.beginPath(); x.moveTo(GATE[0] * W, GATE[1] * W); x.lineTo(P[0] * W, P[1] * W); x.stroke(); x.setLineDash([]);
+  // the FPS limit: a clock that lets one frame start at every full turn
+  const gx = GATE[0] * W, gy = GATE[1] * W, gr = R * W * .62, on = !!j.lms;
+  x.fillStyle = '#0c0917'; x.beginPath(); x.arc(gx, gy, gr, 0, 7); x.fill(); x.lineWidth = 2; x.strokeStyle = on ? rgba(CAP, .32) : 'rgba(196,181,253,.2)'; x.stroke();
+  if (on) {
+    const p = Math.min(1, j.gate / j.lms); x.lineWidth = 4; x.strokeStyle = rgba(CAP, 1); x.beginPath(); x.arc(gx, gy, gr, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); x.stroke();
+    x.lineWidth = 2.5; x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx + Math.sin(p * Math.PI * 2) * gr * .6, gy - Math.cos(p * Math.PI * 2) * gr * .6); x.stroke();
+    const go = j.pulse / .28; if (go < 1) { x.fillStyle = rgba(CAP, 1 - go * .5); x.beginPath(); x.arc((GATE[0] + .07 + (P[0] - R - GATE[0] - .07) * go) * W, gy, W * .009, 0, 7); x.fill(); }
+  }
+  else if (j.set) { x.lineWidth = 2.5; x.strokeStyle = rgba(CAP, .7); x.beginPath(); x.arc(gx, gy, gr, 0, 7); x.stroke(); x.beginPath(); x.moveTo(gx, gy - gr * .6); x.lineTo(gx, gy); x.lineTo(gx + gr * .38, gy + gr * .22); x.stroke(); } // a limit that is never in the way
+  else { x.lineWidth = 2; x.strokeStyle = 'rgba(196,181,253,.6)'; x.beginPath(); for (let t = 0; t <= 6.3; t += .1) { const k = gr * .52 / (1 + Math.sin(t) ** 2); x.lineTo(gx + Math.cos(t) * k, gy + Math.sin(t) * Math.cos(t) * k); } x.closePath(); x.stroke(); }
+  star(P, CPU, 0, j.cpu, j.kind === 'cpu'); star(G, GPU, 1, j.gpu, j.kind === 'gpu');
+  // the screen
+  const sw = W * .5, sh = sw * .5625, sx = S[0] * W, sy = S[1] * W;
+  x.save(); x.shadowColor = `rgba(219,39,119,${.5 + .4 * Math.exp(-j.flash * 5)})`; x.shadowBlur = W * .045 * D; x.fillStyle = '#0c0917'; x.beginPath(); x.roundRect(sx - sw / 2, sy - sh / 2, sw, sh, 8); x.fill(); x.restore();
+  picture(sx, sy, sw, sh, j.shown, 1, 'rgba(236,230,251,.55)');
+  x.font = `700 ${Math.max(13, W * .032)}px "Space Grotesk",sans-serif`; x.textAlign = 'left'; x.textBaseline = 'top'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(12,9,23,.9)'; x.shadowBlur = 6; x.fillText(`${j.fps} FPS`, sx - sw / 2 + W * .02, sy - sh / 2 + W * .018); x.shadowBlur = 0;
+  // the frames
+  [...j.line].reverse().forEach(f => { const p = toCard(f.u); picture(p[0] * W, p[1] * W, fw, fh, f.born, 0, 'rgba(165,231,250,.9)'); });
+  j.out.forEach(f => { const p = toScreen(Math.min(1, f.u)); x.globalAlpha = Math.min(1, (1 - f.u) * 6 + .15); picture(p[0] * W, p[1] * W, fw, fh, f.born, 1, 'rgba(255,214,235,.95)'); x.globalAlpha = 1; });
+  if (j.cpu) { x.globalAlpha = .35 + .65 * Math.min(1, 1 - j.cpu.left / j.cpu.all); picture(P[0] * W, P[1] * W, fw, fh, j.cpu.born, 0, 'rgba(165,231,250,.9)'); x.globalAlpha = 1; }
+  if (j.gpu) picture(G[0] * W, G[1] * W, fw, fh, j.gpu.born, Math.max(.001, Math.min(1, 1 - j.gpu.left / j.gpu.all)), 'rgba(255,214,235,.95)');
+}
+function loop(now) {
+  if (!seen || document.hidden || calm()) { going = false; draw(); return; }
+  step(Math.min(.05, (now - last) / 1000)); last = now; draw(); requestAnimationFrame(loop);
+}
+const wake = () => { if (calm()) { draw(); return; } if (!going && seen && !document.hidden) { going = true; last = performance.now(); requestAnimationFrame(loop); } };
+
+/* What the picture shows. Times we can't know from two numbers are shown as "has to wait", without a figure. */
+function show(kind, a, b, limit) {
+  const f = 1000 / a, held = kind === 'cap' || kind === 'outside';
+  const next = fresh({ kind, fps: a, set: limit, lms: held ? f : 0, cms: kind === 'cpu' ? f : held ? f * .55 : 1000 / b, gms: kind === 'cpu' ? f * .5 : held ? f * .5 : f });
+  if (job) { next.live = job.live; next.spin = job.spin; } job = next; for (let i = 0; i < 700; i++) step(1 / 60); // starts in the middle of things
+  const time = `${f.toFixed(1)} ms for a frame`, tag = (id, text, slow) => { $(id).lastElementChild.textContent = text; $(id).classList.toggle('slow', slow); };
+  tag('tl', held ? kind === 'cap' ? `lets ${limit || a} through` : `at about ${a}` : limit ? `${limit}, not reached` : 'none', held);
+  tag('tc', kind === 'cpu' ? time : 'has to wait', kind === 'cpu'); tag('tg', kind === 'cpu' || held ? 'has to wait' : time, !held && kind !== 'cpu');
+  wake();
+}
+const MORE = ' You see it 100 times slower than in the game.';
+const examples = [
+  ['gpu', 142, 200, 0, 'The graphics card needs longer to paint a frame than the processor needs to prepare one. So frames wait in line in front of it.'],
+  ['cpu', 142, 145, 0, 'The graphics card is done early and waits for the next frame. Fewer pixels would only make it wait longer.'],
+  ['cap', 120, 120, 120, 'Both are quick enough. They wait for the FPS limit, which starts the next frame only when it\'s time.'],
+];
+const picks = [...$('pick').children]; let mine = null, auto = 0, turn = 0;
+function pick(i) {
+  turn = i; picks.forEach((p, k) => p.setAttribute('aria-pressed', k === i));
+  if (i === 3) { show(...mine); $('tell').textContent = 'This is your PC, from your two numbers.' + MORE; }
+  else { const e = examples[i]; show(...e.slice(0, 4)); $('tell').textContent = 'Example: ' + e[4][0].toLowerCase() + e[4].slice(1) + (i ? '' : MORE); }
+}
+picks.forEach((p, i) => p.addEventListener('click', () => { clearInterval(auto); pick(i); }));
+pick(0); auto = setInterval(() => { if (seen && !document.hidden && !calm()) pick((turn + 1) % 3); }, 9000);
+new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; wake(); }).observe($('line'));
+new ResizeObserver(() => { if (!going) draw(); }).observe($('line')); document.addEventListener('visibilitychange', wake);
+new MutationObserver(wake).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+document.fonts?.load('700 20px "Space Grotesk"').then(() => { if (!going) draw(); });
+
+/* ------------------------------------------------------------------ the answer */
+let copy = '';
+function bars(r, a, b) {
+  const held = r.kind === 'cap' || r.kind === 'outside', open = v => ({ v, open: true }), exact = v => ({ v }), best = Math.max(a, b);
+  const gpu = r.kind === 'gpu' || r.kind === 'even' ? exact(a) : open(a), cpu = r.kind === 'cpu' ? exact(a) : open(best);
+  const cap = held ? exact(r.kind === 'cap' ? r.limit : a) : r.limit ? exact(r.limit) : null, most = Math.max(gpu.v, cpu.v, Math.min(cap?.v || 0, best * 1.6)) * 1.2;
+  $('bars').innerHTML = [['Graphics card', 'gpu', gpu], ['Processor and game', 'cpu', cpu], ['FPS limit', 'cap', cap]].map(([name, c, m]) => m
+    ? `<div class="row${m.open ? ' open' : ''}" style="--c:var(--${c});--w:${Math.min(100, m.v / most * 100).toFixed(1)}%;--you:${(a / most * 100).toFixed(1)}%"><dt><i></i>${name}<span>${m.open ? 'at least ' : c === 'cap' && r.kind !== 'outside' ? '' : 'about '}<b>${m.v}</b> FPS</span></dt><dd><i></i></dd></div>`
+    : `<div class="row none" style="--c:var(--${c})"><dt><i></i>${name}<span>none set</span></dt><dd></dd></div>`).join('');
+}
+$('form').addEventListener('submit', e => {
+  e.preventDefault(); const say = $('say'), a = Math.round(+$('a').value), b = Math.round(+$('b').value), limit = +$('cap').value;
+  const bad = [['a', a], ['b', b]].find(([, v]) => !(v >= 10 && v <= 1500)); ['a', 'b'].forEach(id => $(id).removeAttribute('aria-invalid')); say.classList.remove('bad');
+  const stop = (text, id) => { say.textContent = text; say.classList.add('bad'); $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); $('result').hidden = true; };
+  if (bad) return stop(bad[0] === 'a' ? 'Type in your FPS as you play now, a number from 10 to 1500.' : 'Type in your FPS at 50% 3D Resolution, a number from 10 to 1500.', bad[0]);
+  if (limit && Math.max(a, b) > limit * 1.05) return stop(`${Math.max(a, b)} FPS is above your limit of ${limit}. One of the two can't be right.`, a > limit * 1.05 ? 'a' : 'b');
+  const r = judge(a, b, limit), w = words[r.kind](r, a, b), odd = r.kind === 'odd';
+  $('rh').textContent = w.head; $('why').textContent = w.why; $('fix').innerHTML = w.fix.map(([t, d]) => `<li><span><b>${t}</b>${d}</span></li>`).join('');
+  document.querySelector('.can').hidden = odd; document.querySelector('.rgrid').style.gridTemplateColumns = odd ? 'minmax(0,1fr)' : '';
+  if (!odd) {
+    bars(r, a, b); $('canp').textContent = `Your FPS are always the lowest of the three. The white line is you: ${a}.`;
+    clearInterval(auto); mine = [r.kind === 'even' ? 'gpu' : r.kind, a, b, limit]; picks[3].hidden = false; pick(3);
+    copy = `Fortnite bottleneck test: ${w.head}. ${a} FPS normally, ${b} FPS at 50% 3D resolution${limit ? `, limit ${limit}` : ''}. Test yours: https://nebula-tuning.netlify.app/bottleneck-test.html`;
+  }
+  say.textContent = w.head + '.'; $('result').hidden = false; $('rh').focus({ preventScroll: true });
+  $('result').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
+});
+$('copy').addEventListener('click', async e => {
+  const k = e.currentTarget; try { await navigator.clipboard.writeText(copy); k.textContent = 'Copied'; } catch { k.textContent = "Couldn't copy"; }
+  setTimeout(() => { k.textContent = 'Copy my result'; }, 1800);
+});
+window.bottleneck = { judge };
+}
+</script>
+</body>
+</html>

@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fortnite Ping Test","url":"https://nebula-tuning.netlify.app/ping-test.html","description":"Measures from the browser how long it takes to reach the data center regions of 13 Fortnite server cities.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nebula Tuning","item":"https://nebula-tuning.netlify.app/"},{"@type":"ListItem","position":2,"name":"Fortnite ping test","item":"https://nebula-tuning.netlify.app/ping-test.html"}]}]}</script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-700.woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=a055782b">
-<script defer src="nebula.js?v=0b65ade3"></script>
+<link rel="stylesheet" href="site.css?v=a228540f">
+<script defer src="nebula.js?v=bd45d3f2"></script>
 <style>
 .test{padding-top:72px;overflow-x:clip}
-.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(20px,4vw,72px);align-items:center;min-height:min(calc(100svh - 72px),820px);padding-block:36px 30px}
+.tgrid{display:grid;grid-template-columns:minmax(400px,1fr) minmax(0,600px);gap:clamp(20px,4vw,72px);align-items:center;min-height:min(calc(100svh - 72px),820px);padding-block:36px 30px}
 h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
 .tgrid .lead{margin:22px 0 32px}
 #say{margin-top:20px;color:var(--sub);font-size:15.5px;min-height:3.3em;max-width:46ch}
@@ -86,7 +86,7 @@ h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
 @media(max-width:940px){.tgrid{grid-template-columns:minmax(0,1fr);min-height:0;gap:26px}.rgrid{grid-template-columns:minmax(0,1fr)}.slip{max-width:460px}}
 @media(max-width:480px){.city{font-size:12.5px}.me{width:58px;height:58px;font-size:15px}.tgrid .btn{width:100%}#say{min-height:0}}
 </style>
-<script>{let m;try{m=localStorage.getItem('motion')}catch{}document.documentElement.classList.add('js',(m?m==='on':!matchMedia('(prefers-reduced-motion: reduce)').matches)?'lively':'calm')}</script>
+<script>{let m;try{m=localStorage.getItem('motion')}catch{}document.documentElement.classList.add('js',m==='off'?'calm':'lively')}</script>
 </head>
 <body>
 <nav class="top solid" aria-label="Main">
@@ -140,6 +140,7 @@ h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
 </ol>
 <h2>Want the real thing?</h2>
 <p>This page can't see lost packets, your router or the way to the server. <a href="guides/fortnite-lag-test.html">Our guide shows how to test all 16 locations from Windows</a>, and Ping Lab in Nebula does it for you.</p>
+<p>Good ping, but not enough FPS? <a href="bottleneck-test.html">Find out if it's your processor or your graphics card.</a></p>
 <div class="ask"><p>Nebula Tuning is a free Fortnite optimizer for Windows. It explains every tweak and can undo every one.</p><a class="btn" href="index.html">See Nebula Tuning</a></div>
 <h2>Privacy</h2>
 <p>Nothing starts until you press the button. Then Amazon's servers see your IP address, like any website you open. We don't receive or store your result.</p>
@@ -196,12 +197,12 @@ addEventListener('DOMContentLoaded', () => {
       else if (now > free) { t += dt; const k = 1 - Math.exp(-dt * .8); lon += ((-46 + 58 * Math.sin(t * .16) - lon + 540) % 360 - 180) * k; lat += (27 - lat) * k; size += (1 - size) * k; }
       else { lon += spin * dt; spin *= Math.exp(-dt * 2.2); }
     }
-    const box = sky.getBoundingClientRect(), shown = view.name === 'globe' ? Math.max(0, 1 - view.away * 2.5) : 0;
+    const box = sky.getBoundingClientRect(), edge = innerWidth > 940 ? box.left - 20 : 4, shown = view.name === 'globe' ? Math.max(0, 1 - view.away * 2.5) : 0;
     for (const c of cities) {
       const p = sky3d.spot(view, c.lat, c.lon);
       c.el.style.transform = `translate(${(p.x - box.left).toFixed(1)}px,${(p.y - box.top).toFixed(1)}px)`;
-      const wide = 24 + c.el.textContent.length * (c.el.classList.contains('best') ? 11 : 7.4), left = c.side.includes('L'), out = c.side !== 'T' && (left ? p.x - wide < 4 && p.x + wide < innerWidth : p.x + wide > innerWidth - 4 && p.x - wide > 0);
-      if (out !== c.flip) c.el.classList.toggle('flip', c.flip = out); // a name that would leave the window goes to the other side
+      const wide = 24 + c.el.textContent.length * (c.el.classList.contains('best') ? 11 : 7.4), left = c.side.includes('L'), out = c.side !== 'T' && (left ? p.x - wide < edge && p.x + wide < innerWidth : p.x + wide > innerWidth - 4 && p.x - wide > edge);
+      if (out !== c.flip) c.el.classList.toggle('flip', c.flip = out); // a name that would leave the window or run into the text goes to the other side
       const seen = Math.max(0, Math.min(1, (p.front - .12) * 5)) * shown, big = c.el.classList.contains('best'), h = big ? 28 : 18, w = wide - 20;
       c.el.style.opacity = seen.toFixed(2);
       const x = c.side === 'T' ? p.x - w / 2 : left !== out ? p.x - 13 - w : p.x + 13, y = p.y + (c.side === 'T' ? (big ? -42 : -28) : (big ? -14 : -9) + (c.side.includes('U') ? (big ? -12 : -10) : c.side.includes('D') ? (big ? 14 : 12) : 0));
