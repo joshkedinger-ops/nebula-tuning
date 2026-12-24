@@ -12,7 +12,9 @@
 
 - **47 tweaks, each explained.** What it changes, how much to expect, and for most of them a link to Microsoft, NVIDIA or Epic. Your original
   value is saved first.
-- **Benchmark.** Compares before and after, and says so when the difference is just normal variation. It can also measure your real games.
+- **Benchmark.** Compares before and after, and says so when the difference is just normal variation.
+- **Did it help?** If you want, Nebula measures your real games and compares them before and after a tweak.
+- **Setup codes.** Send your setup to a friend or a new PC as a short text. Only safe tweaks travel, and nothing changes without a yes.
 - **Ping Lab.** Tests your router, the way to the server and all 16 Fortnite server cities.
 - **Mouse Lab.** Shows how often your mouse really reports its position, up to 8000 Hz.
 - **Ten popular tweaks we removed**, because they can't help Fortnite.
