@@ -16,13 +16,14 @@
 <meta property="og:title" content="Which Fortnite server city is closest to you?">
 <meta property="og:description" content="Test 13 cities from your browser and see which one to pick in Fortnite.">
 <meta property="og:url" content="https://nebula-tuning.netlify.app/ping-test.html">
-<meta property="og:image" content="https://nebula-tuning.netlify.app/og-image.png">
+<meta property="og:image" content="https://joshkedinger-ops.github.io/nebula-tuning/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fortnite Ping Test","url":"https://nebula-tuning.netlify.app/ping-test.html","description":"Measures from the browser how long it takes to reach the data center regions of 13 Fortnite server cities.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nebula Tuning","item":"https://nebula-tuning.netlify.app/"},{"@type":"ListItem","position":2,"name":"Fortnite ping test","item":"https://nebula-tuning.netlify.app/ping-test.html"}]}]}</script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-700.woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script defer src="nebula.js"></script>
 <style>
-.test{padding-top:72px}
+.test{padding-top:72px;overflow-x:clip}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:clamp(20px,4vw,72px);align-items:center;min-height:min(calc(100svh - 72px),820px);padding-block:36px 30px}
 h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
 .tgrid .lead{margin:22px 0 32px}
@@ -47,6 +48,23 @@ h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
 .city.best i{background:var(--cy);box-shadow:0 0 0 6px rgba(34,211,238,.2),0 0 30px 8px rgba(34,211,238,.65)}
 .city.best b{color:var(--cy);font-size:16px}
 .city.none i{background:none;box-shadow:inset 0 0 0 1.5px var(--dim)}
+
+/* the same cities on a globe, for browsers that can draw one (nebula.js) */
+.ball{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.ball:active{cursor:grabbing}
+.ball :is(.ring,.me,.sweep){display:none}
+.ball .city{left:0;top:0;height:0;display:block;translate:none;transition:none;opacity:0;will-change:transform}
+.ball .city i{position:absolute;left:-4.5px;top:-4.5px;width:9px;height:9px;margin:0;background:var(--lav)}
+.ball .city span{position:absolute;left:13px;top:-9px;line-height:18px;font-weight:600;color:var(--ink);text-shadow:0 0 5px var(--bg),0 0 10px var(--bg),0 0 14px var(--bg);transition:font-size .5s var(--ease)}
+.ball .city span b{margin-left:5px;color:var(--lav)}.ball .city.none b{color:var(--dim)}
+.ball .city.L span{left:auto;right:13px}.ball .city.U span{top:-19px}.ball .city.D span{top:3px}
+.ball .city.flip span{left:auto;right:13px}.ball .city.L.flip span{left:13px;right:auto}
+.ball .city.T span{left:0;top:-28px;transform:translateX(-50%)}
+.ball .city span{transition:font-size .5s var(--ease),opacity .25s}.ball .city.mute span{opacity:0}
+.ball .city.now i::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--cy);animation:ping 1s ease-out infinite}
+@keyframes ping{to{transform:scale(4.6);opacity:0}}
+.ball .city.best i{background:var(--cy)}
+.ball .city.best span{font:700 clamp(19px,1.9vw,25px)/28px var(--disp);letter-spacing:-.015em;top:-14px}.ball .city.best.U span{top:-26px}.ball .city.best.D span{top:0}.ball .city.best.T span{top:-42px}
+.ball .city.best b{font-size:inherit;color:var(--cy)}
 
 /* the result, printed */
 .result{padding-block:30px 90px}
@@ -79,14 +97,14 @@ h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
   </div>
 </nav>
 <main class="test">
-<div class="wrap tgrid">
+<div class="wrap tgrid" data-sky="globe" data-sky-from="47" data-sky-plain>
   <div>
     <h1>Fortnite ping test</h1>
     <p class="lead">"NA East" is two cities, and Europe is three. See which one is closest to you, then ask for it in Fortnite. Nothing to install. On console? Use your phone on the same Wi-Fi.</p>
     <button type="button" class="btn lg" id="go">Start the test</button>
     <p id="say" role="status">Close downloads and streams first. When you press Start, your browser contacts Amazon data centers in 13 cities.</p>
   </div>
-  <div class="sky" id="sky">
+  <div class="sky" id="sky" data-sky-at>
     <div class="sweep" aria-hidden="true"></div>
     <div class="me" aria-hidden="true">You</div>
   </div>
@@ -108,7 +126,7 @@ h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
   </div>
 </section>
 
-<article class="wrap prose" style="max-width:812px">
+<article class="wrap prose" style="max-width:812px" data-sky="calm">
 <h2>How this test works</h2>
 <p>Epic runs most of its Fortnite servers in Amazon's data centers. We compared the addresses of Epic's own test servers with Amazon's public list: 13 of the 16 locations are in an Amazon region that a browser can reach. This page sends a few tiny requests to each of them and times the answers.</p>
 <p>A browser can't send a real ping, so the numbers are usually <b>a few milliseconds higher</b> than what Fortnite shows. That's the same for every city, so the order is right, and the order is what you need. The three locations it can't test are Texas, Iowa and Bahrain.</p>
@@ -144,10 +162,10 @@ h1{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.045em;line-height:.96}
 const $ = id => document.getElementById(id);
 // In the order they lie around the globe, so that neighbours in the picture are neighbours on the map.
 const cities = [
-  ['Oregon', 'NA West', 'us-west-2'], ['Northern California', 'NA West', 'us-west-1'], ['Mexico', 'NA Central', 'mx-central-1'], ['Ohio', 'NA East', 'us-east-2'], ['Virginia', 'NA East', 'us-east-1'],
-  ['São Paulo', 'Brazil', 'sa-east-1'], ['London', 'Europe', 'eu-west-2', 'United Kingdom'], ['Paris', 'Europe', 'eu-west-3', 'France'], ['Frankfurt', 'Europe', 'eu-central-1', 'Germany'],
-  ['Israel', 'Middle East', 'il-central-1'], ['Mumbai', 'Middle East', 'ap-south-1'], ['Tokyo', 'Asia', 'ap-northeast-1'], ['Sydney', 'Oceania', 'ap-southeast-2'],
-].map(([name, region, aws, menu]) => ({ name, region, aws, menu: menu || name, ms: null }));
+  ['Oregon', 'NA West', 'us-west-2', 45.8, -119.7, 'L U'], ['Northern California', 'NA West', 'us-west-1', 37.4, -122, 'L D'], ['Mexico', 'NA Central', 'mx-central-1', 20.6, -100.4, 'L D'], ['Ohio', 'NA East', 'us-east-2', 40, -83, 'T'], ['Virginia', 'NA East', 'us-east-1', 39, -77.5, 'D'],
+  ['São Paulo', 'Brazil', 'sa-east-1', -23.5, -46.6, ''], ['London', 'Europe', 'eu-west-2', 51.5, -.1, 'L U', 'United Kingdom'], ['Paris', 'Europe', 'eu-west-3', 48.9, 2.4, 'L D', 'France'], ['Frankfurt', 'Europe', 'eu-central-1', 50.1, 8.7, '', 'Germany'],
+  ['Israel', 'Middle East', 'il-central-1', 32.1, 34.8, ''], ['Mumbai', 'Middle East', 'ap-south-1', 19.1, 72.9, ''], ['Tokyo', 'Asia', 'ap-northeast-1', 35.7, 139.7, ''], ['Sydney', 'Oceania', 'ap-southeast-2', -33.9, 151.2, ''],
+].map(([name, region, aws, lat, lon, side, menu]) => ({ name, region, aws, lat, lon, side, menu: menu || name, ms: null }));
 const sky = $('sky'), rings = [25, 100, 250], far = 260;
 // Square root, so that the difference between 20 and 40 ms is easy to see and 250 ms still fits.
 const radius = ms => .13 + .315 * Math.sqrt(Math.min(ms, far) / far);
@@ -156,10 +174,54 @@ rings.forEach(ms => sky.insertAdjacentHTML('beforeend', `<div class="ring" aria-
 cities.forEach((c, i) => {
   c.angle = (i + .5) / cities.length * Math.PI * 2 + gap;
   c.el = document.createElement('div'); c.el.className = 'city idle' + (Math.sin(c.angle) < -.1 ? ' up' : '');
-  c.el.innerHTML = `<i></i><span>${c.name}</span><b></b>`; sky.append(c.el);
+  c.el.innerHTML = `<i></i><span>${c.name}</span><b></b>`; c.out = c.el.lastChild; sky.append(c.el);
 });
-const place = () => cities.forEach(c => { const r = radius(c.ms ?? far) * sky.clientWidth; c.el.style.transform = `translate(${(Math.cos(c.angle) * r).toFixed(1)}px,${(Math.sin(c.angle) * r).toFixed(1)}px)`; });
+let ball = false, look = () => {};
+const place = () => ball || cities.forEach(c => { const r = radius(c.ms ?? far) * sky.clientWidth; c.el.style.transform = `translate(${(Math.cos(c.angle) * r).toFixed(1)}px,${(Math.sin(c.angle) * r).toFixed(1)}px)`; });
 new ResizeObserver(place).observe(sky); place();
+
+/* The globe. It turns to the city that is being tested and stops at the closest one. It can be dragged, too. */
+addEventListener('DOMContentLoaded', () => {
+  const sky3d = window.cosmos; if (!sky3d) return; // no WebGL 2: the picture above stays
+  ball = true; sky.classList.add('ball');
+  cities.forEach(c => { c.el.removeAttribute('style'); c.el.className = 'city idle ' + c.side; c.el.querySelector('span').append(' ', c.out); });
+  const calm = () => document.documentElement.classList.contains('calm'), globe = sky3d.stage.globe;
+  let lat = 27, lon = -52, size = 1, goal = null, hold = null, free = 0, spin = 0, t = 0;
+  globe.box = r => { const s = r.width * .43 * size; return [r.left + r.width / 2, r.top + r.height / 2, s, s]; };
+  globe.turn = () => sky3d.facing(lat, lon);
+  look = (c, near = 1) => { goal = c && { lat: Math.max(-28, Math.min(38, c.lat * .8)), lon: c.lon, near }; free = 0; if (calm() && goal) { ({ lat, lon } = goal); size = near; } sky3d.wake(); };
+  sky3d.frame((now, dt, view) => {
+    if (!calm() && !hold) {
+      if (goal) { const k = 1 - Math.exp(-dt * 3.4); lon += ((goal.lon - lon + 540) % 360 - 180) * k; lat += (goal.lat - lat) * k; size += (goal.near - size) * k; }
+      else if (now > free) { t += dt; const k = 1 - Math.exp(-dt * .8); lon += ((-46 + 58 * Math.sin(t * .16) - lon + 540) % 360 - 180) * k; lat += (27 - lat) * k; size += (1 - size) * k; }
+      else { lon += spin * dt; spin *= Math.exp(-dt * 2.2); }
+    }
+    const box = sky.getBoundingClientRect(), shown = view.name === 'globe' ? Math.max(0, 1 - view.away * 2.5) : 0;
+    for (const c of cities) {
+      const p = sky3d.spot(view, c.lat, c.lon);
+      c.el.style.transform = `translate(${(p.x - box.left).toFixed(1)}px,${(p.y - box.top).toFixed(1)}px)`;
+      const wide = 24 + c.el.textContent.length * (c.el.classList.contains('best') ? 11 : 7.4), left = c.side.includes('L'), out = c.side !== 'T' && (left ? p.x - wide < 4 && p.x + wide < innerWidth : p.x + wide > innerWidth - 4 && p.x - wide > 0);
+      if (out !== c.flip) c.el.classList.toggle('flip', c.flip = out); // a name that would leave the window goes to the other side
+      const seen = Math.max(0, Math.min(1, (p.front - .12) * 5)) * shown, big = c.el.classList.contains('best'), h = big ? 28 : 18, w = wide - 20;
+      c.el.style.opacity = seen.toFixed(2);
+      const x = c.side === 'T' ? p.x - w / 2 : left !== out ? p.x - 13 - w : p.x + 13, y = p.y + (c.side === 'T' ? (big ? -42 : -28) : (big ? -14 : -9) + (c.side.includes('U') ? (big ? -12 : -10) : c.side.includes('D') ? (big ? 14 : 12) : 0));
+      c.tag = seen > .05 && { x, y, r: x + w, b: y + h, first: big ? 3 : c.el.classList.contains('now') ? 2 : p.front };
+    }
+    // Two names in one place: the one closer to you stays, the other keeps only its dot.
+    const kept = [];
+    for (const c of cities.filter(c => c.tag).sort((a, b) => b.tag.first - a.tag.first)) {
+      const { x, y, r, b } = c.tag, gap = c.mute ? 6 : 0, mute = kept.some(k => x < k.r + gap && r > k.x - gap && y < k.b + gap && b > k.y - gap);
+      if (mute !== !!c.mute) c.el.classList.toggle('mute', c.mute = mute);
+      if (!mute) kept.push(c.tag);
+    }
+  });
+  sky.addEventListener('pointerdown', e => { if (e.button) return; hold = { x: e.clientX, y: e.clientY, at: performance.now() }; spin = 0; goal = null; sky.setPointerCapture(e.pointerId); });
+  sky.addEventListener('pointermove', e => {
+    if (!hold) return; const f = 57 / (sky.clientWidth * .43 * size), dx = (e.clientX - hold.x) * f, dy = (e.clientY - hold.y) * f, now = performance.now();
+    lon -= dx; lat = Math.max(-60, Math.min(70, lat + dy)); spin = -dx / Math.max(.008, (now - hold.at) / 1000); hold = { x: e.clientX, y: e.clientY, at: now }; if (calm()) sky3d.wake();
+  });
+  ['pointerup', 'pointercancel'].forEach(n => sky.addEventListener(n, () => { if (!hold) return; if (performance.now() - hold.at > 80) spin = 0; spin = Math.max(-240, Math.min(240, spin)); hold = null; free = performance.now() + 5000; }));
+});
 
 // Two public services in the same region. They can be reached over different routes, so the last round asks both and keeps the shorter one.
 const once = async (c, i, service = "dynamodb") => {
@@ -168,6 +230,7 @@ const once = async (c, i, service = "dynamodb") => {
   finally { clearTimeout(timer); }
 };
 async function measure(c, times, service) {
+  look(c); c.el.classList.add('now');
   const before = service ? c.ms : null;
   try {
     await once(c, 0, service); // opens the connection; everything after it is one trip there and back
@@ -176,15 +239,16 @@ async function measure(c, times, service) {
       all.push(await once(c, i, service));
       const quick = [...all].sort((a, b) => a - b).slice(0, 3); // the three quickest: the others waited in this device
       c.ms = Math.min(before ?? Infinity, quick.reduce((a, b) => a + b) / quick.length);
-      c.el.classList.remove('idle'); c.el.classList.add('ok'); c.el.lastChild.textContent = Math.round(c.ms) + ' ms'; place();
+      c.el.classList.remove('idle'); c.el.classList.add('ok'); c.out.textContent = Math.round(c.ms) + ' ms'; place();
     }
-  } catch { if (c.ms === null) { c.el.classList.remove('idle'); c.el.classList.add('none'); c.el.lastChild.textContent = 'no answer'; } }
+  } catch { if (c.ms === null) { c.el.classList.remove('idle'); c.el.classList.add('none'); c.out.textContent = 'no answer'; } }
+  finally { c.el.classList.remove('now'); }
 }
 let sorted = [];
 $('go').addEventListener('click', async () => {
   const go = $('go'); if (go.disabled) return;
   go.disabled = true; go.textContent = 'Testing…'; $('result').hidden = true; sky.classList.add('going'); $('say').textContent = 'Asking 13 cities. This takes a few seconds.';
-  cities.forEach(c => { c.ms = null; c.el.classList.remove('ok', 'best', 'none'); c.el.classList.add('idle'); c.el.lastChild.textContent = ''; }); place();
+  cities.forEach(c => { c.ms = null; c.el.classList.remove('ok', 'best', 'none'); c.el.classList.add('idle'); c.out.textContent = ''; }); place();
   const queue = [...cities]; // three at a time: more would make them wait for each other and spoil the numbers
   await Promise.all([1, 2, 3].map(async () => { while (queue.length) await measure(queue.shift(), 5); }));
   // Cities tested side by side slow each other down a little. The closest ones decide the answer, so they get a turn alone.
@@ -194,7 +258,7 @@ $('go').addEventListener('click', async () => {
   sorted = cities.filter(c => c.ms !== null).sort((a, b) => a.ms - b.ms);
   if (!sorted.length) { $('say').textContent = 'No city answered. An ad blocker, a VPN or a strict network may be stopping the test. Try another browser or your phone.'; return; }
   const best = sorted[0], other = sorted.find(c => c !== best && c.region === best.region), diff = other ? other.ms - best.ms : 0, tie = other && diff < 4;
-  best.el.classList.add('best');
+  best.el.classList.add('best'); look(best, 1.16);
   $('say').textContent = tie ? `${best.name} and ${other.name} are about equally fast for you.` : `${best.name} is the closest: about ${Math.round(best.ms)} ms.`;
   $('rh').textContent = tie ? `${best.name} or ${other.name}` : `Pick ${best.name}`;
   $('why').textContent = tie ? 'The difference is too small to feel, so let Fortnite decide.' : other ? `It answers about ${Math.round(diff)} ms faster than ${other.name}, the next city in ${best.region}.` : `It's the closest of the 13 cities for you.`;
