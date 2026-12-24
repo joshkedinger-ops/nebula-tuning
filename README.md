@@ -1,2 +1,48 @@
-# nebula-tuning
-Nebula Tuning - PC optimizer for competitive Fortnite players. Downloads and updates.
+# Nebula Tuning
+
+**A free Fortnite optimizer for Windows 10 and 11 that shows what it changes, and can undo every tweak.**
+
+[Download for Windows](https://github.com/joshkedinger-ops/nebula-tuning/releases/latest/download/NebulaTuning-Setup.exe) ·
+[Website](https://nebula-tuning.netlify.app/) ·
+[Online Fortnite ping test](https://joshkedinger-ops.github.io/nebula-tuning/ping-test.html)
+
+![Nebula's home page with a score, live graphs and one suggested tweak](https://joshkedinger-ops.github.io/nebula-tuning/shots/home.jpg)
+
+## What it does
+
+- **47 tweaks, each explained.** What it changes, how much to expect, and for most of them a link to Microsoft, NVIDIA or Epic. Your original
+  value is saved first.
+- **Benchmark.** Compares before and after, and says so when the difference is just normal variation. It can also measure your real games.
+- **Ping Lab.** Tests your router, the way to the server and all 16 Fortnite server cities.
+- **Mouse Lab.** Shows how often your mouse really reports its position, up to 8000 Hz.
+- **Ten popular tweaks we removed**, because they can't help Fortnite.
+  [The list, with sources](https://joshkedinger-ops.github.io/nebula-tuning/guides/fortnite-tweaks-that-do-nothing.html).
+
+## What it never does
+
+- It never reads or changes Fortnite's memory, program files or anti-cheat. The only file of the game it changes is the settings file, and
+  only for game tweaks you turn on.
+- It never turns off Windows Defender, the firewall or Windows Update.
+- No account, no ads, no telemetry. [Privacy policy](https://nebula-tuning.netlify.app/privacy.html).
+
+## "Windows protected your PC"
+
+Windows shows this for apps without a paid certificate, and Nebula doesn't have one yet. Click **More info**, then **Run anyway**. If your PC
+has Smart App Control switched on, Windows may block the installer completely.
+
+To check that your download is the original, compare its SHA-256 with the one in `latest.json` of the same release:
+
+```powershell
+Get-FileHash .\NebulaTuning-Setup.exe
+```
+
+## How many FPS does it bring?
+
+It depends on your PC, and we haven't measured an average, so we don't promise a number. Measure it yourself: that is what the Benchmark page
+is for.
+
+## Questions and problems
+
+[Open an issue](https://github.com/joshkedinger-ops/nebula-tuning/issues). This repository holds the downloads; the source code isn't public.
+
+Not affiliated with Epic Games. Fortnite is a trademark of Epic Games, Inc.
